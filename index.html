@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hadaya Rahman M — Software Engineer L2 Portfolio</title>
+  <title>Hadaya Rahman M — Software Engineer L2 | Interactive 3D Resume</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
@@ -11,13 +11,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <script>
-    // Apply Material 3 device theme before paint to prevent flash
     (function () {
       try {
         var saved = localStorage.getItem('m3-theme');
         var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
         var isDark = saved ? saved === 'dark' : prefersDark;
         document.documentElement.classList.toggle('dark', isDark);
+        var accent = localStorage.getItem('m3-accent') || 'm3-indigo';
+        document.documentElement.setAttribute('data-accent', accent);
       } catch (e) {
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.classList.add('dark');
@@ -27,49 +28,140 @@
   </script>
   <style>
     :root {
-      /* Material 3 Light Color Tokens */
-      --md-bg: #f7f9ff;
+      --md-bg: #faf9fd;
       --md-surface: #ffffff;
-      --md-surface-container: #edf1fa;
-      --md-surface-container-high: #e3e9f6;
-      --md-on-surface: #181c23;
-      --md-on-surface-variant: #444750;
-      --md-primary: #006399;
+      --md-surface-low: #f4f3f9;
+      --md-surface-container: #ecebf4;
+      --md-surface-high: #e4e2ed;
+      --md-on-surface: #1a1b22;
+      --md-on-surface-variant: #464652;
+      --md-primary: #395587;
       --md-on-primary: #ffffff;
-      --md-primary-container: #cde5ff;
-      --md-on-primary-container: #001d32;
-      --md-secondary: #51606f;
-      --md-secondary-container: #d5e4f7;
-      --md-on-secondary-container: #0e1d2a;
-      --md-tertiary-container: #e3dfff;
-      --md-on-tertiary-container: #1b1749;
-      --md-outline-variant: rgba(116, 119, 127, 0.22);
-      --md-grid-line: rgba(0, 99, 153, 0.06);
-      --md-viewport-bg: linear-gradient(180deg, #e7eefb 0%, #f4f7ff 55%, #e5ecf9 100%);
-      --md-hud-bg: rgba(255, 255, 255, 0.85);
+      --md-primary-container: #d8e2ff;
+      --md-on-primary-container: #001a41;
+      --md-secondary-container: #dfe2f2;
+      --md-on-secondary-container: #171b28;
+      --md-outline-variant: rgba(118, 118, 128, 0.18);
+      --md-header-bg: rgba(250, 249, 253, 0.88);
+      --md-elevation-1: 0 1px 3px rgba(26, 27, 34, 0.06), 0 1px 2px rgba(26, 27, 34, 0.04);
+      --md-elevation-2: 0 6px 20px rgba(26, 27, 34, 0.07), 0 1px 4px rgba(26, 27, 34, 0.04);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #efeff7 100%);
+    }
+
+    html[data-accent="m3-terracotta"] {
+      --md-bg: #fdf7f5;
+      --md-surface: #ffffff;
+      --md-surface-low: #f8efec;
+      --md-surface-container: #f1e4df;
+      --md-surface-high: #e8d8d2;
+      --md-primary: #9a452e;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ffdad0;
+      --md-on-primary-container: #3b0900;
+      --md-secondary-container: #f5ded7;
+      --md-on-secondary-container: #2c1610;
+      --md-header-bg: rgba(253, 247, 245, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #f4e8e3 100%);
+    }
+    html[data-accent="fluent-blue"] {
+      --md-bg: #f3f3f3;
+      --md-surface: #ffffff;
+      --md-surface-low: #f9f9f9;
+      --md-surface-container: #ededed;
+      --md-surface-high: #e5e5e5;
+      --md-primary: #0067c0;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #d0e7ff;
+      --md-on-primary-container: #001f3d;
+      --md-secondary-container: #e8eef5;
+      --md-on-secondary-container: #1b2430;
+      --md-header-bg: rgba(243, 243, 243, 0.9);
+    }
+    html[data-accent="fluent-plum"] {
+      --md-bg: #f7f4fb;
+      --md-surface: #ffffff;
+      --md-surface-low: #f1ecf7;
+      --md-surface-container: #e8e0f2;
+      --md-surface-high: #ddd3eb;
+      --md-primary: #6b3fa0;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ebd9ff;
+      --md-on-primary-container: #260058;
+      --md-secondary-container: #e8dff4;
+      --md-on-secondary-container: #241934;
+      --md-header-bg: rgba(247, 244, 251, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #ede6f6 100%);
     }
 
     html.dark {
-      /* Material 3 Dark Color Tokens */
-      --md-bg: #0c1017;
-      --md-surface: #141923;
-      --md-surface-container: #181f2c;
-      --md-surface-container-high: #1f2737;
-      --md-on-surface: #e3e6ef;
-      --md-on-surface-variant: #b8becc;
-      --md-primary: #7fd0ff;
-      --md-on-primary: #00344f;
-      --md-primary-container: #004b73;
-      --md-on-primary-container: #cde5ff;
-      --md-secondary: #b9c8da;
-      --md-secondary-container: #2a3444;
-      --md-on-secondary-container: #d5e4f7;
-      --md-tertiary-container: #2d295c;
-      --md-on-tertiary-container: #e3dfff;
-      --md-outline-variant: rgba(196, 198, 208, 0.16);
-      --md-grid-line: rgba(127, 208, 255, 0.045);
-      --md-viewport-bg: linear-gradient(180deg, #131926 0%, #0a0e17 55%, #070a11 100%);
-      --md-hud-bg: rgba(15, 21, 33, 0.82);
+      --md-bg: #121318;
+      --md-surface: #1a1b22;
+      --md-surface-low: #16171d;
+      --md-surface-container: #21222b;
+      --md-surface-high: #2b2c37;
+      --md-on-surface: #e4e2ec;
+      --md-on-surface-variant: #c5c6d2;
+      --md-primary: #adc6ff;
+      --md-on-primary: #0d2c59;
+      --md-primary-container: #203d6e;
+      --md-on-primary-container: #d8e2ff;
+      --md-secondary-container: #2e3242;
+      --md-on-secondary-container: #dfe2f2;
+      --md-outline-variant: rgba(197, 198, 210, 0.14);
+      --md-header-bg: rgba(18, 19, 24, 0.9);
+      --md-elevation-1: 0 1px 3px rgba(0, 0, 0, 0.28), 0 1px 2px rgba(0, 0, 0, 0.18);
+      --md-elevation-2: 0 10px 28px rgba(0, 0, 0, 0.36), 0 2px 6px rgba(0, 0, 0, 0.22);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #242633 0%, #15161e 100%);
+    }
+
+    html.dark[data-accent="m3-terracotta"] {
+      --md-bg: #181210;
+      --md-surface: #221916;
+      --md-surface-low: #1d1512;
+      --md-surface-container: #2b201c;
+      --md-surface-high: #362823;
+      --md-primary: #ffb5a0;
+      --md-on-primary: #5e1705;
+      --md-primary-container: #7c2e19;
+      --md-on-primary-container: #ffdad0;
+      --md-secondary-container: #3b2a25;
+      --md-on-secondary-container: #f5ded7;
+      --md-header-bg: rgba(24, 18, 16, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #2e221e 0%, #16100e 100%);
+    }
+    html.dark[data-accent="fluent-blue"] {
+      --md-bg: #141414;
+      --md-surface: #1f1f1f;
+      --md-surface-low: #191919;
+      --md-surface-container: #292929;
+      --md-surface-high: #333333;
+      --md-primary: #4cc2ff;
+      --md-on-primary: #002b47;
+      --md-primary-container: #004b7a;
+      --md-on-primary-container: #d0e7ff;
+      --md-secondary-container: #2b323b;
+      --md-on-secondary-container: #dce6f2;
+      --md-header-bg: rgba(20, 20, 20, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #292929 0%, #171717 100%);
+    }
+    html.dark[data-accent="fluent-plum"] {
+      --md-bg: #16131c;
+      --md-surface: #1f1b27;
+      --md-surface-low: #1a1721;
+      --md-surface-container: #292334;
+      --md-surface-high: #342d42;
+      --md-primary: #d4b8ff;
+      --md-on-primary: #3b136c;
+      --md-primary-container: #522985;
+      --md-on-primary-container: #ebd9ff;
+      --md-secondary-container: #332a42;
+      --md-on-secondary-container: #e8dff4;
+      --md-header-bg: rgba(22, 19, 28, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #2c2638 0%, #15121b 100%);
+    }
+    html[data-accent^="fluent"] .m3-card,
+    html[data-accent^="fluent"] .m3-card-elevated {
+      border-radius: 12px !important;
     }
 
     body {
@@ -77,196 +169,242 @@
       background-color: var(--md-bg);
       color: var(--md-on-surface);
       overflow-x: hidden;
-      transition: background-color 0.25s ease, color 0.25s ease;
-    }
-
-    .studio-grid {
-      background-image:
-        linear-gradient(to right, var(--md-grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--md-grid-line) 1px, transparent 1px);
-      background-size: 48px 48px;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
     .m3-card {
       background-color: var(--md-surface);
       border: 1px solid var(--md-outline-variant);
-      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: var(--md-elevation-1);
+      transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
     }
-
+    .m3-card-elevated {
+      background-color: var(--md-surface);
+      border: 1px solid var(--md-outline-variant);
+      box-shadow: var(--md-elevation-2);
+    }
+    .m3-surface-low {
+      background-color: var(--md-surface-low);
+      border: 1px solid var(--md-outline-variant);
+    }
     .m3-surface-container {
       background-color: var(--md-surface-container);
       border: 1px solid var(--md-outline-variant);
     }
-
-    .m3-surface-high {
-      background-color: var(--md-surface-container-high);
-      border: 1px solid var(--md-outline-variant);
-    }
-
     .m3-header {
-      background-color: var(--md-hud-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background-color: var(--md-header-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--md-outline-variant);
     }
-
     .m3-text { color: var(--md-on-surface); }
     .m3-text-muted { color: var(--md-on-surface-variant); }
     .m3-primary-text { color: var(--md-primary); }
 
-    .m3-btn-filled {
-      background-color: var(--md-primary);
-      color: var(--md-on-primary);
-    }
-    .m3-btn-tonal {
-      background-color: var(--md-primary-container);
-      color: var(--md-on-primary-container);
-    }
-    .m3-btn-secondary {
-      background-color: var(--md-secondary-container);
-      color: var(--md-on-secondary-container);
-    }
+    .m3-btn-filled { background-color: var(--md-primary); color: var(--md-on-primary); }
+    .m3-btn-tonal { background-color: var(--md-primary-container); color: var(--md-on-primary-container); }
+    .m3-btn-secondary { background-color: var(--md-secondary-container); color: var(--md-on-secondary-container); }
 
     .m3-input {
-      background-color: var(--md-surface-container);
+      background-color: var(--md-surface-low);
       border: 1px solid var(--md-outline-variant);
       color: var(--md-on-surface);
     }
-    .m3-input:focus {
-      outline: none;
-      border-color: var(--md-primary);
-    }
-
+    .m3-input:focus { outline: none; border-color: var(--md-primary); }
     .m3-divider { border-color: var(--md-outline-variant); }
+    .m3-stage { background: var(--md-stage-bg); }
 
-    #viewport-wrapper {
-      background: var(--md-viewport-bg);
-    }
-    #viewport-canvas {
+    #viewport-canvas, #exp-canvas, #skills-canvas {
       touch-action: none;
       cursor: grab;
     }
-    #viewport-canvas:active {
+    #viewport-canvas:active, #exp-canvas:active, #skills-canvas:active {
       cursor: grabbing;
+    }
+
+    .milestone-active, .skill-highlight {
+      border-color: var(--md-primary) !important;
+      box-shadow: 0 0 0 1px var(--md-primary);
+    }
+
+    @media print {
+      header, #viewer, #gallery, #contact, footer, .no-print { display: none !important; }
+      body { background: #fff !important; color: #000 !important; }
+      #about { border: none !important; padding: 0 !important; }
     }
   </style>
 </head>
-<body class="studio-grid min-h-screen antialiased">
+<body class="min-h-screen antialiased">
 
-  <!-- Top Navigation -->
+  <!-- Top Navigation with Uncropped Responsive Material 3 & Fluent Theme Bar -->
   <header class="sticky top-0 z-40 m3-header">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-16">
-        <a href="#viewer" class="flex items-center gap-2.5 group">
-          <div class="w-9 h-9 rounded-xl m3-btn-filled flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-            <i data-lucide="box" class="w-5 h-5"></i>
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <!-- Primary Row -->
+      <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
+        <a href="#hero" class="flex items-center gap-2.5 group min-w-0">
+          <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-2xl m3-btn-tonal flex items-center justify-center font-bold text-xs sm:text-sm shrink-0">
+            HR
           </div>
-          <div>
-            <span class="font-bold m3-text tracking-tight text-sm sm:text-base block leading-none">HADAYA RAHMAN M</span>
-            <span class="text-[11px] m3-primary-text font-semibold tracking-wider uppercase">Software Engineer L2 &bull; Syncfusion</span>
+          <div class="min-w-0">
+            <span class="font-semibold m3-text tracking-tight text-sm sm:text-base block leading-none truncate">Hadaya Rahman M</span>
+            <span class="text-[10px] sm:text-[11px] m3-primary-text font-medium tracking-wide block truncate">Software Engineer L2 &bull; Syncfusion</span>
           </div>
         </a>
 
-        <nav class="hidden md:flex items-center gap-6 text-sm font-medium m3-text-muted">
-          <a href="#viewer" class="hover:opacity-80 transition-opacity">3D Controls</a>
-          <a href="#gallery" class="hover:opacity-80 transition-opacity">Control Suite</a>
-          <a href="#about" class="hover:opacity-80 transition-opacity">Experience &amp; Education</a>
-          <a href="#contact" class="hover:opacity-80 transition-opacity">Connect</a>
+        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium m3-text-muted">
+          <a href="#viewer" class="hover:opacity-75 transition-opacity">3D Studio</a>
+          <a href="#gallery" class="hover:opacity-75 transition-opacity">12 Controls</a>
+          <a href="#about" class="hover:opacity-75 transition-opacity">Experience &amp; Education</a>
+          <a href="#contact" class="hover:opacity-75 transition-opacity">Connect</a>
         </nav>
 
-        <div class="flex items-center gap-2">
-          <!-- Material 3 Theme Switch -->
-          <button id="btn-theme-toggle" type="button" aria-label="Toggle Light or Dark Theme" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text hover:opacity-90 transition-all">
-            <i id="theme-icon" data-lucide="sun" class="w-4 h-4 m3-primary-text"></i>
-            <span id="theme-label" class="hidden sm:inline">Theme</span>
-          </button>
+        <!-- Desktop Theme + Links (hidden on narrow mobile, shown cleanly on md+) -->
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <div class="flex items-center gap-1.5 p-1 rounded-full m3-surface-container" title="Material 3 & Fluent Palettes">
+            <button type="button" data-accent-btn="m3-indigo" title="Material 3 Indigo" aria-label="Material 3 Indigo" class="accent-btn w-5 h-5 rounded-full bg-[#395587] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="m3-terracotta" title="Material 3 Terracotta" aria-label="Material 3 Terracotta" class="accent-btn w-5 h-5 rounded-full bg-[#9a452e] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="fluent-blue" title="Fluent Cobalt" aria-label="Fluent Cobalt" class="accent-btn w-5 h-5 rounded-md bg-[#0067c0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="fluent-plum" title="Fluent Plum" aria-label="Fluent Plum" class="accent-btn w-5 h-5 rounded-md bg-[#6b3fa0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+          </div>
 
-          <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-secondary font-medium text-xs transition-all">
+          <div class="flex items-center p-1 rounded-full m3-surface-container">
+            <button type="button" data-set-theme="light" aria-label="Light Mode" class="theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-all">
+              <i data-lucide="sun" class="w-3.5 h-3.5"></i>
+              <span>Light</span>
+            </button>
+            <button type="button" data-set-theme="dark" aria-label="Dark Mode" class="theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium transition-all">
+              <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+              <span>Dark</span>
+            </button>
+          </div>
+
+          <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-secondary font-medium text-xs">
             <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
             LinkedIn
           </a>
-          <a href="#contact" class="hidden md:inline-flex px-4 py-2 rounded-full m3-btn-filled font-semibold text-xs transition-all shadow-sm">
-            Get in Touch
+          <a href="#contact" class="px-4 py-2 rounded-full m3-btn-filled font-medium text-xs">
+            Contact
           </a>
+        </div>
 
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-full m3-text hover:opacity-80 transition-opacity">
-            <i data-lucide="menu" class="w-6 h-6"></i>
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle menu" class="md:hidden p-2 rounded-full m3-surface-container m3-text shrink-0">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Row 2: Uncropped Theme & Light/Dark Bar -->
+      <div class="md:hidden flex flex-wrap items-center justify-between gap-2 pb-2.5 pt-1 border-t m3-divider">
+        <div class="flex items-center gap-1.5 p-1 rounded-full m3-surface-container">
+          <button type="button" data-accent-btn="m3-indigo" title="Material 3 Indigo" aria-label="Material 3 Indigo" class="accent-btn w-5 h-5 rounded-full bg-[#395587] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+          <button type="button" data-accent-btn="m3-terracotta" title="Material 3 Terracotta" aria-label="Material 3 Terracotta" class="accent-btn w-5 h-5 rounded-full bg-[#9a452e] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+          <button type="button" data-accent-btn="fluent-blue" title="Fluent Cobalt" aria-label="Fluent Cobalt" class="accent-btn w-5 h-5 rounded-md bg-[#0067c0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+          <button type="button" data-accent-btn="fluent-plum" title="Fluent Plum" aria-label="Fluent Plum" class="accent-btn w-5 h-5 rounded-md bg-[#6b3fa0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+        </div>
+
+        <div class="flex items-center p-1 rounded-full m3-surface-container">
+          <button type="button" data-set-theme="light" aria-label="Light Mode" class="theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all">
+            <i data-lucide="sun" class="w-3 h-3"></i>
+            <span>Light</span>
+          </button>
+          <button type="button" data-set-theme="dark" aria-label="Dark Mode" class="theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium transition-all">
+            <i data-lucide="moon" class="w-3 h-3"></i>
+            <span>Dark</span>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t m3-divider m3-card px-4 py-3 space-y-1.5">
-      <a href="#viewer" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">3D Controls</a>
-      <a href="#gallery" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">Control Suite</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t m3-divider m3-card px-4 py-3 space-y-2">
+      <a href="#viewer" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">3D Studio</a>
+      <a href="#gallery" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">12 Controls</a>
       <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">Experience &amp; Education</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold m3-primary-text">Connect</a>
     </div>
   </header>
 
   <main>
-    <!-- Hero + Interactive 3D Controls Studio -->
-    <section id="viewer" class="relative pt-6 pb-12 lg:pt-10 lg:pb-16">
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-8 pb-10 lg:pt-12 lg:pb-14">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Intro Header -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-6">
-          <div class="flex flex-col sm:flex-row sm:items-center gap-5 max-w-3xl">
-            <div class="relative shrink-0 self-start sm:self-center">
-              <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl p-0.5 m3-btn-filled shadow-md">
-                <img src="assets/profile.jpg" alt="Hadaya Rahman M" class="w-full h-full object-cover object-top rounded-[22px]" />
+        <div class="m3-card-elevated rounded-[28px] p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+              <div class="relative shrink-0 self-start sm:self-center">
+                <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] p-1 m3-surface-container shadow-sm">
+                  <img src="assets/profile.jpg" alt="Hadaya Rahman M" class="w-full h-full object-cover object-top rounded-[20px]" />
+                </div>
+                <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full m3-btn-tonal text-[10px] font-semibold whitespace-nowrap shadow-sm">SE Level 2</span>
               </div>
-              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full m3-btn-tonal text-[10px] font-bold whitespace-nowrap shadow-sm">SE Level 2</span>
+              <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full m3-btn-tonal text-xs font-medium mb-2.5">
+                  <span>Syncfusion &bull; Tamil Nadu, India &bull; Open to Next Role</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-bold m3-text tracking-tight leading-tight">
+                  Engineering <span class="m3-primary-text">Production UI Controls</span> Across .NET Platforms
+                </h1>
+              </div>
             </div>
-            <div>
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full m3-btn-tonal text-xs font-semibold mb-2.5">
-                <span class="w-2 h-2 rounded-full bg-current animate-pulse"></span>
-                Hadaya Rahman M &bull; Syncfusion &bull; Tamil Nadu, India
-              </div>
-              <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold m3-text tracking-tight leading-tight">
-                Engineering <span class="m3-primary-text">Scalable UI Controls</span> in 3D
-              </h1>
-              <p class="mt-2.5 m3-text-muted text-sm sm:text-base leading-relaxed">
-                C# &amp; .NET developer (MCA) specializing in .NET MAUI, WPF, WinUI, UWP, and WinForms. Explore interactive 3D depictions of the custom Calendar, Scheduler, Pickers, Gauges, Progress Bars, and Layout controls I build.
-              </p>
+
+            <p class="m3-text-muted text-sm sm:text-base leading-relaxed">
+              C# Developer with an MCA in Computer Software Engineering, building enterprise Syncfusion controls—Calendar, Scheduler, Date &amp; Time Pickers, Gauges, Progress Bars, Toolbar, Cards, Backdrop, and Shimmer—across .NET MAUI, WPF, WinUI, UWP, and WinForms.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a href="#about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full m3-btn-filled text-sm font-medium">
+                <i data-lucide="award" class="w-4 h-4"></i>
+                Experience &amp; Education
+              </a>
+              <a href="#viewer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full m3-btn-tonal text-sm font-medium">
+                <i data-lucide="box" class="w-4 h-4"></i>
+                Explore 12 3D Controls
+              </a>
+              <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-surface-container text-sm font-medium m3-text">
+                Control Suite
+              </a>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            <a href="#about" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-btn-tonal text-sm font-semibold transition-all">
-              <i data-lucide="award" class="w-4 h-4"></i>
-              Experience &amp; Education
-            </a>
-            <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-card text-sm font-medium m3-text transition-all">
-              <i data-lucide="layers" class="w-4 h-4 m3-primary-text"></i>
-              All 6 Controls
-            </a>
-            <button id="btn-inspect-active" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-btn-filled text-sm font-semibold transition-all shadow-sm">
-              <i data-lucide="info" class="w-4 h-4"></i>
-              Inspect Specs
-            </button>
+
+          <div class="lg:col-span-5">
+            <div id="hero-stage" class="m3-stage rounded-3xl border m3-divider h-72 sm:h-80 relative overflow-hidden">
+              <canvas id="hero-canvas" class="w-full h-full block"></canvas>
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 flex items-center justify-between px-3.5 py-1.5 rounded-full m3-card text-[11px] m3-text-muted">
+                <span>Interactive 3D UI Constellation</span>
+                <span class="m3-primary-text font-medium">Move cursor to tilt</span>
+              </div>
+            </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- 3D Viewport Container -->
+    <!-- Interactive 3D Controls Studio (10 Realistic Textured Models) -->
+    <section id="viewer" class="py-10 border-t m3-divider">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Interactive Inspector</span>
+            <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">3D Syncfusion Control Studio</h2>
+          </div>
+          <button id="btn-inspect-active" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-btn-tonal text-xs font-semibold self-start sm:self-auto">
+            <i data-lucide="info" class="w-4 h-4"></i>
+            Inspect Control Specs
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-          <!-- Left: Model Selector Sidebar -->
-          <div class="lg:col-span-3 m3-card rounded-3xl p-3.5 flex flex-col gap-2 order-2 lg:order-1 shadow-sm">
+          <div class="lg:col-span-3 m3-card rounded-3xl p-3.5 flex flex-col gap-2 order-2 lg:order-1">
             <div class="px-2 py-1.5 flex items-center justify-between">
-              <span class="text-xs font-semibold uppercase tracking-wider m3-text-muted">Custom Controls</span>
-              <span id="active-index-badge" class="text-[11px] font-mono m3-primary-text font-semibold">01 / 06</span>
+              <span class="text-xs font-semibold uppercase tracking-wider m3-text-muted">12 Custom Controls</span>
+              <span id="active-index-badge" class="text-[11px] font-mono m3-primary-text font-semibold">01 / 12</span>
             </div>
-            <div id="model-selector-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-2">
-              <!-- Populated by JS -->
-            </div>
+            <div id="model-selector-list" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-1 gap-1.5 max-h-[480px] overflow-y-auto pr-0.5"></div>
           </div>
 
-          <!-- Center/Right: Interactive Canvas + Studio Controls -->
-          <div class="lg:col-span-9 m3-card rounded-3xl overflow-hidden flex flex-col order-1 lg:order-2 relative shadow-md">
-            <!-- Top HUD Bar -->
-            <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 border-b m3-divider m3-surface-container">
+          <div class="lg:col-span-9 m3-card-elevated rounded-3xl overflow-hidden flex flex-col order-1 lg:order-2 relative">
+            <div class="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 border-b m3-divider m3-surface-low">
               <div class="flex items-center gap-3">
-                <span id="hud-model-category" class="px-2.5 py-0.5 rounded-full m3-btn-tonal text-xs font-semibold">Scheduling</span>
-                <h2 id="hud-model-title" class="text-sm sm:text-base font-bold m3-text">Calendar Control</h2>
+                <span id="hud-model-category" class="px-3 py-0.5 rounded-full m3-btn-tonal text-xs font-semibold">Scheduling</span>
+                <h3 id="hud-model-title" class="text-sm sm:text-base font-bold m3-text">SfCalendar</h3>
               </div>
               <div class="flex items-center gap-4 text-xs font-mono m3-text-muted">
                 <span class="flex items-center gap-1.5">
@@ -280,50 +418,47 @@
               </div>
             </div>
 
-            <!-- WebGL Canvas Wrapper -->
-            <div id="viewport-wrapper" class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px]">
+            <div id="viewport-wrapper" class="m3-stage relative w-full h-[360px] sm:h-[430px] lg:h-[480px]">
               <canvas id="viewport-canvas" class="w-full h-full block"></canvas>
 
-              <!-- Floating Interaction Hint -->
-              <div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1.5 rounded-full m3-card text-[11px] m3-text-muted flex items-center gap-2 shadow-sm">
+              <div class="pointer-events-none absolute bottom-3 left-3 px-3 py-1.5 rounded-full m3-card text-[11px] m3-text-muted flex items-center gap-2">
                 <i data-lucide="mouse" class="w-3.5 h-3.5 m3-primary-text"></i>
                 <span>Drag to orbit &bull; Scroll/Pinch to zoom</span>
               </div>
 
-              <!-- Floating Quick Actions -->
-              <div class="absolute top-3 right-3 flex items-center gap-2">
-                <button id="btn-toggle-rotate" type="button" title="Toggle Auto-Rotate" class="px-3 py-1.5 rounded-full m3-btn-tonal text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+              <div class="absolute top-3 right-3 flex flex-wrap items-center gap-2 justify-end">
+                <button id="btn-explode" type="button" title="Explode 3D Layers" class="px-3 py-1.5 rounded-full m3-surface-container m3-text text-xs font-medium flex items-center gap-1.5 transition-all">
+                  <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                  <span class="hidden sm:inline">Explode Layers</span>
+                </button>
+                <button id="btn-toggle-rotate" type="button" title="Toggle Auto-Rotate" class="px-3 py-1.5 rounded-full m3-btn-tonal text-xs font-medium flex items-center gap-1.5 transition-all">
                   <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">Auto-Rotate</span>
                 </button>
-                <button id="btn-toggle-anim" type="button" title="Play/Pause Animation" class="px-3 py-1.5 rounded-full m3-btn-tonal text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+                <button id="btn-toggle-anim" type="button" title="Play/Pause Animation" class="px-3 py-1.5 rounded-full m3-btn-tonal text-xs font-medium flex items-center gap-1.5 transition-all">
                   <i data-lucide="pause" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">Animate</span>
                 </button>
-                <button id="btn-reset-cam" type="button" title="Reset Camera" class="px-3 py-1.5 rounded-full m3-card m3-text text-xs font-semibold flex items-center gap-1.5 shadow-sm transition-all">
+                <button id="btn-reset-cam" type="button" title="Reset Camera" class="px-3 py-1.5 rounded-full m3-card m3-text text-xs font-medium flex items-center gap-1.5 transition-all">
                   <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
                   <span class="hidden sm:inline">Reset</span>
                 </button>
               </div>
             </div>
 
-            <!-- Bottom Studio Toolbar -->
-            <div class="px-4 py-3 border-t m3-divider m3-surface-container flex flex-wrap items-center justify-between gap-4">
-              <!-- Shading Mode -->
+            <div class="px-5 py-3.5 border-t m3-divider m3-surface-low flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold m3-text-muted mr-1">Shading:</span>
-                <button type="button" data-shade="pbr" class="shade-btn px-3 py-1 rounded-full text-xs font-semibold m3-btn-filled transition-colors">PBR</button>
-                <button type="button" data-shade="wireframe" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors">Wireframe</button>
-                <button type="button" data-shade="clay" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors">Clay</button>
-                <button type="button" data-shade="hologram" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors">Hologram</button>
+                <span class="text-xs font-medium m3-text-muted mr-1">Surface:</span>
+                <button type="button" data-shade="pbr" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-btn-filled transition-colors">Realistic UI</button>
+                <button type="button" data-shade="clay" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Clay</button>
+                <button type="button" data-shade="wireframe" class="shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Wireframe</button>
               </div>
 
-              <!-- Lighting Presets -->
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-xs font-semibold m3-text-muted mr-1">Lighting:</span>
-                <button type="button" data-light="studio" class="light-btn px-3 py-1 rounded-full text-xs font-semibold m3-btn-tonal transition-colors">Studio</button>
-                <button type="button" data-light="cyber" class="light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors">Cyberpunk</button>
-                <button type="button" data-light="sunset" class="light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors">Golden</button>
+                <span class="text-xs font-medium m3-text-muted mr-1">Lighting:</span>
+                <button type="button" data-light="studio" class="light-btn px-3 py-1 rounded-full text-xs font-medium m3-btn-tonal transition-colors">Studio</button>
+                <button type="button" data-light="daylight" class="light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Daylight</button>
+                <button type="button" data-light="warm" class="light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Warm</button>
               </div>
             </div>
           </div>
@@ -336,81 +471,109 @@
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
-            <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight">Custom UI Control Suite</h2>
-            <p class="mt-1.5 m3-text-muted text-sm">Filter by control category or load any component into the interactive 3D viewport.</p>
+            <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">12 Production Controls</span>
+            <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">Syncfusion UI Control Suite</h2>
+            <p class="mt-1 m3-text-muted text-sm">Realistic 3D models rendered with high-DPI UI textures. Click any control to inspect and explode its layers.</p>
           </div>
-          <!-- Category Filters -->
           <div id="category-filters" class="flex flex-wrap gap-2">
-            <button type="button" data-cat="All" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-btn-filled transition-colors">All</button>
-            <button type="button" data-cat="Scheduling" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors">Scheduling</button>
-            <button type="button" data-cat="Pickers" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors">Pickers</button>
-            <button type="button" data-cat="Data Viz" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors">Data Viz</button>
-            <button type="button" data-cat="Indicators" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors">Indicators</button>
-            <button type="button" data-cat="Layout & FX" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors">Layout &amp; FX</button>
+            <button type="button" data-cat="All" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-btn-filled transition-colors">All (12)</button>
+            <button type="button" data-cat="Scheduling" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Scheduling</button>
+            <button type="button" data-cat="Pickers" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Pickers</button>
+            <button type="button" data-cat="Data Viz" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Gauges</button>
+            <button type="button" data-cat="Indicators" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Progress</button>
+            <button type="button" data-cat="Layout & FX" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors">Layout &amp; FX</button>
           </div>
         </div>
 
-        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <!-- Populated by JS -->
-        </div>
+        <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
       </div>
     </section>
 
-    <!-- Highlighted Experience, Education & Resume Summary -->
+    <!-- Highlighted Experience, Education & Functional 3D Skills -->
     <section id="about" class="py-16 border-t m3-divider">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <!-- Section Banner -->
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div>
-            <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Resume Profile &amp; Credentials</span>
+            <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Interactive 3D Resume</span>
             <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">Experience, Education &amp; Core Stack</h2>
-            <p class="m3-text-muted text-sm mt-1">2 years 9 months of production UI framework engineering at Syncfusion backed by an MCA in Computer Software Engineering.</p>
+            <p class="m3-text-muted text-sm mt-1">Click any Syncfusion role, 3D platform layer, or 3D Skill Core node to explore your engineering stack.</p>
           </div>
-          <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-btn-tonal text-xs font-semibold transition-colors self-start md:self-auto">
-            <i data-lucide="linkedin" class="w-4 h-4"></i>
-            Verify on LinkedIn
-          </a>
+          <div class="flex flex-wrap items-center gap-2 no-print">
+            <button id="btn-print-resume" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
+              Print / Save PDF
+            </button>
+            <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-btn-tonal text-xs font-semibold">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              Verify on LinkedIn
+            </a>
+          </div>
         </div>
 
-        <!-- Top Profile & Education Highlight Row -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          <!-- Left: Candidate Summary Card with Photo -->
-          <div class="lg:col-span-5 m3-card rounded-3xl p-6 flex flex-col justify-between shadow-sm">
-            <div>
-              <div class="flex items-center gap-4">
-                <img src="assets/profile.jpg" alt="Hadaya Rahman M" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-sky-400/50 shadow-sm shrink-0" />
-                <div>
-                  <h3 class="text-xl font-bold m3-text">Hadaya Rahman M</h3>
-                  <p class="text-xs font-semibold m3-primary-text mt-0.5">Software Engineer Level 2 @ Syncfusion</p>
-                  <p class="text-xs m3-text-muted mt-1 flex items-center gap-1">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-                    Ramanathapuram / Chennai, Tamil Nadu, India
-                  </p>
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="m3-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-4">
+                  <img src="assets/profile.jpg" alt="Hadaya Rahman M" class="w-20 h-20 rounded-2xl object-cover object-top border m3-divider shrink-0" />
+                  <div>
+                    <h3 class="text-xl font-bold m3-text">Hadaya Rahman M</h3>
+                    <p class="text-xs font-semibold m3-primary-text mt-0.5">Software Engineer Level 2 @ Syncfusion</p>
+                    <p class="text-xs m3-text-muted mt-1 flex items-center gap-1">
+                      <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+                      Ramanathapuram / Chennai, Tamil Nadu, India
+                    </p>
+                  </div>
+                </div>
+                <p class="m3-text-muted text-sm mt-4 leading-relaxed">
+                  Specializing in <strong class="m3-text">.NET MAUI, WinUI, WPF, WinForms, and UWP</strong>. Experienced in leading team workflows, resolving customer support escalations, and combining <strong class="m3-text">.NET MAUI with SQLite, Firebase, and AI prompt engineering</strong>.
+                </p>
+              </div>
+              <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t m3-divider">
+                <div class="m3-surface-low rounded-2xl p-3 text-center">
+                  <div class="text-lg font-bold m3-text">2y 9m</div>
+                  <div class="text-[11px] m3-text-muted">Syncfusion</div>
+                </div>
+                <div class="m3-surface-low rounded-2xl p-3 text-center">
+                  <div class="text-lg font-bold m3-primary-text">10+</div>
+                  <div class="text-[11px] m3-text-muted">UI Controls</div>
+                </div>
+                <div class="m3-surface-low rounded-2xl p-3 text-center">
+                  <div class="text-lg font-bold m3-primary-text">MCA</div>
+                  <div class="text-[11px] m3-text-muted">Software Eng.</div>
                 </div>
               </div>
-              <p class="m3-text-muted text-sm mt-4 leading-relaxed">
-                C# Developer specializing in cross-platform and desktop application engineering with <strong class="m3-text">.NET MAUI, WinUI, WPF, WinForms, and UWP</strong>. Experienced in leading team workflows, high-priority technical support escalations, and building intelligent apps combining <strong class="m3-text">.NET MAUI, SQLite, Firebase, and AI prompt engineering</strong>.
-              </p>
             </div>
-            <div class="grid grid-cols-3 gap-3 mt-5 pt-4 border-t m3-divider">
-              <div class="m3-surface-container rounded-2xl p-3 text-center">
-                <div class="text-lg font-extrabold m3-text">2y 9m</div>
-                <div class="text-[11px] m3-text-muted">Syncfusion</div>
+
+            <div class="m3-card rounded-3xl overflow-hidden flex-1 flex flex-col">
+              <div class="px-5 py-3 border-b m3-divider m3-surface-low flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold m3-text">Interactive 3D Platform Stack</span>
+                <span id="exp-3d-label" class="text-[11px] m3-primary-text font-medium truncate">SE Level 2 &bull; All 5 Stacks</span>
               </div>
-              <div class="m3-surface-container rounded-2xl p-3 text-center">
-                <div class="text-lg font-extrabold m3-primary-text">5</div>
-                <div class="text-[11px] m3-text-muted">.NET UI Stacks</div>
+              <div class="m3-stage h-56 relative">
+                <canvas id="exp-canvas" class="w-full h-full block"></canvas>
+                <div class="pointer-events-none absolute bottom-2.5 left-3 px-2.5 py-1 rounded-full m3-card text-[10px] m3-text-muted">
+                  Tap any 3D layer or pill below
+                </div>
               </div>
-              <div class="m3-surface-container rounded-2xl p-3 text-center">
-                <div class="text-lg font-extrabold m3-primary-text">MCA</div>
-                <div class="text-[11px] m3-text-muted">Software Eng.</div>
+              <div class="p-3.5 border-t m3-divider space-y-2.5">
+                <div id="stack-pills" class="flex flex-wrap gap-1.5">
+                  <button type="button" data-stack="all" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-semibold m3-btn-filled">All</button>
+                  <button type="button" data-stack="maui" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted">.NET MAUI</button>
+                  <button type="button" data-stack="wpf" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted">WPF</button>
+                  <button type="button" data-stack="winui" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted">WinUI</button>
+                  <button type="button" data-stack="uwp" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted">UWP</button>
+                  <button type="button" data-stack="winforms" class="stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted">WinForms</button>
+                </div>
+                <div id="stack-detail" class="text-xs m3-text-muted m3-surface-low rounded-xl px-3 py-2">
+                  All 5 .NET UI Frameworks active at Syncfusion.
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Right: Highlighted Education Block -->
-          <div class="lg:col-span-7 m3-card rounded-3xl p-6 flex flex-col justify-between shadow-sm">
-            <div>
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="m3-card rounded-3xl p-6">
               <div class="flex items-center gap-2.5 mb-4">
                 <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center">
                   <i data-lucide="graduation-cap" class="w-5 h-5"></i>
@@ -418,199 +581,214 @@
                 <h3 class="text-lg font-bold m3-text">Education</h3>
               </div>
 
-              <div class="space-y-4">
-                <div class="rounded-2xl m3-surface-container p-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full m3-btn-tonal text-[11px] font-semibold">Postgraduate Degree</span>
-                    <span class="text-xs font-mono m3-primary-text font-semibold">Oct 2021 &ndash; Jul 2023</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="rounded-2xl m3-surface-low p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full m3-btn-tonal text-[11px] font-semibold">Postgraduate</span>
+                    <span class="text-xs font-mono m3-primary-text font-medium">Oct 2021 &ndash; Jul 2023</span>
                   </div>
-                  <h4 class="text-base font-bold m3-text mt-2">Master of Computer Applications (MCA) &mdash; Computer Software Engineering</h4>
-                  <p class="text-sm m3-text-muted mt-0.5">Mohamed Sathak Engineering College, Kilakarai</p>
+                  <h4 class="text-sm font-bold m3-text mt-2">MCA &mdash; Computer Software Engineering</h4>
+                  <p class="text-xs m3-text-muted mt-1">Mohamed Sathak Engineering College, Kilakarai</p>
                   <div class="flex flex-wrap gap-1.5 mt-3">
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">Core Java</span>
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">Spring Boot</span>
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">Software Engineering</span>
+                    <span class="px-2 py-0.5 rounded-full m3-surface-container text-[11px] m3-text">Core Java</span>
+                    <span class="px-2 py-0.5 rounded-full m3-surface-container text-[11px] m3-text">Spring Boot</span>
                   </div>
                 </div>
 
-                <div class="rounded-2xl m3-surface-container p-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <span class="px-2.5 py-0.5 rounded-full m3-btn-secondary text-[11px] font-semibold">Undergraduate Degree</span>
-                    <span class="text-xs font-mono m3-primary-text font-semibold">2018 &ndash; 2021</span>
+                <div class="rounded-2xl m3-surface-low p-4">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full m3-btn-secondary text-[11px] font-semibold">Undergraduate</span>
+                    <span class="text-xs font-mono m3-primary-text font-medium">2018 &ndash; 2021</span>
                   </div>
-                  <h4 class="text-base font-bold m3-text mt-2">Bachelor of Computer Applications (BCA) &mdash; Computer Science</h4>
-                  <p class="text-sm m3-text-muted mt-0.5">Syed Hameetha Arts and Science College, Kilakarai</p>
+                  <h4 class="text-sm font-bold m3-text mt-2">BCA &mdash; Computer Science</h4>
+                  <p class="text-xs m3-text-muted mt-1">Syed Hameetha Arts &amp; Science College, Kilakarai</p>
                   <div class="flex flex-wrap gap-1.5 mt-3">
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">C++</span>
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">Project Management</span>
-                    <span class="px-2.5 py-0.5 rounded-full m3-surface-high text-[11px] m3-text">Computer Science</span>
+                    <span class="px-2 py-0.5 rounded-full m3-surface-container text-[11px] m3-text">C++</span>
+                    <span class="px-2 py-0.5 rounded-full m3-surface-container text-[11px] m3-text">Project Management</span>
                   </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="m3-card rounded-3xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center">
+                    <i data-lucide="briefcase" class="w-5 h-5"></i>
+                  </div>
+                  <div>
+                    <h3 class="text-lg font-bold m3-text">Work Experience &mdash; Syncfusion</h3>
+                    <p class="text-xs m3-text-muted">2 yrs 9 mos &bull; Chennai, Tamil Nadu, India</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full m3-btn-tonal text-xs font-semibold">Currently Active</span>
+              </div>
+
+              <div class="space-y-3.5">
+                <button type="button" data-milestone="se2" class="milestone-card milestone-active w-full text-left rounded-2xl m3-surface-low p-4 transition-all">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-bold m3-text text-sm sm:text-base">Software Engineer Level 2</h4>
+                    <span class="text-xs font-mono m3-primary-text font-semibold">Jan 2026 &ndash; Present (Remote)</span>
+                  </div>
+                  <ul class="mt-2 space-y-1 text-xs sm:text-sm m3-text-muted list-disc list-inside">
+                    <li>Build and maintain Calendar, Scheduler, Date Picker, and Time Picker controls across .NET MAUI, WPF, WinUI, WinForms, and UWP.</li>
+                    <li>Lead team workflows, mentor developers, manage escalations, and integrate SQLite, Firebase, and AI prompt engineering.</li>
+                  </ul>
+                </button>
+
+                <button type="button" data-milestone="se1" class="milestone-card w-full text-left rounded-2xl m3-surface-low p-4 transition-all">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h4 class="font-bold m3-text text-sm sm:text-base">Software Engineer Level 1</h4>
+                    <span class="text-xs font-mono m3-primary-text font-semibold">Nov 2024 &ndash; Jan 2026 (Remote)</span>
+                  </div>
+                  <ul class="mt-2 space-y-1 text-xs sm:text-sm m3-text-muted list-disc list-inside">
+                    <li>Built .NET MAUI Linear &amp; Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.</li>
+                    <li>Maintained WPF/WinUI/UWP/WinForms pickers &amp; gauges and handled root-cause debugging.</li>
+                  </ul>
+                </button>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  <button type="button" data-milestone="jr" class="milestone-card text-left rounded-2xl m3-surface-low p-4 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="font-bold m3-text text-sm">Junior Developer</h4>
+                      <span class="text-[11px] font-mono m3-text-muted">Jul &ndash; Nov 2024</span>
+                    </div>
+                    <p class="mt-1.5 text-xs m3-text-muted">Developed .NET MAUI XAML interfaces, maintained Xamarin apps, and wrote UI automation regression scripts.</p>
+                  </button>
+                  <button type="button" data-milestone="trainee" class="milestone-card text-left rounded-2xl m3-surface-low p-4 transition-all">
+                    <div class="flex items-center justify-between gap-2">
+                      <h4 class="font-bold m3-text text-sm">Trainee</h4>
+                      <span class="text-[11px] font-mono m3-text-muted">Apr &ndash; Jul 2024</span>
+                    </div>
+                    <p class="mt-1.5 text-xs m3-text-muted">Built cross-platform C#, Xamarin, and .NET MAUI foundations, XAML layouts, and data-binding components.</p>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Highlighted Experience Timeline (Syncfusion) -->
-        <div class="m3-card rounded-3xl p-6 shadow-sm">
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-            <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center">
-                <i data-lucide="briefcase" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <h3 class="text-lg font-bold m3-text">Work Experience &mdash; Syncfusion</h3>
-                <p class="text-xs m3-text-muted">2 yrs 9 mos &bull; Chennai, Tamil Nadu, India</p>
-              </div>
+        <!-- Functional Interactive 3D Skill Explorer + Framework Matrix -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 m3-card rounded-3xl overflow-hidden flex flex-col">
+            <div class="px-5 py-3.5 border-b m3-divider m3-surface-low flex items-center justify-between">
+              <span class="text-xs font-semibold m3-text">Interactive 3D Skill Explorer</span>
+              <span class="text-[11px] m3-primary-text font-medium">Tap a node or domain pill</span>
             </div>
-            <span class="px-3 py-1 rounded-full m3-btn-tonal text-xs font-semibold">Currently Active</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="rounded-2xl m3-surface-container p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold m3-text text-sm sm:text-base">Software Engineer Level 2</h4>
-                <span class="text-xs font-mono m3-primary-text font-semibold">Jan 2026 &ndash; Present (Remote)</span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                <li>Build and maintain scalable Calendar, Scheduler, Date Picker, and Time Picker controls across .NET MAUI, WPF, WinUI, WinForms, and UWP using C#.</li>
-                <li>Lead team workflows, mentor developers, and resolve high-priority customer support escalations.</li>
-                <li>Integrate SQLite, Firebase, and AI prompt engineering into .NET MAUI workflows.</li>
-              </ul>
+            <div class="m3-stage h-56 relative">
+              <canvas id="skills-canvas" class="w-full h-full block"></canvas>
             </div>
-
-            <div class="rounded-2xl m3-surface-container p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold m3-text text-sm sm:text-base">Software Engineer Level 1</h4>
-                <span class="text-xs font-mono m3-primary-text font-semibold">Nov 2024 &ndash; Jan 2026 (Remote)</span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                <li>Engineered .NET MAUI custom controls: Linear &amp; Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.</li>
-                <li>Maintained Calendar, Date/Time Pickers, and Gauges across WPF, WinUI, UWP, and WinForms.</li>
-                <li>Handled customer support escalations, root-cause debugging, and production bug fixes.</li>
-              </ul>
-            </div>
-
-            <div class="rounded-2xl m3-surface-container p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold m3-text text-sm sm:text-base">Junior Developer</h4>
-                <span class="text-xs font-mono m3-primary-text font-semibold">Jul 2024 &ndash; Nov 2024 (Remote)</span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                <li>Developed .NET MAUI interfaces in XAML and maintained legacy Xamarin applications.</li>
-                <li>Contributed to .NET MAUI Gauges, Progress Bars, and layout controls; wrote UI automation test scripts to prevent regressions.</li>
-              </ul>
-            </div>
-
-            <div class="rounded-2xl m3-surface-container p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h4 class="font-bold m3-text text-sm sm:text-base">Trainee</h4>
-                <span class="text-xs font-mono m3-text-muted">Apr 2024 &ndash; Jul 2024 (On-site)</span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                <li>Built foundational cross-platform mobile &amp; desktop engineering skills in C#, Xamarin, and .NET MAUI.</li>
-                <li>Created XAML UI layouts, data-binding flows, and reusable components during the Xamarin-to-MAUI transition.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        <!-- Framework-by-Control Coverage & Technical Skills -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div class="lg:col-span-7 m3-card rounded-3xl p-6 space-y-3 shadow-sm">
-            <div class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Custom Control Coverage by Framework</div>
-            <div class="space-y-3 text-xs sm:text-sm">
-              <div class="p-3.5 rounded-2xl m3-surface-container">
-                <span class="font-bold m3-text block mb-1">.NET MAUI (Full Control Suite)</span>
-                <span class="m3-text-muted">Calendar, Scheduler, Date Picker, Time Picker, Linear &amp; Radial Gauge, Linear / Circular / Step Progress Bar, Toolbar, Cards, Backdrop Page, Shimmer</span>
-              </div>
-              <div class="p-3.5 rounded-2xl m3-surface-container">
-                <span class="font-bold m3-text block mb-1">WPF, WinUI &amp; UWP</span>
-                <span class="m3-text-muted">Calendar, Date Picker, Time Picker, Linear &amp; Radial Gauges</span>
-              </div>
-              <div class="p-3.5 rounded-2xl m3-surface-container">
-                <span class="font-bold m3-text block mb-1">WinForms</span>
-                <span class="m3-text-muted">Calendar, Date Picker, Time Picker</span>
+            <div class="p-4 border-t m3-divider space-y-3">
+              <div id="skill-domain-pills" class="flex flex-wrap gap-1.5"></div>
+              <div class="m3-surface-low rounded-2xl p-3.5">
+                <div id="skill-domain-title" class="text-xs font-bold m3-primary-text">C# &amp; .NET MAUI</div>
+                <p id="skill-domain-desc" class="text-xs m3-text-muted mt-1 leading-relaxed">Primary cross-platform UI stack: SfCalendar, SfScheduler, Pickers, Gauges, Progress Bars, Toolbar, Cards, Backdrop, and Shimmer.</p>
               </div>
             </div>
           </div>
 
-          <div class="lg:col-span-5 m3-card rounded-3xl p-6 space-y-4 shadow-sm">
-            <div class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Technical Skills &amp; Tools</div>
-            <div>
-              <div class="text-xs font-medium m3-text-muted mb-2">Languages &amp; Frameworks</div>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-1 rounded-full m3-btn-tonal text-xs font-semibold">C#</span>
-                <span class="px-2.5 py-1 rounded-full m3-btn-tonal text-xs font-semibold">.NET MAUI</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">WPF</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">WinUI</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">WinForms</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">UWP</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">XAML</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Xamarin</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Core Java</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Spring Boot</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">C++</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">JavaScript</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">CSS</span>
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="m3-card rounded-3xl p-6 space-y-3">
+              <div class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Custom Control Coverage by Framework</div>
+              <div class="space-y-2.5 text-xs sm:text-sm">
+                <div class="p-3.5 rounded-2xl m3-surface-low">
+                  <span class="font-semibold m3-text block mb-1">.NET MAUI (Full Control Suite)</span>
+                  <span class="m3-text-muted">Calendar, Scheduler, Date Picker, Time Picker, Linear &amp; Radial Gauge, Linear / Circular / Step Progress Bar, Toolbar, Cards, Backdrop Page, Shimmer</span>
+                </div>
+                <div class="p-3.5 rounded-2xl m3-surface-low">
+                  <span class="font-semibold m3-text block mb-1">WPF, WinUI &amp; UWP</span>
+                  <span class="m3-text-muted">Calendar, Date Picker, Time Picker, Linear &amp; Radial Gauges</span>
+                </div>
+                <div class="p-3.5 rounded-2xl m3-surface-low">
+                  <span class="font-semibold m3-text block mb-1">WinForms</span>
+                  <span class="m3-text-muted">Calendar, Date Picker, Time Picker</span>
+                </div>
               </div>
             </div>
-            <div>
-              <div class="text-xs font-medium m3-text-muted mb-2">Data, AI &amp; Engineering</div>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="px-2.5 py-1 rounded-full m3-btn-secondary text-xs font-semibold">SQLite</span>
-                <span class="px-2.5 py-1 rounded-full m3-btn-secondary text-xs font-semibold">Firebase</span>
-                <span class="px-2.5 py-1 rounded-full m3-btn-secondary text-xs font-semibold">AI &amp; Prompt Engineering</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">UI Automation</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Debugging</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Team Management</span>
-                <span class="px-2.5 py-1 rounded-full m3-surface-container text-xs m3-text">Technical Support</span>
+
+            <div class="m3-card rounded-3xl p-6 space-y-3 flex-1">
+              <div class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Technical Skills Matrix</div>
+              <div id="skill-chips-grid" class="flex flex-wrap gap-1.5">
+                <button type="button" data-domain="maui" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">C#</button>
+                <button type="button" data-domain="maui" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">.NET MAUI</button>
+                <button type="button" data-domain="maui" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">XAML</button>
+                <button type="button" data-domain="maui" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Xamarin</button>
+                <button type="button" data-domain="desktop" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">WPF</button>
+                <button type="button" data-domain="desktop" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">WinUI</button>
+                <button type="button" data-domain="desktop" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">UWP</button>
+                <button type="button" data-domain="winforms" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">WinForms</button>
+                <button type="button" data-domain="data" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">SQLite</button>
+                <button type="button" data-domain="data" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Firebase</button>
+                <button type="button" data-domain="ai" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">AI &amp; Prompt Engineering</button>
+                <button type="button" data-domain="qa" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">UI Automation</button>
+                <button type="button" data-domain="qa" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Debugging</button>
+                <button type="button" data-domain="qa" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Team Management</button>
+                <button type="button" data-domain="qa" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Technical Support</button>
+                <button type="button" data-domain="edu" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Core Java</button>
+                <button type="button" data-domain="edu" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">Spring Boot</button>
+                <button type="button" data-domain="edu" class="skill-chip px-3 py-1 rounded-full m3-surface-container text-xs m3-text transition-all cursor-pointer hover:opacity-85">C++</button>
               </div>
+              <p id="skill-chip-note" class="text-xs m3-text-muted pt-1">Tap any skill chip above to sync the 3D Skill Explorer and view domain details.</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section (Delivers to Gmail) -->
+    <!-- Contact Section -->
     <section id="contact" class="py-14 border-t m3-divider">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="m3-card rounded-3xl p-6 sm:p-10 shadow-md">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-            <div>
-              <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight">Connect With Hadaya</h2>
-              <p class="m3-text-muted text-sm mt-1">Messages sent here are delivered directly to <strong class="m3-text">hadhayarahman@gmail.com</strong>.</p>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="m3-card-elevated rounded-[28px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="m3-stage rounded-3xl border m3-divider h-48 relative overflow-hidden">
+              <canvas id="contact-canvas" class="w-full h-full block"></canvas>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <a href="mailto:hadhayarahman@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-tonal text-xs font-semibold transition-colors">
-                <i data-lucide="mail" class="w-3.5 h-3.5"></i>
-                Email Directly
-              </a>
-              <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-secondary text-xs font-semibold transition-colors">
-                <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
-                LinkedIn
-              </a>
-              <button id="btn-copy-profile" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-medium m3-text transition-colors">
-                <i data-lucide="copy" class="w-3.5 h-3.5 m3-primary-text"></i>
-                <span>Copy URL</span>
-              </button>
+            <div class="space-y-2.5">
+              <h2 class="text-2xl font-bold m3-text tracking-tight">Connect With Hadaya</h2>
+              <p class="m3-text-muted text-xs sm:text-sm">Reach out directly for software engineering roles, .NET UI consulting, or collaboration.</p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <a href="https://wa.me/918220419400" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold shadow-sm transition-colors">
+                  <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                  WhatsApp
+                </a>
+                <a href="tel:+918220419400" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-semibold shadow-sm transition-colors">
+                  <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                  Call
+                </a>
+                <a href="mailto:hadhayarahman@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-filled text-xs font-semibold shadow-sm transition-opacity hover:opacity-90">
+                  <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+                  Email
+                </a>
+                <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#0a66c2] hover:bg-[#004182] text-white text-xs font-semibold shadow-sm transition-colors">
+                  <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+                  LinkedIn
+                </a>
+                <a href="https://github.com/Hadaya236" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#24292f] hover:bg-[#1b1f23] text-white text-xs font-semibold shadow-sm transition-colors border border-white/15">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                  GitHub
+                </a>
+                <a href="https://www.instagram.com/hadaya_19_?dmpr=eXlvNDQ3OWN3cDNn" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gradient-to-r from-[#d62976] to-[#fa7e1e] hover:opacity-90 text-white text-xs font-semibold shadow-sm transition-opacity">
+                  <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                  Instagram
+                </a>
+              </div>
             </div>
           </div>
 
-          <form id="contact-form" class="space-y-4">
+          <form id="contact-form" class="lg:col-span-8 space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="c-name" class="block text-xs font-semibold m3-text-muted mb-1.5">Your Name</label>
+                <label for="c-name" class="block text-xs font-medium m3-text-muted mb-1.5">Your Name</label>
                 <input id="c-name" name="name" type="text" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors" />
               </div>
               <div>
-                <label for="c-email" class="block text-xs font-semibold m3-text-muted mb-1.5">Email Address</label>
+                <label for="c-email" class="block text-xs font-medium m3-text-muted mb-1.5">Email Address</label>
                 <input id="c-email" name="email" type="email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors" />
               </div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label for="c-type" class="block text-xs font-semibold m3-text-muted mb-1.5">Target Platform</label>
+                <label for="c-type" class="block text-xs font-medium m3-text-muted mb-1.5">Target Platform</label>
                 <select id="c-type" name="platform" class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors">
                   <option value=".NET MAUI">.NET MAUI (iOS / Android / Desktop)</option>
                   <option value="WPF / WinUI / UWP">WPF / WinUI / UWP</option>
@@ -619,21 +797,20 @@
                 </select>
               </div>
               <div>
-                <label for="c-budget" class="block text-xs font-semibold m3-text-muted mb-1.5">Focus Area</label>
+                <label for="c-budget" class="block text-xs font-medium m3-text-muted mb-1.5">Focus Area</label>
                 <select id="c-budget" name="focus" class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors">
+                  <option value="Software Engineer Role">Software Engineer Role</option>
                   <option value="Custom UI Controls">Custom UI Controls</option>
-                  <option value="Scheduling & Pickers">Scheduling &amp; Pickers</option>
-                  <option value="Data Visualization & Gauges">Data Visualization &amp; Gauges</option>
                   <option value="Technical Consultation">Technical Consultation</option>
                 </select>
               </div>
             </div>
             <div>
-              <label for="c-msg" class="block text-xs font-semibold m3-text-muted mb-1.5">Message</label>
-              <textarea id="c-msg" name="message" rows="3" required placeholder="Share details about your .NET MAUI, WPF, WinUI, or custom UI control requirements..." class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors"></textarea>
+              <label for="c-msg" class="block text-xs font-medium m3-text-muted mb-1.5">Message</label>
+              <textarea id="c-msg" name="message" rows="3" required placeholder="Share details about the role or custom UI control requirements..." class="w-full px-4 py-2.5 rounded-2xl m3-input text-sm transition-colors"></textarea>
             </div>
             <div class="flex items-center justify-end">
-              <button id="btn-submit-msg" type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full m3-btn-filled font-semibold text-sm transition-all shadow-sm">
+              <button id="btn-submit-msg" type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full m3-btn-filled font-medium text-sm transition-all">
                 <i data-lucide="send" class="w-4 h-4"></i>
                 <span>Send Message</span>
               </button>
@@ -651,9 +828,9 @@
   </footer>
 
   <!-- Asset Detail Modal -->
-  <div id="asset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-    <div class="m3-card rounded-3xl max-w-lg w-full p-6 relative shadow-2xl">
-      <button id="modal-close" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-full m3-text-muted hover:opacity-80 transition-opacity">
+  <div id="asset-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div class="m3-card-elevated rounded-[28px] max-w-lg w-full p-6 relative">
+      <button id="modal-close" type="button" aria-label="Close modal" class="absolute top-4 right-4 p-1.5 rounded-full m3-text-muted hover:opacity-80">
         <i data-lucide="x" class="w-5 h-5"></i>
       </button>
       <span id="modal-cat" class="inline-block px-3 py-0.5 rounded-full m3-btn-tonal text-xs font-semibold mb-2">Category</span>
@@ -661,11 +838,11 @@
       <p id="modal-desc" class="text-sm m3-text-muted mt-2 leading-relaxed"></p>
 
       <div class="grid grid-cols-2 gap-3 mt-4">
-        <div class="m3-surface-container rounded-2xl p-3">
+        <div class="m3-surface-low rounded-2xl p-3">
           <div class="text-[11px] uppercase tracking-wider m3-text-muted">3D Mesh Complexity</div>
           <div id="modal-poly" class="text-sm font-semibold m3-text mt-0.5">0 tris</div>
         </div>
-        <div class="m3-surface-container rounded-2xl p-3">
+        <div class="m3-surface-low rounded-2xl p-3">
           <div class="text-[11px] uppercase tracking-wider m3-text-muted">Role Timeline</div>
           <div id="modal-maps" class="text-sm font-semibold m3-text mt-0.5">Current / L1–L2</div>
         </div>
@@ -677,8 +854,8 @@
       </div>
 
       <div class="mt-6 flex items-center justify-end gap-3">
-        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-full m3-surface-container text-sm font-medium m3-text transition-colors">Close</button>
-        <button id="modal-load-btn" type="button" class="px-4 py-2 rounded-full m3-btn-filled font-semibold text-sm transition-colors flex items-center gap-1.5">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-full m3-surface-container text-sm font-medium m3-text">Close</button>
+        <button id="modal-load-btn" type="button" class="px-4 py-2 rounded-full m3-btn-filled font-medium text-sm flex items-center gap-1.5">
           <i data-lucide="play" class="w-4 h-4"></i>
           Load in 3D Studio
         </button>
@@ -687,84 +864,148 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl m3-card text-sm m3-text shadow-xl flex items-center gap-2.5">
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl m3-card-elevated text-sm m3-text flex items-center gap-2.5">
     <i data-lucide="check-circle-2" class="w-4 h-4 m3-primary-text shrink-0"></i>
     <span id="toast-msg">Action completed</span>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. CUSTOM UI CONTROLS PORTFOLIO DATASET
-    // =========================================================================
     const RECIPIENT_GMAIL = 'hadhayarahman@gmail.com';
 
+    // =========================================================================
+    // 1. 10 SYNCFUSION CONTROL DEFINITIONS (Grounded in help.syncfusion.com)
+    // =========================================================================
     const MODELS = [
       {
         id: 'calendar',
-        title: 'Calendar Control',
+        title: 'SfCalendar',
         category: 'Scheduling',
-        shortDesc: 'Interactive month/year grid with highlighted selection cells, range markers, and event badges.',
-        fullDesc: 'Engineered scalable Calendar UI across desktop and mobile frameworks—supporting month/decade/century navigation, custom day cell templates, blackout dates, and responsive touch/mouse selection.',
+        shortDesc: 'Month/Year/Decade/Century views with Single, Multiple & Range selection, weekends, and blackout dates.',
+        fullDesc: 'Syncfusion SfCalendar supports Single, Multiple, and Range date selection across Month, Year, Decade, and Century views—complete with min/max bounds, special date badges, and globalization/RTL support.',
         maps: 'Current & Past (L1–L2)',
         tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP', 'WinForms'],
-        accent: 'from-cyan-500/20 to-indigo-600/20',
         icon: 'calendar'
       },
       {
         id: 'scheduler',
-        title: 'Scheduler Control',
+        title: 'SfScheduler',
         category: 'Scheduling',
-        shortDesc: 'Multi-day & timeline appointment board with color-coded event blocks and time-slot grid.',
-        fullDesc: 'High-performance .NET MAUI Scheduler supporting day, week, workweek, month, and timeline views with recurring appointments, drag-and-drop rescheduling, and virtualized appointment rendering.',
+        shortDesc: '9 configurable views (Day, Week, Timeline, Agenda) with recurring & resource-grouped appointments.',
+        fullDesc: 'Syncfusion SfScheduler provides 9 built-in views for managing recurring, all-day, and spanning appointments with time-zone support, resource grouping, and min/max date navigation.',
         maps: 'Current Focus (.NET MAUI)',
         tools: ['.NET MAUI', 'XAML', 'C#', 'UI Automation'],
-        accent: 'from-indigo-500/20 to-sky-500/20',
         icon: 'calendar-clock'
       },
       {
-        id: 'pickers',
-        title: 'Date & Time Picker',
+        id: 'datepicker',
+        title: 'SfDatePicker',
         category: 'Pickers',
-        shortDesc: 'Dual-mode drum wheel & analog clock dial for precision date and time selection.',
-        fullDesc: 'Cross-platform Date Picker and Time Picker controls with customizable spinner columns, format strings, min/max bounds, and keyboard/touch accessibility across all five .NET UI stacks.',
+        shortDesc: 'Multi-column spinning drum picker with Header, Column Header, Selection Band & OK/Cancel Footer.',
+        fullDesc: 'Syncfusion SfDatePicker enables intuitive date selection through spinning Month, Day, and Year columns with customizable headers, format strings, and min/max date constraints.',
         maps: 'Current & Past (All 5 Stacks)',
         tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP', 'WinForms'],
-        accent: 'from-amber-500/20 to-orange-600/20',
+        icon: 'calendar-days'
+      },
+      {
+        id: 'timepicker',
+        title: 'SfTimePicker',
+        category: 'Pickers',
+        shortDesc: 'Precision analog/digital time selector with 12/24h dial, AM/PM toggle, and sweeping hands.',
+        fullDesc: 'Syncfusion SfTimePicker provides hour, minute, second, and AM/PM selection with customizable intervals, format strings, and responsive touch/keyboard navigation across all 5 .NET stacks.',
+        maps: 'Current & Past (All 5 Stacks)',
+        tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP', 'WinForms'],
         icon: 'clock'
       },
       {
-        id: 'gauges',
-        title: 'Linear & Radial Gauge',
+        id: 'picker',
+        title: 'SfPicker',
+        category: 'Pickers',
+        shortDesc: 'Multi-column item picker with Header, ColumnHeader, Looping, TextDisplayMode & OK/Cancel Footer.',
+        fullDesc: 'Syncfusion SfPicker enables single- or multi-column item selection (countries, colors, categories) with PickerColumn bindings, FadeAndShrink text display modes, continuous looping, and Dialog/RelativeDialog popup modes.',
+        maps: 'Current & Past (L1–L2)',
+        tools: ['.NET MAUI', 'C#', 'XAML', 'MVVM'],
+        icon: 'list-filter'
+      },
+      {
+        id: 'datetimepicker',
+        title: 'SfDateTimePicker',
+        category: 'Pickers',
+        shortDesc: 'Combined Date & Time multi-column picker with 8 date formats, 9 time formats, intervals & blackout dates.',
+        fullDesc: 'Syncfusion SfDateTimePicker unifies Year, Month, Day, Hour, and Minute columns with customizable Header/ColumnHeader/SelectionView/FooterView, date/time intervals, looping, and blackout date-time restrictions.',
+        maps: 'Current & Past (L1–L2)',
+        tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP', 'WinForms'],
+        icon: 'calendar-range'
+      },
+      {
+        id: 'radialgauge',
+        title: 'SfRadialGauge',
         category: 'Data Viz',
-        shortDesc: 'Sweeping radial dial with tick ranges & animated needle paired with a linear scale bar.',
-        fullDesc: 'Built between Junior Developer and Software Engineer Level 1: interactive Radial and Linear Gauges featuring custom range arcs, pointer animations, and high-DPI vector rendering.',
+        shortDesc: 'Circular axis with major/minor ticks, multi-threshold ranges, tapered needle pointer & KPI annotation.',
+        fullDesc: 'Syncfusion SfRadialGauge displays numerical KPIs on a customizable circular scale featuring axes, threshold ranges, animated needle/shape pointers, and center annotations.',
         maps: 'Junior → SE Level 1',
         tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP'],
-        accent: 'from-emerald-500/20 to-cyan-500/20',
         icon: 'gauge'
       },
       {
-        id: 'progress',
-        title: 'Progress Bars Suite',
+        id: 'lineargauge',
+        title: 'SfLinearGauge',
+        category: 'Data Viz',
+        shortDesc: 'Horizontal & vertical linear scale with custom tick labels, color ranges, and interactive marker pointer.',
+        fullDesc: 'Syncfusion SfLinearGauge plots values along a horizontal or vertical axis with customizable major/minor ticks, multi-range color bands, and draggable shape/bar pointers.',
+        maps: 'Junior → SE Level 1',
+        tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP'],
+        icon: 'sliders-horizontal'
+      },
+      {
+        id: 'progressbar',
+        title: 'Linear & Circular Progress',
         category: 'Indicators',
-        shortDesc: 'Step Progress Bar nodes, Circular Progress ring, and Linear Progress bar in motion.',
-        fullDesc: 'Developed for .NET MAUI between Junior Developer and SE Level 1: Linear Progress Bar, Circular Progress Bar, and multi-stage Step Progress Bar with indeterminate & determinate states.',
+        shortDesc: 'Determinate & indeterminate Circular Progress ring with KPI label and segmented Linear Progress bar.',
+        fullDesc: 'Built for .NET MAUI between Junior Developer and SE Level 1: SfCircularProgressBar and SfLinearProgressBar supporting determinate segments, indeterminate sweeps, and custom track styling.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'C#', 'XAML'],
-        accent: 'from-purple-500/20 to-fuchsia-600/20',
         icon: 'loader'
       },
       {
-        id: 'layout',
-        title: 'Toolbar, Cards & Shimmer',
+        id: 'stepprogress',
+        title: 'SfStepProgressBar',
+        category: 'Indicators',
+        shortDesc: 'Multi-stage horizontal/vertical workflow tracker with Completed, In-Progress & Not-Started states.',
+        fullDesc: 'Syncfusion SfStepProgressBar visualizes sequential workflows (Design → Build → Test → Ship) with customizable step shapes, tick/dot indicators, and status labels.',
+        maps: 'Junior → SE Level 1 (.NET MAUI)',
+        tools: ['.NET MAUI', 'C#', 'XAML'],
+        icon: 'git-commit-horizontal'
+      },
+      {
+        id: 'toolbarcards',
+        title: 'SfToolbar & SfCards',
         category: 'Layout & FX',
-        shortDesc: 'Layered Backdrop Page, elevated Cards, action Toolbar, and animated Shimmer wave.',
-        fullDesc: 'Suite of .NET MAUI layout and UX polish controls built between Junior Developer and SE Level 1: Backdrop Page reveal sheets, Cards, Toolbar item commands, and Shimmer loading skeletons.',
+        shortDesc: 'Elevated Material 3 Card deck paired with an interactive ICommand Toolbar action strip.',
+        fullDesc: 'Engineered for .NET MAUI between Junior Developer and SE Level 1: SfToolbar with ICommand item binding and SfCards for elevated, swipeable content surfaces.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'XAML', 'ICommand'],
-        accent: 'from-rose-500/20 to-indigo-500/20',
         icon: 'layout-dashboard'
+      },
+      {
+        id: 'backdropshimmer',
+        title: 'SfBackdrop & SfShimmer',
+        category: 'Layout & FX',
+        shortDesc: 'Two-layer Backdrop Page (back navigation + front curved sheet) with animated Shimmer wave.',
+        fullDesc: 'Developed for .NET MAUI between Junior Developer and SE Level 1: SfBackdropPage reveal architecture paired with SfShimmer skeleton loading wave effects.',
+        maps: 'Junior → SE Level 1 (.NET MAUI)',
+        tools: ['.NET MAUI', 'XAML', 'C#'],
+        icon: 'sparkles'
       }
+    ];
+
+    const SKILL_DOMAINS = [
+      { id: 'maui', label: 'C# & .NET MAUI', desc: 'Primary cross-platform UI stack: SfCalendar, SfScheduler, Pickers, Gauges, Progress Bars, Toolbar, Cards, Backdrop, and Shimmer.' },
+      { id: 'desktop', label: 'WPF / WinUI / UWP', desc: 'Desktop UI engineering for Calendar, Date Picker, Time Picker, Linear Gauge, and Radial Gauge controls.' },
+      { id: 'winforms', label: 'WinForms', desc: 'Enterprise Windows Forms maintenance and feature delivery for Calendar, Date Picker, and Time Picker.' },
+      { id: 'data', label: 'SQLite & Firebase', desc: 'Local persistence and cloud real-time sync integrated into intelligent .NET MAUI applications.' },
+      { id: 'ai', label: 'AI & Prompt Eng.', desc: 'Combining .NET MAUI workflows with AI prompt engineering for smart, conversational user experiences.' },
+      { id: 'qa', label: 'QA & Leadership', desc: 'Leading team workflows, mentoring developers, UI automation regression scripts, and customer escalation debugging.' },
+      { id: 'edu', label: 'Academic Core', desc: 'MCA & BCA foundations in Core Java, Spring Boot, C++, and software engineering principles.' }
     ];
 
     const state = {
@@ -774,35 +1015,757 @@
       lightingMode: 'studio',
       autoRotate: true,
       animateModel: true,
-      modalModelId: null
+      exploded: false,
+      explodeAmount: 0,
+      modalModelId: null,
+      thumbnails: {},
+      activeMilestone: 'se2',
+      activeSkillDomain: 'maui'
     };
 
     // =========================================================================
-    // 2. THREE.JS SCENE SETUP & CUSTOM ORBIT CONTROLS
+    // 2. HIGH-DPI CANVAS TEXTURE GENERATOR (Turns silhouettes into real UIs!)
+    // =========================================================================
+    function makeTex(w, h, drawFn) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(c);
+      tex.anisotropy = 4;
+      return tex;
+    }
+
+    const M3_MATS = {
+      surface: () => new THREE.MeshStandardMaterial({ color: 0xf4f5fa, metalness: 0.08, roughness: 0.4 }),
+      surfaceDark: () => new THREE.MeshStandardMaterial({ color: 0x2c3242, metalness: 0.22, roughness: 0.42 }),
+      primary: () => new THREE.MeshStandardMaterial({ color: 0x395587, metalness: 0.2, roughness: 0.32 }),
+      primarySoft: () => new THREE.MeshStandardMaterial({ color: 0x8ea9d4, metalness: 0.16, roughness: 0.35 }),
+      sage: () => new THREE.MeshStandardMaterial({ color: 0x4b806f, metalness: 0.16, roughness: 0.36 }),
+      terracotta: () => new THREE.MeshStandardMaterial({ color: 0xc27a66, metalness: 0.18, roughness: 0.35 }),
+      warmGold: () => new THREE.MeshStandardMaterial({ color: 0xd1a36a, metalness: 0.38, roughness: 0.28 })
+    };
+
+    function tagLayer(mesh, baseZ, explodeOffset) {
+      mesh.userData.baseZ = baseZ;
+      mesh.userData.explodeOffset = explodeOffset;
+      return mesh;
+    }
+
+    // 1. SfCalendar (With real Month Header, Weekday Labels & Numbered Day Cells)
+    function buildCalendarModel() {
+      const g = new THREE.Group();
+      const chassis = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.85, 2.35, 0.14), M3_MATS.surfaceDark()), 0, -0.38);
+      g.add(chassis);
+
+      const headerTex = makeTex(512, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#395587';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px Inter, sans-serif';
+        ctx.fillText('December 2026', 28, 58);
+        ctx.fillStyle = '#d8e2ff';
+        ctx.font = '600 22px Inter, sans-serif';
+        const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        days.forEach((d, i) => ctx.fillText(d, 38 + i * 68, 108));
+      });
+      const header = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.65, 0.52, 0.08),
+        new THREE.MeshStandardMaterial({ map: headerTex, roughness: 0.35 })
+      ), 0.1, 0.15);
+      header.position.set(0, 0.78, 0.1);
+      g.add(header);
+
+      let activeCell = null;
+      const dots = [];
+      for (let r = 0; r < 5; r++) {
+        for (let c = 0; c < 7; c++) {
+          const dayNum = r * 7 + c - 1;
+          const label = dayNum >= 1 && dayNum <= 31 ? String(dayNum) : '';
+          const isSel = dayNum === 5;
+          const isRange = dayNum >= 6 && dayNum <= 9;
+          const cellTex = makeTex(96, 96, (ctx, w, h) => {
+            ctx.fillStyle = isSel ? '#395587' : (isRange ? '#d8e2ff' : '#ffffff');
+            ctx.fillRect(0, 0, w, h);
+            if (label) {
+              ctx.fillStyle = isSel ? '#ffffff' : (c === 0 || c === 6 ? '#395587' : '#1a1b22');
+              ctx.font = isSel ? 'bold 38px Inter, sans-serif' : '600 32px Inter, sans-serif';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(label, w / 2, h / 2);
+            }
+          });
+          const bz = isSel ? 0.14 : 0.1;
+          const cell = tagLayer(new THREE.Mesh(
+            new THREE.BoxGeometry(0.32, 0.26, isSel ? 0.1 : 0.05),
+            new THREE.MeshStandardMaterial({ map: cellTex, roughness: 0.38 })
+          ), bz, isSel ? 0.52 : 0.22);
+          const x = -1.05 + c * 0.35;
+          const y = 0.28 - r * 0.3;
+          cell.position.set(x, y, bz);
+          g.add(cell);
+          if (isSel) activeCell = cell;
+
+          if (dayNum === 12 || dayNum === 18 || dayNum === 24) {
+            const dot = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 12), M3_MATS.terracotta()), 0.15, 0.65);
+            dot.position.set(x + 0.09, y - 0.07, 0.15);
+            g.add(dot);
+            dots.push(dot);
+          }
+        }
+      }
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          if (activeCell) activeCell.position.z += Math.sin(t * 2.5) * 0.025;
+          dots.forEach((d, i) => d.scale.setScalar(1 + Math.sin(t * 2.8 + i) * 0.15));
+        }
+      };
+    }
+
+    // 2. SfScheduler (With Time Ruler, Day Headers & Labeled Appointment Cards)
+    function buildSchedulerModel() {
+      const g = new THREE.Group();
+      const bgTex = makeTex(640, 480, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#395587';
+        ctx.fillRect(0, 0, w, 72);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 24px Inter, sans-serif';
+        ['Time', 'Mon 1', 'Tue 2', 'Wed 3', 'Thu 4', 'Fri 5'].forEach((lbl, i) => {
+          ctx.fillText(lbl, 18 + i * 104, 44);
+        });
+        ctx.strokeStyle = '#e4e2ed';
+        ctx.lineWidth = 2;
+        ctx.fillStyle = '#464652';
+        ctx.font = '600 18px Inter, sans-serif';
+        ['09 AM', '10 AM', '11 AM', '12 PM', '01 PM', '02 PM'].forEach((tm, r) => {
+          const y = 110 + r * 62;
+          ctx.fillText(tm, 14, y);
+          ctx.beginPath(); ctx.moveTo(96, y - 16); ctx.lineTo(w - 16, y - 16); ctx.stroke();
+        });
+        for (let c = 1; c <= 5; c++) {
+          ctx.beginPath(); ctx.moveTo(96 + c * 104, 72); ctx.lineTo(96 + c * 104, h - 12); ctx.stroke();
+        }
+      });
+      const board = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(3.05, 2.25, 0.14),
+        new THREE.MeshStandardMaterial({ map: bgTex, roughness: 0.4 })
+      ), 0, -0.35);
+      g.add(board);
+
+      const appts = [
+        { x: -0.52, y: 0.24, w: 0.46, h: 0.42, bg: '#395587', fg: '#ffffff', title: 'Sprint Sync' },
+        { x: 0.0, y: -0.18, w: 0.46, h: 0.56, bg: '#4b806f', fg: '#ffffff', title: 'UI Review' },
+        { x: 0.52, y: 0.3, w: 0.46, h: 0.34, bg: '#c27a66', fg: '#ffffff', title: 'MAUI QA' },
+        { x: 1.04, y: -0.05, w: 0.46, h: 0.48, bg: '#d8e2ff', fg: '#001a41', title: 'Release' }
+      ].map((a, idx) => {
+        const tex = makeTex(192, 128, (ctx, w, h) => {
+          ctx.fillStyle = a.bg;
+          ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = a.fg;
+          ctx.font = 'bold 26px Inter, sans-serif';
+          ctx.fillText(a.title, 16, 56);
+          ctx.font = '500 18px Inter, sans-serif';
+          ctx.fillText('Confirmed', 16, 92);
+        });
+        const m = tagLayer(new THREE.Mesh(
+          new THREE.BoxGeometry(a.w, a.h, 0.1),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.32 })
+        ), 0.12, 0.35 + idx * 0.08);
+        m.position.set(a.x, a.y, 0.12);
+        g.add(m);
+        return m;
+      });
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          appts.forEach((b, i) => { b.position.z += Math.sin(t * 2.0 + i) * 0.028; });
+        }
+      };
+    }
+
+    // 3. SfDatePicker (Authentic Multi-Column Picker with Upright Month | Day | Year & Selection Band)
+    function buildDatePickerModel() {
+      const g = new THREE.Group();
+      const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
+      frame.position.z = -0.05;
+      g.add(frame);
+
+      const hdrTex = makeTex(512, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
+        ctx.fillText('Select Date', 24, 52);
+        ctx.fillStyle = '#d8e2ff'; ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('Month', 54, 102);
+        ctx.fillText('Day', 236, 102);
+        ctx.fillText('Year', 392, 102);
+      });
+      const hdr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.58, 0.5, 0.08),
+        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08);
+      g.add(hdr);
+
+      const cols = [
+        ['Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+        ['03', '04', '05', '06', '07'],
+        ['2024', '2025', '2026', '2027', '2028']
+      ];
+      const colStrips = [];
+      cols.forEach((items, i) => {
+        const tex = makeTex(192, 360, (ctx, w, h) => {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          items.forEach((txt, idx) => {
+            const isMid = idx === 2;
+            ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
+            ctx.fillRect(8, 12 + idx * 68, w - 16, 58);
+            ctx.fillStyle = isMid ? '#001a41' : '#464652';
+            ctx.font = isMid ? 'bold 34px Inter, sans-serif' : '500 28px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, w / 2, 41 + idx * 68);
+          });
+        });
+        const strip = tagLayer(new THREE.Mesh(
+          new THREE.BoxGeometry(0.8, 1.28, 0.08),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
+        ), 0.08, 0.3 + i * 0.08);
+        strip.position.set(-0.84 + i * 0.84, -0.06, 0.08);
+        g.add(strip);
+        colStrips.push(strip);
+      });
+
+      // Elevated 3D Selection Highlight Bar across Dec | 05 | 2026
+      const selBar = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.56, 0.24, 0.05),
+        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.22, roughness: 0.2 })
+      ), 0.14, 0.55);
+      selBar.position.set(0, -0.06, 0.14);
+      g.add(selBar);
+
+      const ftrTex = makeTex(512, 80, (ctx, w, h) => {
+        ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('Cancel', 280, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.fillText('OK', 420, 48);
+      });
+      const ftr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.58, 0.3, 0.08),
+        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08);
+      g.add(ftr);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          colStrips.forEach((st, i) => {
+            st.position.y = -0.06 + Math.sin(t * 1.8 + i * 0.9) * 0.035;
+          });
+        }
+      };
+    }
+
+    // 4. SfTimePicker (Analog Clock Dial with 1–12 Numerals + Sweeping Hands)
+    function buildTimePickerModel() {
+      const g = new THREE.Group();
+      const dialTex = makeTex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#d8e2ff'; ctx.lineWidth = 8;
+        ctx.beginPath(); ctx.arc(w / 2, h / 2, 230, 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 34px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let n = 1; n <= 12; n++) {
+          const ang = (n / 12) * Math.PI * 2 - Math.PI / 2;
+          ctx.fillText(String(n), w / 2 + Math.cos(ang) * 182, h / 2 + Math.sin(ang) * 182);
+        }
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.fillText('10 : 30 AM', w / 2, h / 2 + 82);
+      });
+      const dial = tagLayer(new THREE.Mesh(
+        new THREE.CylinderGeometry(1.15, 1.15, 0.16, 40),
+        new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.3 })
+      ), 0, -0.3);
+      dial.rotation.x = Math.PI / 2;
+      dial.rotation.y = Math.PI / 2;
+      g.add(dial);
+
+      const bezel = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.055, 14, 48), M3_MATS.primary()), 0.06, 0.15);
+      bezel.position.z = 0.06;
+      g.add(bezel);
+
+      const hourPivot = new THREE.Group(); hourPivot.position.z = 0.12;
+      const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.04), M3_MATS.surfaceDark());
+      hourHand.position.y = 0.25; hourPivot.add(hourHand); g.add(hourPivot);
+
+      const minPivot = new THREE.Group(); minPivot.position.z = 0.16;
+      const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.82, 0.04), M3_MATS.terracotta());
+      minHand.position.y = 0.36; minPivot.add(minHand); g.add(minPivot);
+
+      const pin = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), M3_MATS.warmGold()), 0.18, 0.55);
+      pin.position.z = 0.18; g.add(pin);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          dial.position.z = -exp * 0.3;
+          bezel.position.z = 0.06 + exp * 0.15;
+          hourPivot.position.z = 0.12 + exp * 0.3;
+          minPivot.position.z = 0.16 + exp * 0.45;
+          pin.position.z = 0.18 + exp * 0.55;
+          minPivot.rotation.z = -t * 1.2;
+          hourPivot.rotation.z = -t * 0.2;
+        }
+      };
+    }
+
+    // 4b. SfPicker (Multi-column Item Picker: Header, ColumnHeader, SelectionView & FooterView)
+    function buildPickerModel() {
+      const g = new THREE.Group();
+      const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
+      frame.position.z = -0.05;
+      g.add(frame);
+
+      const hdrTex = makeTex(512, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
+        ctx.fillText('Select Item', 24, 52);
+        ctx.fillStyle = '#d8e2ff'; ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('Framework', 72, 102);
+        ctx.fillText('Control', 320, 102);
+      });
+      const hdr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.58, 0.5, 0.08),
+        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08);
+      g.add(hdr);
+
+      const cols = [
+        ['Xamarin', 'WPF', '.NET MAUI', 'WinUI', 'WinForms'],
+        ['Gauges', 'Scheduler', 'SfPicker', 'Calendar', 'Shimmer']
+      ];
+      const colStrips = [];
+      cols.forEach((items, i) => {
+        const tex = makeTex(256, 360, (ctx, w, h) => {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          items.forEach((txt, idx) => {
+            const isMid = idx === 2;
+            ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
+            ctx.fillRect(10, 12 + idx * 68, w - 20, 58);
+            ctx.fillStyle = isMid ? '#001a41' : '#464652';
+            ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, w / 2, 41 + idx * 68);
+          });
+        });
+        const strip = tagLayer(new THREE.Mesh(
+          new THREE.BoxGeometry(1.22, 1.28, 0.08),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
+        ), 0.08, 0.3 + i * 0.12);
+        strip.position.set(-0.64 + i * 1.28, -0.06, 0.08);
+        g.add(strip);
+        colStrips.push(strip);
+      });
+
+      const selBar = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.56, 0.24, 0.05),
+        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.22, roughness: 0.2 })
+      ), 0.14, 0.55);
+      selBar.position.set(0, -0.06, 0.14);
+      g.add(selBar);
+
+      const ftrTex = makeTex(512, 80, (ctx, w, h) => {
+        ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('Cancel', 280, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.fillText('OK', 420, 48);
+      });
+      const ftr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.58, 0.3, 0.08),
+        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08);
+      g.add(ftr);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          colStrips.forEach((st, i) => { st.position.y = -0.06 + Math.sin(t * 1.7 + i * 1.1) * 0.035; });
+        }
+      };
+    }
+
+    // 4c. SfDateTimePicker (Combined 5-Column Date & Time Picker: Month | Day | Year | Hr | Min)
+    function buildDateTimePickerModel() {
+      const g = new THREE.Group();
+      const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(3.05, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
+      frame.position.z = -0.05;
+      g.add(frame);
+
+      const hdrTex = makeTex(640, 128, (ctx, w, h) => {
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
+        ctx.fillText('Select Date & Time', 24, 50);
+        ctx.fillStyle = '#d8e2ff'; ctx.font = '600 20px Inter, sans-serif';
+        ['Mon', 'Day', 'Year', 'Hr', 'Min'].forEach((lbl, i) => ctx.fillText(lbl, 44 + i * 122, 102));
+      });
+      const hdr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.88, 0.5, 0.08),
+        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08);
+      g.add(hdr);
+
+      const cols = [
+        ['Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
+        ['03', '04', '05', '06', '07'],
+        ['24', '25', '26', '27', '28'],
+        ['08', '09', '10', '11', '12'],
+        ['15', '20', '30', '45', '00']
+      ];
+      const colStrips = [];
+      cols.forEach((items, i) => {
+        const tex = makeTex(128, 360, (ctx, w, h) => {
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+          items.forEach((txt, idx) => {
+            const isMid = idx === 2;
+            ctx.fillStyle = isMid ? (i >= 3 ? '#ffdad0' : '#d8e2ff') : '#ffffff';
+            ctx.fillRect(6, 12 + idx * 68, w - 12, 58);
+            ctx.fillStyle = isMid ? '#1a1b22' : '#464652';
+            ctx.font = isMid ? 'bold 32px Inter, sans-serif' : '500 26px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(txt, w / 2, 41 + idx * 68);
+          });
+        });
+        const strip = tagLayer(new THREE.Mesh(
+          new THREE.BoxGeometry(0.54, 1.28, 0.08),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
+        ), 0.08, 0.25 + i * 0.06);
+        strip.position.set(-1.14 + i * 0.57, -0.06, 0.08);
+        g.add(strip);
+        colStrips.push(strip);
+      });
+
+      const selBar = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.86, 0.24, 0.05),
+        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.2, roughness: 0.2 })
+      ), 0.14, 0.58);
+      selBar.position.set(0, -0.06, 0.14);
+      g.add(selBar);
+
+      const ftrTex = makeTex(640, 80, (ctx, w, h) => {
+        ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('Cancel', 380, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.fillText('OK', 540, 48);
+      });
+      const ftr = tagLayer(new THREE.Mesh(
+        new THREE.BoxGeometry(2.88, 0.3, 0.08),
+        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
+      ), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08);
+      g.add(ftr);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          colStrips.forEach((st, i) => { st.position.y = -0.06 + Math.sin(t * 1.8 + i * 0.65) * 0.032; });
+        }
+      };
+    }
+
+    // 5. SfRadialGauge (Scale Ticks, 0-100 Labels, Threshold Arcs, Tapered Needle & KPI Readout)
+    function buildRadialGaugeModel() {
+      const g = new THREE.Group();
+      const faceTex = makeTex(512, 512, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#395587'; ctx.lineWidth = 4;
+        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 24px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (let i = 0; i <= 10; i++) {
+          const ang = (Math.PI * 0.75) + (i / 10) * (Math.PI * 1.5);
+          ctx.beginPath();
+          ctx.moveTo(w / 2 + Math.cos(ang) * 195, h / 2 + Math.sin(ang) * 195);
+          ctx.lineTo(w / 2 + Math.cos(ang) * 218, h / 2 + Math.sin(ang) * 218);
+          ctx.stroke();
+          ctx.fillText(String(i * 10), w / 2 + Math.cos(ang) * 158, h / 2 + Math.sin(ang) * 158);
+        }
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 40px Inter, sans-serif';
+        ctx.fillText('74%', w / 2, h / 2 + 95);
+      });
+      const face = tagLayer(new THREE.Mesh(
+        new THREE.CylinderGeometry(1.28, 1.28, 0.14, 42),
+        new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.3 })
+      ), 0, -0.35);
+      face.rotation.x = Math.PI / 2; face.rotation.y = Math.PI / 2;
+      g.add(face);
+
+      const arc1 = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.06, 12, 32, Math.PI * 0.75), M3_MATS.sage()), 0.09, 0.2);
+      arc1.position.z = 0.09; arc1.rotation.z = Math.PI * 0.5; g.add(arc1);
+      const arc2 = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(1.06, 0.06, 12, 24, Math.PI * 0.55), M3_MATS.terracotta()), 0.09, 0.2);
+      arc2.position.z = 0.09; arc2.rotation.z = -Math.PI * 0.25; g.add(arc2);
+
+      const needlePivot = new THREE.Group(); needlePivot.position.z = 0.15;
+      const needle = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.92, 8), M3_MATS.terracotta());
+      needle.position.y = 0.4; needlePivot.add(needle);
+      needlePivot.add(new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), M3_MATS.surfaceDark()));
+      g.add(needlePivot);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          face.position.z = -exp * 0.35;
+          arc1.position.z = 0.09 + exp * 0.2;
+          arc2.position.z = 0.09 + exp * 0.2;
+          needlePivot.position.z = 0.15 + exp * 0.45;
+          needlePivot.rotation.z = Math.sin(t * 1.5) * 1.1;
+        }
+      };
+    }
+
+    // 6. SfLinearGauge (Horizontal Scale Ruler 0–100 + Color Ranges + Sliding Pointer)
+    function buildLinearGaugeModel() {
+      const g = new THREE.Group();
+      const rulerTex = makeTex(640, 160, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#395587'; ctx.lineWidth = 3;
+        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 22px Inter, sans-serif'; ctx.textAlign = 'center';
+        for (let i = 0; i <= 10; i++) {
+          const x = 44 + i * 55;
+          ctx.beginPath(); ctx.moveTo(x, 60); ctx.lineTo(x, 90); ctx.stroke();
+          ctx.fillText(String(i * 10), x, 122);
+        }
+      });
+      const plate = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.9, 0.85, 0.14), new THREE.MeshStandardMaterial({ map: rulerTex, roughness: 0.35 })), 0, -0.3);
+      g.add(plate);
+
+      const range1 = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.08), M3_MATS.sage()), 0.09, 0.2);
+      range1.position.set(-0.55, 0.18, 0.09); g.add(range1);
+      const range2 = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.12, 0.08), M3_MATS.warmGold()), 0.09, 0.2);
+      range2.position.set(0.7, 0.18, 0.09); g.add(range2);
+
+      const pointer = tagLayer(new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.28, 4), M3_MATS.terracotta()), 0.14, 0.45);
+      pointer.rotation.x = Math.PI;
+      pointer.position.set(0.3, 0.38, 0.14);
+      g.add(pointer);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          pointer.position.x = -1.05 + ((Math.sin(t * 1.4) + 1) * 0.5) * 2.1;
+        }
+      };
+    }
+
+    // 7. Linear & Circular ProgressBar (With "78%" Center Label & Segmented Bar)
+    function buildProgressBarModel() {
+      const g = new THREE.Group();
+      const centerTex = makeTex(256, 256, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 64px Inter, sans-serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText('78%', w / 2, h / 2);
+      });
+      const disc = tagLayer(new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.08, 32), new THREE.MeshStandardMaterial({ map: centerTex, roughness: 0.3 })), 0, -0.25);
+      disc.rotation.x = Math.PI / 2; disc.rotation.y = Math.PI / 2; disc.position.y = 0.45;
+      g.add(disc);
+
+      const ringTrack = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.08, 16, 48), M3_MATS.surfaceDark()), 0, -0.15);
+      ringTrack.position.y = 0.45; g.add(ringTrack);
+
+      const ringFill = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(0.85, 0.1, 16, 40, Math.PI * 1.55), M3_MATS.primary()), 0.02, 0.35);
+      ringFill.position.set(0, 0.45, 0.02); g.add(ringFill);
+
+      const linBg = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.2, 0.14), M3_MATS.surfaceDark()), 0, -0.2);
+      linBg.position.y = -0.9; g.add(linBg);
+      const linPulse = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.22, 0.16), M3_MATS.sage()), 0.01, 0.3);
+      linPulse.position.y = -0.9; g.add(linPulse);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          ringFill.rotation.z = -t * 1.4;
+          linPulse.position.x = Math.sin(t * 1.8) * 0.78;
+        }
+      };
+    }
+
+    // 8. SfStepProgressBar (4 Labeled Workflow Steps: Design -> Build -> Test -> Ship)
+    function buildStepProgressModel() {
+      const g = new THREE.Group();
+      const base = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(3.1, 1.35, 0.12), M3_MATS.surface()), -0.08, -0.3);
+      base.position.z = -0.08; g.add(base);
+
+      const labels = ['Design', 'Build', 'Test', 'Ship'];
+      const nodes = [];
+      labels.forEach((lbl, i) => {
+        const x = -1.12 + i * 0.75;
+        const done = i < 2;
+        const active = i === 2;
+        const node = tagLayer(new THREE.Mesh(
+          new THREE.SphereGeometry(0.18, 20, 20),
+          done ? M3_MATS.sage() : (active ? M3_MATS.primary() : M3_MATS.surfaceDark())
+        ), 0.06, 0.25 + i * 0.08);
+        node.position.set(x, 0.15, 0.06);
+        g.add(node);
+        nodes.push(node);
+
+        const lblTex = makeTex(160, 64, (ctx, w, h) => {
+          ctx.fillStyle = '#f4f5fa'; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 26px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.fillText(lbl, w / 2, 42);
+        });
+        const plaque = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.04), new THREE.MeshStandardMaterial({ map: lblTex })), 0.06, 0.4);
+        plaque.position.set(x, -0.3, 0.06);
+        g.add(plaque);
+
+        if (i < 3) {
+          const bar = tagLayer(new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.56, 12), done ? M3_MATS.sage() : M3_MATS.surfaceDark()), 0.05, 0.1);
+          bar.rotation.z = Math.PI / 2; bar.position.set(x + 0.375, 0.15, 0.05);
+          g.add(bar);
+        }
+      });
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          nodes.forEach((n, i) => n.scale.setScalar(1 + Math.sin(t * 2.5 - i * 0.7) * 0.1));
+        }
+      };
+    }
+
+    // 9. SfToolbar & SfCards (Elevated UI Cards + Labeled Action Toolbar)
+    function buildToolbarCardsModel() {
+      const g = new THREE.Group();
+      const tbTex = makeTex(512, 80, (ctx, w, h) => {
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px Inter, sans-serif';
+        ['+ New', 'Filter', 'Sync', 'Share'].forEach((t, i) => ctx.fillText(t, 28 + i * 120, 48));
+      });
+      const toolbar = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.7, 0.36, 0.12), new THREE.MeshStandardMaterial({ map: tbTex, roughness: 0.35 })), 0.08, 0.35);
+      toolbar.position.set(0, 0.85, 0.08);
+      g.add(toolbar);
+
+      const card1Tex = makeTex(256, 300, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, 64);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('.NET MAUI', 20, 42);
+        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 38px Inter, sans-serif'; ctx.fillText('99.4%', 20, 140);
+        ctx.fillStyle = '#464652'; ctx.font = '500 20px Inter, sans-serif'; ctx.fillText('60 FPS Render', 20, 180);
+      });
+      const c1 = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.35, 0.12), new THREE.MeshStandardMaterial({ map: card1Tex, roughness: 0.35 })), 0.05, 0.2);
+      c1.position.set(-0.68, -0.15, 0.05); g.add(c1);
+
+      const card2Tex = makeTex(256, 300, (ctx, w, h) => {
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#4b806f'; ctx.fillRect(0, 0, w, 64);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('Active Tasks', 20, 42);
+        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 38px Inter, sans-serif'; ctx.fillText('14 / 16', 20, 140);
+        ctx.fillStyle = '#464652'; ctx.font = '500 20px Inter, sans-serif'; ctx.fillText('UI Controls', 20, 180);
+      });
+      const c2 = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.35, 0.12), new THREE.MeshStandardMaterial({ map: card2Tex, roughness: 0.35 })), 0.16, 0.5);
+      c2.position.set(0.68, -0.15, 0.16); g.add(c2);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          c1.position.z += Math.sin(t * 1.4) * 0.03;
+          c2.position.z += Math.cos(t * 1.4) * 0.03;
+        }
+      };
+    }
+
+    // 10. SfBackdropPage & SfShimmer (Two-Layer Backdrop + Animated Shimmer Wave)
+    function buildBackdropShimmerModel() {
+      const g = new THREE.Group();
+      const backTex = makeTex(512, 400, (ctx, w, h) => {
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Inter, sans-serif';
+        ctx.fillText('Backdrop Navigation', 28, 48);
+        ctx.fillStyle = '#d8e2ff'; ctx.font = '500 20px Inter, sans-serif';
+        ctx.fillText('• Dashboard   • Controls   • Settings', 28, 92);
+      });
+      const backdrop = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.2, 0.1), new THREE.MeshStandardMaterial({ map: backTex, roughness: 0.4 })), -0.25, -0.45);
+      backdrop.position.z = -0.25; g.add(backdrop);
+
+      const front = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.65, 1.55, 0.12), M3_MATS.surface()), 0.08, 0.25);
+      front.position.set(0, -0.28, 0.08); g.add(front);
+
+      [0.12, -0.22, -0.56].forEach(y => {
+        const skel = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.18, 0.05), M3_MATS.surfaceDark()), 0.16, 0.45);
+        skel.position.set(0, y, 0.16); g.add(skel);
+      });
+
+      const shimmerWave = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.32, 1.05, 0.07), M3_MATS.primarySoft()), 0.18, 0.65);
+      shimmerWave.position.set(0, -0.22, 0.18); g.add(shimmerWave);
+
+      return {
+        group: g,
+        animate: (t, exp) => {
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
+          shimmerWave.position.x = Math.sin(t * 2.0) * 0.9;
+        }
+      };
+    }
+
+    const BUILDERS = {
+      calendar: buildCalendarModel,
+      scheduler: buildSchedulerModel,
+      datepicker: buildDatePickerModel,
+      timepicker: buildTimePickerModel,
+      picker: buildPickerModel,
+      datetimepicker: buildDateTimePickerModel,
+      radialgauge: buildRadialGaugeModel,
+      lineargauge: buildLinearGaugeModel,
+      progressbar: buildProgressBarModel,
+      stepprogress: buildStepProgressModel,
+      toolbarcards: buildToolbarCardsModel,
+      backdropshimmer: buildBackdropShimmerModel
+    };
+
+    // =========================================================================
+    // 3. MAIN 3D STUDIO + THUMBNAILS
     // =========================================================================
     const canvas = document.getElementById('viewport-canvas');
     const wrapper = document.getElementById('viewport-wrapper');
 
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.05;
 
     const scene = new THREE.Scene();
-
     const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
     const orbit = {
-      theta: 0.35,
-      phi: 1.18,
-      radius: 5.8,
-      targetTheta: 0.35,
-      targetPhi: 1.18,
-      targetRadius: 5.8,
-      isDragging: false,
-      lastX: 0,
-      lastY: 0
+      theta: 0.35, phi: 1.18, radius: 5.8,
+      targetTheta: 0.35, targetPhi: 1.18, targetRadius: 5.8,
+      isDragging: false, lastX: 0, lastY: 0
     };
 
     function updateCameraPosition() {
@@ -818,465 +1781,63 @@
       camera.lookAt(0, 0.1, 0);
     }
 
-    let gridHelper = new THREE.GridHelper(12, 24, 0x38bdf8, 0x1e293b);
-    gridHelper.position.y = -1.65;
-    gridHelper.material.opacity = 0.28;
-    gridHelper.material.transparent = true;
-    scene.add(gridHelper);
+    const pedestalMat = new THREE.MeshStandardMaterial({ color: 0xe3e6f2, roughness: 0.85, metalness: 0.05 });
+    const pedestalDisc = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 0.08, 48), pedestalMat);
+    pedestalDisc.position.y = -1.68;
+    scene.add(pedestalDisc);
 
-    const ringGeo = new THREE.RingGeometry(1.75, 1.8, 64);
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, side: THREE.DoubleSide, transparent: true, opacity: 0.35 });
-    const pedestalRing = new THREE.Mesh(ringGeo, ringMat);
-    pedestalRing.rotation.x = -Math.PI / 2;
-    pedestalRing.position.y = -1.64;
-    scene.add(pedestalRing);
-
-    function syncThreeTheme(isDark) {
-      scene.remove(gridHelper);
-      gridHelper = new THREE.GridHelper(
-        12,
-        24,
-        isDark ? 0x7fd0ff : 0x006399,
-        isDark ? 0x1e293b : 0xcbd5e1
-      );
-      gridHelper.position.y = -1.65;
-      gridHelper.material.opacity = isDark ? 0.28 : 0.45;
-      gridHelper.material.transparent = true;
-      scene.add(gridHelper);
-      ringMat.color.setHex(isDark ? 0x7fd0ff : 0x006399);
-    }
-
-    // Three-Point Lighting Rig
-    const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.65);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.82);
     scene.add(ambientLight);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
     keyLight.position.set(4, 6, 5);
-    keyLight.castShadow = true;
     scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.9);
+    const fillLight = new THREE.DirectionalLight(0xd8e2ff, 0.75);
     fillLight.position.set(-5, 2, 3);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0x818cf8, 1.2);
-    rimLight.position.set(0, 4, -6);
-    scene.add(rimLight);
-
     function applyLightingPreset(preset) {
       if (preset === 'studio') {
-        ambientLight.color.setHex(0xdbeafe);
-        ambientLight.intensity = 0.65;
-        keyLight.color.setHex(0xffffff);
-        keyLight.intensity = 1.8;
-        fillLight.color.setHex(0x38bdf8);
-        fillLight.intensity = 0.85;
-        rimLight.color.setHex(0x818cf8);
-        rimLight.intensity = 1.15;
-      } else if (preset === 'cyber') {
-        ambientLight.color.setHex(0x1e1b4b);
-        ambientLight.intensity = 0.7;
-        keyLight.color.setHex(0x22d3ee);
-        keyLight.intensity = 2.0;
-        fillLight.color.setHex(0xf43f5e);
-        fillLight.intensity = 1.45;
-        rimLight.color.setHex(0xa855f7);
-        rimLight.intensity = 1.8;
-      } else if (preset === 'sunset') {
-        ambientLight.color.setHex(0x451a03);
-        ambientLight.intensity = 0.6;
-        keyLight.color.setHex(0xfbbf24);
-        keyLight.intensity = 2.1;
-        fillLight.color.setHex(0xf97316);
-        fillLight.intensity = 1.0;
-        rimLight.color.setHex(0x38bdf8);
-        rimLight.intensity = 1.2;
+        ambientLight.intensity = 0.82;
+        keyLight.color.setHex(0xffffff); keyLight.intensity = 1.3;
+        fillLight.color.setHex(0xd8e2ff); fillLight.intensity = 0.75;
+      } else if (preset === 'daylight') {
+        ambientLight.intensity = 0.98;
+        keyLight.color.setHex(0xfffbeb); keyLight.intensity = 1.45;
+        fillLight.color.setHex(0xe0f2fe); fillLight.intensity = 0.85;
+      } else if (preset === 'warm') {
+        ambientLight.intensity = 0.75;
+        keyLight.color.setHex(0xfde68a); keyLight.intensity = 1.45;
+        fillLight.color.setHex(0xfed7aa); fillLight.intensity = 0.85;
       }
     }
 
-    // =========================================================================
-    // 3. PROCEDURAL 3D UI CONTROL BUILDERS
-    // =========================================================================
     let currentGroup = null;
     let currentAnimHook = null;
 
-    function buildCalendarModel() {
-      const g = new THREE.Group();
-      const frameMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.3 });
-      const headerMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.4, roughness: 0.25 });
-      const cellMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.35, roughness: 0.4 });
-      const activeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.2, roughness: 0.2 });
-      const dotMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 1.1 });
-
-      const board = new THREE.Mesh(new THREE.BoxGeometry(2.7, 2.25, 0.16), frameMat);
-      g.add(board);
-
-      const header = new THREE.Mesh(new THREE.BoxGeometry(2.5, 0.38, 0.19), headerMat);
-      header.position.set(0, 0.8, 0.02);
-      g.add(header);
-
-      let activeCell = null;
-      const eventDots = [];
-      for (let row = 0; row < 5; row++) {
-        for (let col = 0; col < 7; col++) {
-          const isSelected = (row === 2 && col === 3);
-          const cell = new THREE.Mesh(
-            new THREE.BoxGeometry(0.28, 0.24, isSelected ? 0.12 : 0.06),
-            isSelected ? activeMat : cellMat
-          );
-          const x = -0.99 + col * 0.33;
-          const y = 0.36 - row * 0.31;
-          cell.position.set(x, y, isSelected ? 0.13 : 0.09);
-          g.add(cell);
-          if (isSelected) activeCell = cell;
-
-          if ((row === 1 && col === 4) || (row === 3 && col === 1) || (row === 4 && col === 5)) {
-            const dot = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 12), dotMat);
-            dot.position.set(x + 0.08, y - 0.07, 0.14);
-            g.add(dot);
-            eventDots.push(dot);
-          }
-        }
-      }
-
-      const pill = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.14, 0.08), activeMat);
-      pill.position.set(-0.75, 0.8, 0.14);
-      g.add(pill);
-
-      return {
-        group: g,
-        animate: (t) => {
-          g.position.y = Math.sin(t * 1.6) * 0.07;
-          if (activeCell) activeCell.position.z = 0.13 + Math.sin(t * 3.0) * 0.03;
-          eventDots.forEach((d, idx) => d.scale.setScalar(1 + Math.sin(t * 3.5 + idx) * 0.2));
-        }
-      };
-    }
-
-    function buildSchedulerModel() {
-      const g = new THREE.Group();
-      const boardMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.55, roughness: 0.35 });
-      const railMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.4, roughness: 0.5 });
-      const headerMat = new THREE.MeshStandardMaterial({ color: 0x4f46e5, metalness: 0.4, roughness: 0.25 });
-      const apptCyan = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x0891b2, emissiveIntensity: 0.8, roughness: 0.2 });
-      const apptAmber = new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.7, roughness: 0.25 });
-      const apptRose = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 0.8, roughness: 0.2 });
-
-      const board = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.2, 0.14), boardMat);
-      g.add(board);
-
-      const header = new THREE.Mesh(new THREE.BoxGeometry(2.85, 0.3, 0.18), headerMat);
-      header.position.set(0, 0.85, 0.02);
-      g.add(header);
-
-      for (let i = -2; i <= 2; i++) {
-        const div = new THREE.Mesh(new THREE.BoxGeometry(0.025, 1.55, 0.04), railMat);
-        div.position.set(i * 0.56, -0.1, 0.09);
-        g.add(div);
-      }
-
-      for (let r = 0; r < 5; r++) {
-        const line = new THREE.Mesh(new THREE.BoxGeometry(2.75, 0.02, 0.04), railMat);
-        line.position.set(0, 0.5 - r * 0.32, 0.09);
-        g.add(line);
-      }
-
-      const blocks = [
-        { x: -0.84, y: 0.28, w: 0.48, h: 0.44, mat: apptCyan },
-        { x: -0.28, y: -0.18, w: 0.48, h: 0.62, mat: apptAmber },
-        { x: 0.28, y: 0.35, w: 0.48, h: 0.32, mat: apptRose },
-        { x: 0.84, y: -0.05, w: 0.48, h: 0.5, mat: apptCyan },
-        { x: 0.28, y: -0.5, w: 0.48, h: 0.36, mat: apptAmber }
-      ].map(spec => {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(spec.w, spec.h, 0.12), spec.mat);
-        m.position.set(spec.x, spec.y, 0.14);
-        g.add(m);
-        return { mesh: m, baseZ: 0.14 };
-      });
-
-      return {
-        group: g,
-        animate: (t) => {
-          g.position.y = Math.sin(t * 1.4) * 0.06;
-          blocks.forEach((b, i) => {
-            b.mesh.position.z = b.baseZ + Math.sin(t * 2.4 + i * 1.1) * 0.035;
-          });
-        }
-      };
-    }
-
-    function buildPickersModel() {
-      const g = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.7, roughness: 0.28 });
-      const drumMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.5, roughness: 0.35 });
-      const accentMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.1 });
-      const goldMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.85, roughness: 0.2 });
-
-      const drumGroup = new THREE.Group();
-      drumGroup.position.set(-0.85, 0, 0);
-      const drums = [];
-      [-0.45, 0, 0.45].forEach((x, idx) => {
-        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.34, 16), drumMat);
-        cyl.rotation.z = Math.PI / 2;
-        cyl.position.x = x;
-        drumGroup.add(cyl);
-        drums.push(cyl);
-
-        const band = new THREE.Mesh(new THREE.TorusGeometry(0.46, 0.02, 8, 24), idx === 1 ? accentMat : goldMat);
-        band.rotation.y = Math.PI / 2;
-        band.position.x = x;
-        drumGroup.add(band);
-      });
-      const selBar = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.22, 0.98), new THREE.MeshStandardMaterial({
-        color: 0x38bdf8, transparent: true, opacity: 0.22, roughness: 0.1
-      }));
-      drumGroup.add(selBar);
-      g.add(drumGroup);
-
-      const clockGroup = new THREE.Group();
-      clockGroup.position.set(0.95, 0, 0);
-      const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.16, 32), bodyMat);
-      dial.rotation.x = Math.PI / 2;
-      clockGroup.add(dial);
-
-      const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.86, 0.045, 12, 40), accentMat);
-      bezel.position.z = 0.06;
-      clockGroup.add(bezel);
-
-      const hourPivot = new THREE.Group();
-      hourPivot.position.z = 0.12;
-      const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.42, 0.04), goldMat);
-      hourHand.position.y = 0.2;
-      hourPivot.add(hourHand);
-      clockGroup.add(hourPivot);
-
-      const minPivot = new THREE.Group();
-      minPivot.position.z = 0.15;
-      const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.62, 0.04), accentMat);
-      minHand.position.y = 0.28;
-      minPivot.add(minHand);
-      clockGroup.add(minPivot);
-
-      const centerPin = new THREE.Mesh(new THREE.SphereGeometry(0.07, 12, 12), goldMat);
-      centerPin.position.z = 0.16;
-      clockGroup.add(centerPin);
-
-      g.add(clockGroup);
-
-      return {
-        group: g,
-        animate: (t) => {
-          drums.forEach((d, i) => { d.rotation.x = t * (0.6 + i * 0.35); });
-          minPivot.rotation.z = -t * 1.4;
-          hourPivot.rotation.z = -t * 0.25;
-        }
-      };
-    }
-
-    function buildGaugesModel() {
-      const g = new THREE.Group();
-      const baseMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.75, roughness: 0.25 });
-      const greenArcMat = new THREE.MeshStandardMaterial({ color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.9 });
-      const amberArcMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, emissive: 0xd97706, emissiveIntensity: 0.9 });
-      const needleMat = new THREE.MeshStandardMaterial({ color: 0xf43f5e, emissive: 0xe11d48, emissiveIntensity: 1.3 });
-      const cyanMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 1.0 });
-
-      const backplate = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.15, 0.14, 36), baseMat);
-      backplate.rotation.x = Math.PI / 2;
-      backplate.position.y = 0.35;
-      g.add(backplate);
-
-      const arc1 = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 12, 32, Math.PI * 0.65), greenArcMat);
-      arc1.position.set(0, 0.35, 0.09);
-      arc1.rotation.z = Math.PI * 0.6;
-      g.add(arc1);
-
-      const arc2 = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 12, 24, Math.PI * 0.45), amberArcMat);
-      arc2.position.set(0, 0.35, 0.09);
-      arc2.rotation.z = -Math.PI * 0.05;
-      g.add(arc2);
-
-      const needlePivot = new THREE.Group();
-      needlePivot.position.set(0, 0.35, 0.15);
-      const needle = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.85, 8), needleMat);
-      needle.position.y = 0.36;
-      needlePivot.add(needle);
-      const hub = new THREE.Mesh(new THREE.SphereGeometry(0.12, 16, 16), baseMat);
-      needlePivot.add(hub);
-      g.add(needlePivot);
-
-      const linTrack = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.22, 0.16), baseMat);
-      linTrack.position.y = -1.1;
-      g.add(linTrack);
-
-      const linFill = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.18), cyanMat);
-      linFill.position.set(-0.4, -1.1, 0.01);
-      g.add(linFill);
-
-      const linPointer = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.24, 4), needleMat);
-      linPointer.rotation.x = Math.PI;
-      linPointer.position.set(0.35, -0.88, 0.05);
-      g.add(linPointer);
-
-      return {
-        group: g,
-        animate: (t) => {
-          needlePivot.rotation.z = Math.sin(t * 1.8) * 1.1;
-          const p = (Math.sin(t * 1.8) + 1) * 0.5;
-          linPointer.position.x = -0.95 + p * 1.9;
-        }
-      };
-    }
-
-    function buildProgressModel() {
-      const g = new THREE.Group();
-      const trackMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.6, roughness: 0.35 });
-      const activeMat = new THREE.MeshStandardMaterial({ color: 0xa855f7, emissive: 0x7e22ce, emissiveIntensity: 1.2 });
-      const cyanMat = new THREE.MeshStandardMaterial({ color: 0x22d3ee, emissive: 0x06b6d4, emissiveIntensity: 1.2 });
-
-      const ringTrack = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.08, 16, 48), trackMat);
-      ringTrack.position.y = 0.65;
-      g.add(ringTrack);
-
-      const ringFill = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.095, 16, 40, Math.PI * 1.45), cyanMat);
-      ringFill.position.set(0, 0.65, 0.01);
-      g.add(ringFill);
-
-      const stepNodes = [];
-      for (let i = 0; i < 4; i++) {
-        const x = -1.2 + i * 0.8;
-        const node = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 18), i < 3 ? activeMat : trackMat);
-        node.position.set(x, -0.45, 0);
-        g.add(node);
-        stepNodes.push(node);
-
-        if (i < 3) {
-          const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.65, 12), i < 2 ? activeMat : trackMat);
-          bar.rotation.z = Math.PI / 2;
-          bar.position.set(x + 0.4, -0.45, 0);
-          g.add(bar);
-        }
-      }
-
-      const linBg = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.16), trackMat);
-      linBg.position.y = -1.1;
-      g.add(linBg);
-
-      const linPulse = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.2, 0.18), cyanMat);
-      linPulse.position.y = -1.1;
-      g.add(linPulse);
-
-      return {
-        group: g,
-        animate: (t) => {
-          ringFill.rotation.z = -t * 1.6;
-          linPulse.position.x = Math.sin(t * 2.0) * 0.82;
-          stepNodes.forEach((n, i) => {
-            n.scale.setScalar(1 + Math.sin(t * 3.0 - i * 0.8) * 0.12);
-          });
-        }
-      };
-    }
-
-    function buildLayoutModel() {
-      const g = new THREE.Group();
-      const backdropMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.6, roughness: 0.35 });
-      const cardMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.45, roughness: 0.3 });
-      const toolbarMat = new THREE.MeshStandardMaterial({ color: 0x4f46e5, emissive: 0x3730a3, emissiveIntensity: 0.7 });
-      const shimmerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 1.4 });
-      const skeletonMat = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 });
-
-      const backdrop = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 0.1), backdropMat);
-      backdrop.position.z = -0.35;
-      g.add(backdrop);
-
-      const toolbar = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.28, 0.12), toolbarMat);
-      toolbar.position.set(0, 0.82, 0.05);
-      g.add(toolbar);
-
-      [-0.85, -0.45, 0.85].forEach(x => {
-        const iconPill = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.14, 16), shimmerMat);
-        iconPill.rotation.x = Math.PI / 2;
-        iconPill.position.set(x, 0.82, 0.08);
-        g.add(iconPill);
-      });
-
-      const cardLeft = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.15, 0.12), cardMat);
-      cardLeft.position.set(-0.62, -0.15, 0.12);
-      g.add(cardLeft);
-
-      const cardRight = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.15, 0.12), cardMat);
-      cardRight.position.set(0.62, -0.15, 0.22);
-      g.add(cardRight);
-
-      [0.18, -0.05, -0.28].forEach(y => {
-        const bar = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.12, 0.06), skeletonMat);
-        bar.position.set(0.62, y, 0.3);
-        g.add(bar);
-      });
-
-      const beam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.9, 0.08), shimmerMat);
-      beam.position.set(0.62, -0.08, 0.32);
-      g.add(beam);
-
-      return {
-        group: g,
-        animate: (t) => {
-          cardLeft.position.z = 0.12 + Math.sin(t * 1.5) * 0.04;
-          cardRight.position.z = 0.22 + Math.cos(t * 1.5) * 0.04;
-          beam.position.x = 0.62 + Math.sin(t * 2.4) * 0.35;
-        }
-      };
-    }
-
-    const BUILDERS = {
-      calendar: buildCalendarModel,
-      scheduler: buildSchedulerModel,
-      pickers: buildPickersModel,
-      gauges: buildGaugesModel,
-      progress: buildProgressModel,
-      layout: buildLayoutModel
-    };
-
-    // =========================================================================
-    // 4. SHADING MODE & MODEL LOADING
-    // =========================================================================
     function applyShadingMode(mode) {
       if (!currentGroup) return;
       currentGroup.traverse(obj => {
         if (!obj.isMesh) return;
-        if (!obj.userData.origMaterial) {
-          obj.userData.origMaterial = obj.material;
-        }
+        if (!obj.userData.origMaterial) obj.userData.origMaterial = obj.material;
         if (mode === 'pbr') {
           obj.material = obj.userData.origMaterial;
         } else if (mode === 'wireframe') {
-          obj.material = new THREE.MeshBasicMaterial({ color: 0x38bdf8, wireframe: true });
+          const isDark = document.documentElement.classList.contains('dark');
+          obj.material = new THREE.MeshBasicMaterial({ color: isDark ? 0xadc6ff : 0x395587, wireframe: true });
         } else if (mode === 'clay') {
-          obj.material = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.78, metalness: 0.05 });
-        } else if (mode === 'hologram') {
-          obj.material = new THREE.MeshBasicMaterial({
-            color: 0x22d3ee,
-            wireframe: true,
-            transparent: true,
-            opacity: 0.65
-          });
+          obj.material = new THREE.MeshStandardMaterial({ color: 0xd9dce6, roughness: 0.78, metalness: 0.04 });
         }
       });
     }
 
     function computeStats(group) {
-      let tris = 0;
-      let meshes = 0;
+      let tris = 0; let meshes = 0;
       group.traverse(obj => {
         if (obj.isMesh && obj.geometry) {
           meshes++;
           const geom = obj.geometry;
-          if (geom.index) {
-            tris += geom.index.count / 3;
-          } else if (geom.attributes && geom.attributes.position) {
-            tris += geom.attributes.position.count / 3;
-          }
+          if (geom.index) tris += geom.index.count / 3;
+          else if (geom.attributes && geom.attributes.position) tris += geom.attributes.position.count / 3;
         }
       });
       return { tris: Math.round(tris), meshes };
@@ -1286,33 +1847,428 @@
       const meta = MODELS.find(m => m.id === modelId);
       if (!meta) return;
       state.activeModelId = modelId;
-
-      if (currentGroup) {
-        scene.remove(currentGroup);
-      }
+      if (currentGroup) scene.remove(currentGroup);
       const built = BUILDERS[modelId]();
       currentGroup = built.group;
       currentAnimHook = built.animate;
       scene.add(currentGroup);
-
       applyShadingMode(state.shadingMode);
 
       const stats = computeStats(currentGroup);
       meta.polyText = `${stats.tris.toLocaleString()} tris`;
-
       document.getElementById('hud-model-title').textContent = meta.title;
       document.getElementById('hud-model-category').textContent = meta.category;
       document.getElementById('hud-tris').textContent = stats.tris.toLocaleString();
       document.getElementById('hud-meshes').textContent = stats.meshes;
-
       const idx = MODELS.findIndex(m => m.id === modelId) + 1;
-      document.getElementById('active-index-badge').textContent = `0${idx} / 0${MODELS.length}`;
-
+      document.getElementById('active-index-badge').textContent = `${String(idx).padStart(2, '0')} / ${MODELS.length}`;
       renderSelectorList();
     }
 
+    function generateCardThumbnails() {
+      const thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+      thumbRenderer.setSize(420, 260);
+      thumbRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+      const thumbCam = new THREE.PerspectiveCamera(40, 420 / 260, 0.1, 50);
+      thumbCam.position.set(1.5, 0.95, 4.7);
+      thumbCam.lookAt(0, 0.05, 0);
+
+      const thumbScene = new THREE.Scene();
+      thumbScene.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const k = new THREE.DirectionalLight(0xffffff, 1.25);
+      k.position.set(4, 5, 5);
+      thumbScene.add(k);
+
+      MODELS.forEach(m => {
+        const built = BUILDERS[m.id]();
+        thumbScene.add(built.group);
+        thumbRenderer.render(thumbScene, thumbCam);
+        state.thumbnails[m.id] = thumbRenderer.domElement.toDataURL('image/png');
+        thumbScene.remove(built.group);
+      });
+      thumbRenderer.dispose();
+      try { thumbRenderer.forceContextLoss(); } catch (_) {}
+    }
+
     // =========================================================================
-    // 5. POINTER / WHEEL ORBIT CONTROLS
+    // 4. INTEGRATED 3D SCENES (HERO, EXPERIENCE MONUMENT, FUNCTIONAL SKILL CORE, CONTACT)
+    // =========================================================================
+    const auxScenes = [];
+
+    function initHero3D() {
+      const c = document.getElementById('hero-canvas');
+      const stage = document.getElementById('hero-stage');
+      if (!c) return;
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const s = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+      cam.position.set(0, 0.25, 5.5);
+
+      s.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dl = new THREE.DirectionalLight(0xffffff, 1.25);
+      dl.position.set(4, 6, 5);
+      s.add(dl);
+
+      const grp = new THREE.Group();
+      const miniCal = buildCalendarModel().group;
+      miniCal.scale.setScalar(0.62);
+      grp.add(miniCal);
+
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.035, 16, 64), M3_MATS.primarySoft());
+      ring.rotation.x = 1.1;
+      grp.add(ring);
+
+      const sat1 = new THREE.Mesh(new THREE.SphereGeometry(0.16, 16, 16), M3_MATS.terracotta());
+      sat1.position.set(1.6, 0, 0);
+      ring.add(sat1);
+      const sat2 = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), M3_MATS.warmGold());
+      sat2.position.set(-1.6, 0, 0);
+      ring.add(sat2);
+
+      s.add(grp);
+
+      let targetRx = 0, targetRy = 0;
+      if (stage) {
+        stage.addEventListener('pointermove', e => {
+          const rect = stage.getBoundingClientRect();
+          targetRy = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
+          targetRx = ((e.clientY - rect.top) / rect.height - 0.5) * 0.5;
+        });
+        stage.addEventListener('pointerleave', () => { targetRx = 0; targetRy = 0; });
+      }
+
+      auxScenes.push({
+        canvas: c, renderer: r, scene: s, camera: cam,
+        tick: (t) => {
+          grp.rotation.y += (targetRy + Math.sin(t * 0.45) * 0.25 - grp.rotation.y) * 0.08;
+          grp.rotation.x += (targetRx - grp.rotation.x) * 0.08;
+          ring.rotation.z = t * 0.35;
+        }
+      });
+    }
+
+    const MILESTONE_CONFIG = {
+      se2: { label: 'SE Level 2 • All 5 .NET Stacks', stack: 'all', activeCount: 5, rotY: 0.4 },
+      se1: { label: 'SE Level 1 • All 5 .NET Stacks', stack: 'all', activeCount: 5, rotY: 1.2 },
+      jr: { label: 'Junior Dev • .NET MAUI Focus', stack: 'maui', activeCount: 5, rotY: 2.2 },
+      trainee: { label: 'Trainee • .NET MAUI Foundations', stack: 'maui', activeCount: 5, rotY: 3.0 }
+    };
+
+    const STACK_INFO = {
+      all: 'All 5 .NET UI Frameworks active at Syncfusion across mobile & desktop.',
+      maui: '.NET MAUI: Calendar, Scheduler, Date & Time Pickers, Linear & Radial Gauge, Progress Bars, Toolbar, Cards, Backdrop, Shimmer.',
+      wpf: 'WPF: Calendar, Date Picker, Time Picker, Linear Gauge & Radial Gauge.',
+      winui: 'WinUI: Calendar, Date Picker, Time Picker, Linear Gauge & Radial Gauge.',
+      uwp: 'UWP: Calendar, Date Picker, Time Picker, Linear Gauge & Radial Gauge.',
+      winforms: 'WinForms: Calendar, Date Picker & Time Picker.'
+    };
+
+    const STACK_LABELS = {
+      all: 'All 5 .NET Stacks',
+      maui: '.NET MAUI • Full Control Suite',
+      wpf: 'WPF • Calendar, Pickers & Gauges',
+      winui: 'WinUI • Calendar, Pickers & Gauges',
+      uwp: 'UWP • Calendar, Pickers & Gauges',
+      winforms: 'WinForms • Calendar & Pickers'
+    };
+
+    function selectStackPlatform(key) {
+      state.selectedStack = key;
+      const detail = document.getElementById('stack-detail');
+      if (detail && STACK_INFO[key]) detail.textContent = STACK_INFO[key];
+      const lbl = document.getElementById('exp-3d-label');
+      if (lbl && STACK_LABELS[key]) lbl.textContent = STACK_LABELS[key];
+      document.querySelectorAll('.stack-pill').forEach(p => {
+        const active = p.dataset.stack === key;
+        p.className = active
+          ? 'stack-pill px-2.5 py-1 rounded-full text-[11px] font-semibold m3-btn-filled transition-all'
+          : 'stack-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted transition-all';
+      });
+    }
+
+    function initExperience3D() {
+      const c = document.getElementById('exp-canvas');
+      if (!c) return;
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const s = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+      cam.position.set(2.0, 1.3, 4.4);
+      cam.lookAt(0, 0, 0);
+
+      s.add(new THREE.AmbientLight(0xffffff, 0.9));
+      const dl = new THREE.DirectionalLight(0xffffff, 1.2);
+      dl.position.set(4, 6, 4);
+      s.add(dl);
+
+      const stack = new THREE.Group();
+      const specs = [
+        { key: 'winforms', label: 'WinForms', bg: '#c27a66', fg: '#ffffff' },
+        { key: 'uwp', label: 'UWP', bg: '#d1a36a', fg: '#1a1b22' },
+        { key: 'winui', label: 'WinUI', bg: '#4b806f', fg: '#ffffff' },
+        { key: 'wpf', label: 'WPF', bg: '#8ea9d4', fg: '#001a41' },
+        { key: 'maui', label: '.NET MAUI', bg: '#395587', fg: '#ffffff' }
+      ];
+      const dimMat = M3_MATS.surfaceDark();
+      const layers = [];
+      specs.forEach((sp, i) => {
+        const tex = makeTex(256, 96, (ctx, w, h) => {
+          ctx.fillStyle = sp.bg; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = sp.fg; ctx.font = 'bold 34px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(sp.label, w / 2, h / 2);
+        });
+        const mat = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 });
+        const plate = new THREE.Mesh(new THREE.BoxGeometry(2.1 - i * 0.1, 0.2, 1.35 - i * 0.06), mat);
+        plate.position.y = -0.65 + i * 0.32;
+        plate.userData.stackKey = sp.key;
+        stack.add(plate);
+        layers.push({ mesh: plate, activeMat: mat, key: sp.key });
+      });
+      s.add(stack);
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let drag = false, moved = false, lx = 0, userRot = 0;
+      c.addEventListener('pointerdown', e => { drag = true; moved = false; lx = e.clientX; });
+      c.addEventListener('pointermove', e => {
+        if (drag) {
+          if (Math.abs(e.clientX - lx) > 3) moved = true;
+          userRot += (e.clientX - lx) * 0.01;
+          lx = e.clientX;
+        }
+      });
+      c.addEventListener('pointerup', e => {
+        drag = false;
+        if (!moved) {
+          const rect = c.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, cam);
+          const hits = raycaster.intersectObjects(layers.map(l => l.mesh));
+          if (hits.length > 0 && hits[0].object.userData.stackKey) {
+            selectStackPlatform(hits[0].object.userData.stackKey);
+          }
+        }
+      });
+
+      const pillsEl = document.getElementById('stack-pills');
+      if (pillsEl) {
+        pillsEl.addEventListener('click', e => {
+          const b = e.target.closest('[data-stack]');
+          if (b) selectStackPlatform(b.dataset.stack);
+        });
+      }
+
+      auxScenes.push({
+        canvas: c, renderer: r, scene: s, camera: cam,
+        tick: (t) => {
+          const cfg = MILESTONE_CONFIG[state.activeMilestone] || MILESTONE_CONFIG.se2;
+          const targetY = cfg.rotY + userRot + (drag ? 0 : t * 0.2);
+          stack.rotation.y += (targetY - stack.rotation.y) * 0.08;
+          layers.forEach((item, i) => {
+            const sel = state.selectedStack && state.selectedStack !== 'all';
+            const isLit = sel ? (item.key === state.selectedStack) : (i < cfg.activeCount);
+            item.mesh.material = isLit ? item.activeMat : dimMat;
+            const targetScale = isLit ? 1.06 : 0.88;
+            item.mesh.scale.x += (targetScale - item.mesh.scale.x) * 0.1;
+            item.mesh.scale.z += (targetScale - item.mesh.scale.z) * 0.1;
+            item.mesh.position.y = (-0.65 + i * 0.32) + Math.sin(t * 1.8 + i * 0.5) * 0.02;
+          });
+        }
+      });
+    }
+
+    function selectSkillDomain(domainId) {
+      state.activeSkillDomain = domainId;
+      const dom = SKILL_DOMAINS.find(d => d.id === domainId);
+      if (dom) {
+        document.getElementById('skill-domain-title').textContent = dom.label;
+        document.getElementById('skill-domain-desc').textContent = dom.desc;
+      }
+      document.querySelectorAll('.skill-domain-pill').forEach(p => {
+        const active = p.dataset.domain === domainId;
+        p.className = active
+          ? 'skill-domain-pill px-2.5 py-1 rounded-full text-[11px] font-semibold m3-btn-filled transition-all'
+          : 'skill-domain-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted transition-all';
+      });
+      document.querySelectorAll('.skill-chip').forEach(chip => {
+        const match = chip.dataset.domain === domainId;
+        chip.classList.toggle('m3-btn-tonal', match);
+        chip.classList.toggle('font-semibold', match);
+        chip.classList.toggle('skill-highlight', match);
+      });
+    }
+
+    function initSkills3D() {
+      const c = document.getElementById('skills-canvas');
+      if (!c) return;
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const s = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(40, 1, 0.1, 50);
+      cam.position.set(0, 0.25, 4.4);
+
+      s.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dl = new THREE.DirectionalLight(0xffffff, 1.2);
+      dl.position.set(3, 5, 4);
+      s.add(dl);
+
+      const grp = new THREE.Group();
+      const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.62, 1), M3_MATS.primary());
+      grp.add(core);
+      const wire = new THREE.Mesh(new THREE.IcosahedronGeometry(0.84, 1), new THREE.MeshBasicMaterial({ color: 0x8ea9d4, wireframe: true }));
+      grp.add(wire);
+
+      const satMeshes = [];
+      const satMats = [M3_MATS.primarySoft(), M3_MATS.sage(), M3_MATS.warmGold(), M3_MATS.terracotta(), M3_MATS.primary(), M3_MATS.sage()];
+      SKILL_DOMAINS.forEach((dom, i) => {
+        const ang = (i / SKILL_DOMAINS.length) * Math.PI * 2;
+        const sat = new THREE.Mesh(new THREE.SphereGeometry(0.16, 18, 18), satMats[i]);
+        sat.position.set(Math.cos(ang) * 1.35, Math.sin(ang * 2) * 0.35, Math.sin(ang) * 1.35);
+        sat.userData.domainId = dom.id;
+        grp.add(sat);
+        satMeshes.push(sat);
+      });
+      s.add(grp);
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let drag = false, moved = false, lx = 0, ly = 0;
+
+      c.addEventListener('pointerdown', e => { drag = true; moved = false; lx = e.clientX; ly = e.clientY; });
+      c.addEventListener('pointermove', e => {
+        if (!drag) return;
+        if (Math.abs(e.clientX - lx) > 3 || Math.abs(e.clientY - ly) > 3) moved = true;
+        grp.rotation.y += (e.clientX - lx) * 0.012;
+        grp.rotation.x += (e.clientY - ly) * 0.012;
+        lx = e.clientX; ly = e.clientY;
+      });
+      c.addEventListener('pointerup', e => {
+        drag = false;
+        if (!moved) {
+          const rect = c.getBoundingClientRect();
+          pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          raycaster.setFromCamera(pointer, cam);
+          const hits = raycaster.intersectObjects(satMeshes);
+          if (hits.length > 0 && hits[0].object.userData.domainId) {
+            selectSkillDomain(hits[0].object.userData.domainId);
+          }
+        }
+      });
+
+      auxScenes.push({
+        canvas: c, renderer: r, scene: s, camera: cam,
+        tick: (t) => {
+          if (!drag) {
+            grp.rotation.y += 0.006;
+            grp.rotation.x = Math.sin(t * 0.4) * 0.18;
+          }
+          wire.rotation.y = -t * 0.25;
+          satMeshes.forEach(sat => {
+            const active = sat.userData.domainId === state.activeSkillDomain;
+            const targetS = active ? 1.45 : 1.0;
+            sat.scale.x += (targetS - sat.scale.x) * 0.12;
+            sat.scale.y += (targetS - sat.scale.y) * 0.12;
+            sat.scale.z += (targetS - sat.scale.z) * 0.12;
+          });
+        }
+      });
+    }
+
+    function initContact3D() {
+      const c = document.getElementById('contact-canvas');
+      if (!c) return;
+      const r = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true });
+      r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      const s = new THREE.Scene();
+      const cam = new THREE.PerspectiveCamera(38, 1, 0.1, 50);
+      cam.position.set(0, 0.15, 4.3);
+
+      s.add(new THREE.AmbientLight(0xffffff, 0.85));
+      const dl = new THREE.DirectionalLight(0xffffff, 1.35);
+      dl.position.set(4, 6, 5);
+      s.add(dl);
+      const rim = new THREE.DirectionalLight(0xd8e2ff, 0.8);
+      rim.position.set(-4, -2, 3);
+      s.add(rim);
+
+      const grp = new THREE.Group();
+      // Majestic Architectural Armillary & Faceted Crystal Core
+      const crystal = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.46, 0),
+        new THREE.MeshStandardMaterial({ color: 0x395587, metalness: 0.65, roughness: 0.15 })
+      );
+      crystal.scale.set(0.85, 1.25, 0.85);
+      grp.add(crystal);
+
+      const innerFrame = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.56, 0),
+        new THREE.MeshBasicMaterial({ color: 0xd1a36a, wireframe: true })
+      );
+      innerFrame.scale.set(0.85, 1.25, 0.85);
+      grp.add(innerFrame);
+
+      const ring1 = new THREE.Mesh(
+        new THREE.TorusGeometry(1.12, 0.02, 16, 80),
+        new THREE.MeshStandardMaterial({ color: 0xd1a36a, metalness: 0.75, roughness: 0.22 })
+      );
+      ring1.rotation.x = 0.65;
+      grp.add(ring1);
+
+      const ring2 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.92, 0.018, 16, 72),
+        new THREE.MeshStandardMaterial({ color: 0x8ea9d4, metalness: 0.55, roughness: 0.25 })
+      );
+      ring2.rotation.y = 0.8;
+      grp.add(ring2);
+
+      const ring3 = new THREE.Mesh(
+        new THREE.TorusGeometry(0.74, 0.015, 16, 64),
+        new THREE.MeshStandardMaterial({ color: 0xe8eaf3, metalness: 0.5, roughness: 0.25 })
+      );
+      ring3.rotation.x = -0.9;
+      grp.add(ring3);
+
+      const pearl = new THREE.Mesh(
+        new THREE.SphereGeometry(0.065, 16, 16),
+        new THREE.MeshStandardMaterial({ color: 0xd1a36a, metalness: 0.8, roughness: 0.15 })
+      );
+      pearl.position.set(1.12, 0, 0);
+      ring1.add(pearl);
+
+      s.add(grp);
+
+      let cDrag = false, clx = 0, cly = 0;
+      c.style.touchAction = 'none';
+      c.style.cursor = 'grab';
+      c.addEventListener('pointerdown', e => { cDrag = true; clx = e.clientX; cly = e.clientY; });
+      c.addEventListener('pointermove', e => {
+        if (!cDrag) return;
+        grp.rotation.y += (e.clientX - clx) * 0.015;
+        grp.rotation.x += (e.clientY - cly) * 0.015;
+        clx = e.clientX; cly = e.clientY;
+      });
+      window.addEventListener('pointerup', () => { cDrag = false; });
+
+      auxScenes.push({
+        canvas: c, renderer: r, scene: s, camera: cam,
+        tick: (t) => {
+          crystal.rotation.y = t * 0.45;
+          innerFrame.rotation.y = t * 0.45;
+          ring1.rotation.z = t * 0.3;
+          ring1.rotation.y = Math.sin(t * 0.25) * 0.35;
+          ring2.rotation.x = t * 0.4;
+          ring3.rotation.y = -t * 0.5;
+          if (!cDrag) grp.position.y = Math.sin(t * 1.1) * 0.05;
+        }
+      });
+    }
+
+    // =========================================================================
+    // 5. ORBIT CONTROLS & RENDER LOOP
     // =========================================================================
     canvas.addEventListener('pointerdown', e => {
       orbit.isDragging = true;
@@ -1320,7 +2276,6 @@
       orbit.lastY = e.clientY;
       canvas.setPointerCapture(e.pointerId);
     });
-
     canvas.addEventListener('pointermove', e => {
       if (!orbit.isDragging) return;
       const dx = e.clientX - orbit.lastX;
@@ -1330,27 +2285,32 @@
       orbit.targetTheta -= dx * 0.008;
       orbit.targetPhi = Math.max(0.25, Math.min(Math.PI - 0.35, orbit.targetPhi - dy * 0.007));
     });
-
     canvas.addEventListener('pointerup', e => {
       orbit.isDragging = false;
       try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
     });
     canvas.addEventListener('pointercancel', () => { orbit.isDragging = false; });
-
     canvas.addEventListener('wheel', e => {
       e.preventDefault();
       orbit.targetRadius = Math.max(2.6, Math.min(10.5, orbit.targetRadius + e.deltaY * 0.004));
     }, { passive: false });
 
-    // =========================================================================
-    // 6. RENDER LOOP & RESIZE
-    // =========================================================================
     function handleResize() {
       const w = wrapper.clientWidth || 600;
       const h = wrapper.clientHeight || 420;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
+
+      auxScenes.forEach(item => {
+        const parent = item.canvas.parentElement;
+        if (!parent) return;
+        const aw = parent.clientWidth || 300;
+        const ah = parent.clientHeight || 200;
+        item.camera.aspect = aw / ah;
+        item.camera.updateProjectionMatrix();
+        item.renderer.setSize(aw, ah, false);
+      });
     }
     window.addEventListener('resize', handleResize);
 
@@ -1360,35 +2320,62 @@
     function animate() {
       requestAnimationFrame(animate);
       const dt = clock.getDelta();
-      if (state.animateModel) {
-        animTime += dt;
-        if (currentAnimHook) currentAnimHook(animTime);
-      }
+      const targetExp = state.exploded ? 1.0 : 0.0;
+      state.explodeAmount += (targetExp - state.explodeAmount) * 0.1;
+
+      if (state.animateModel) animTime += dt;
+      if (currentAnimHook) currentAnimHook(animTime, state.explodeAmount);
+
       if (state.autoRotate && !orbit.isDragging) {
-        orbit.targetTheta = Math.sin(animTime * 0.45) * 0.52;
+        orbit.targetTheta = Math.sin(animTime * 0.45) * 0.45;
       }
       updateCameraPosition();
       renderer.render(scene, camera);
+
+      auxScenes.forEach(item => {
+        item.tick(animTime + dt);
+        item.renderer.render(item.scene, item.camera);
+      });
     }
 
     // =========================================================================
-    // 7. THEME MANAGEMENT (Material 3 Device Auto + Manual Toggle)
+    // 6. THEME & ACCENT MANAGEMENT
     // =========================================================================
     function updateThemeUI() {
       const isDark = document.documentElement.classList.contains('dark');
-      const icon = document.getElementById('theme-icon');
-      const label = document.getElementById('theme-label');
-      if (icon) icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-      if (label) label.textContent = isDark ? 'Light' : 'Dark';
-      syncThreeTheme(isDark);
+      document.querySelectorAll('.theme-mode-btn').forEach(btn => {
+        const isBtnDark = btn.dataset.setTheme === 'dark';
+        const active = isBtnDark === isDark;
+        btn.className = active
+          ? 'theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold m3-btn-filled transition-all'
+          : 'theme-mode-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium m3-text-muted transition-all';
+      });
+      const accent = document.documentElement.getAttribute('data-accent') || 'm3-indigo';
+      document.querySelectorAll('.accent-btn').forEach(b => {
+        b.classList.toggle('ring-slate-400', b.dataset.accentBtn === accent);
+        b.classList.toggle('ring-transparent', b.dataset.accentBtn !== accent);
+      });
+      pedestalMat.color.setHex(isDark ? 0x252734 : 0xe3e6f2);
+      if (state.shadingMode === 'wireframe') applyShadingMode('wireframe');
       if (window.lucide) lucide.createIcons();
     }
 
-    document.getElementById('btn-theme-toggle').addEventListener('click', () => {
-      const isDark = !document.documentElement.classList.contains('dark');
-      document.documentElement.classList.toggle('dark', isDark);
-      try { localStorage.setItem('m3-theme', isDark ? 'dark' : 'light'); } catch (_) {}
-      updateThemeUI();
+    document.querySelectorAll('[data-set-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isDark = btn.dataset.setTheme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        try { localStorage.setItem('m3-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+        updateThemeUI();
+      });
+    });
+
+    document.querySelectorAll('.accent-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const acc = btn.dataset.accentBtn;
+        document.documentElement.setAttribute('data-accent', acc);
+        try { localStorage.setItem('m3-accent', acc); } catch (_) {}
+        updateThemeUI();
+      });
     });
 
     if (window.matchMedia) {
@@ -1406,7 +2393,7 @@
     }
 
     // =========================================================================
-    // 8. UI RENDERING & EVENT HANDLERS
+    // 7. UI RENDERING & EVENT HANDLERS
     // =========================================================================
     function renderSelectorList() {
       const container = document.getElementById('model-selector-list');
@@ -1415,12 +2402,10 @@
         return `
           <button type="button" data-select-model="${m.id}"
             class="text-left p-2.5 rounded-2xl transition-all flex items-center gap-3 ${
-              active
-                ? 'm3-btn-tonal shadow-sm'
-                : 'm3-surface-container m3-text hover:opacity-90'
+              active ? 'm3-btn-tonal shadow-sm' : 'm3-surface-low m3-text hover:opacity-90'
             }">
-            <div class="w-8 h-8 rounded-xl bg-gradient-to-br ${m.accent} flex items-center justify-center shrink-0">
-              <i data-lucide="${m.icon}" class="w-4 h-4"></i>
+            <div class="w-8 h-8 rounded-xl m3-surface-container flex items-center justify-center shrink-0">
+              <i data-lucide="${m.icon}" class="w-4 h-4 m3-primary-text"></i>
             </div>
             <div class="min-w-0">
               <div class="text-xs font-semibold truncate">${m.title}</div>
@@ -1438,35 +2423,59 @@
         ? MODELS
         : MODELS.filter(m => m.category === state.activeCategory);
 
-      grid.innerHTML = items.map(m => `
-        <article class="m3-card rounded-3xl overflow-hidden flex flex-col justify-between shadow-sm group">
-          <div>
-            <div class="h-40 bg-gradient-to-br ${m.accent} relative flex items-center justify-center border-b m3-divider overflow-hidden">
-              <div class="w-16 h-16 rounded-2xl m3-card flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-sm">
-                <i data-lucide="${m.icon}" class="w-8 h-8 m3-primary-text"></i>
+      grid.innerHTML = items.map(m => {
+        const thumbSrc = state.thumbnails[m.id] || '';
+        return `
+          <article class="m3-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="h-44 m3-stage relative flex items-center justify-center border-b m3-divider overflow-hidden">
+                ${thumbSrc ? `<img src="${thumbSrc}" alt="${m.title} 3D Preview" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />` : `<i data-lucide="${m.icon}" class="w-10 h-10 m3-primary-text"></i>`}
+                <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full m3-card text-[11px] font-semibold m3-primary-text">${m.category}</span>
               </div>
-              <span class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full m3-card text-[11px] font-semibold m3-primary-text">${m.category}</span>
-            </div>
-            <div class="p-5">
-              <h3 class="text-lg font-bold m3-text">${m.title}</h3>
-              <p class="text-sm m3-text-muted mt-1.5 leading-relaxed">${m.shortDesc}</p>
-              <div class="flex flex-wrap gap-1.5 mt-4">
-                ${m.tools.map(t => `<span class="px-2.5 py-0.5 rounded-full m3-surface-container text-[11px] m3-text">${t}</span>`).join('')}
+              <div class="p-5">
+                <h3 class="text-lg font-bold m3-text">${m.title}</h3>
+                <p class="text-sm m3-text-muted mt-1.5 leading-relaxed">${m.shortDesc}</p>
+                <div class="flex flex-wrap gap-1.5 mt-4">
+                  ${m.tools.map(t => `<span class="px-2.5 py-0.5 rounded-full m3-surface-low text-[11px] m3-text">${t}</span>`).join('')}
+                </div>
               </div>
             </div>
-          </div>
-          <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
-            <button type="button" data-load-model="${m.id}" class="flex-1 px-3.5 py-2 rounded-full m3-btn-filled font-semibold text-xs transition-colors flex items-center justify-center gap-1.5">
-              <i data-lucide="play" class="w-3.5 h-3.5"></i>
-              Load in 3D
-            </button>
-            <button type="button" data-inspect-model="${m.id}" class="px-3.5 py-2 rounded-full m3-surface-container m3-text font-medium text-xs transition-colors">
-              Details
-            </button>
-          </div>
-        </article>
-      `).join('');
+            <div class="px-5 pb-5 pt-2 flex items-center gap-2.5">
+              <button type="button" data-load-model="${m.id}" class="flex-1 px-3.5 py-2 rounded-full m3-btn-filled font-medium text-xs transition-colors flex items-center justify-center gap-1.5">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                Inspect in 3D
+              </button>
+              <button type="button" data-inspect-model="${m.id}" class="px-3.5 py-2 rounded-full m3-surface-container m3-text font-medium text-xs transition-colors">
+                Specs
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
       if (window.lucide) lucide.createIcons();
+    }
+
+    function renderSkillPills() {
+      const container = document.getElementById('skill-domain-pills');
+      container.innerHTML = SKILL_DOMAINS.map(d => `
+        <button type="button" data-domain="${d.id}" class="skill-domain-pill px-2.5 py-1 rounded-full text-[11px] font-medium m3-surface-container m3-text-muted transition-all">${d.label}</button>
+      `).join('');
+      container.addEventListener('click', e => {
+        const b = e.target.closest('[data-domain]');
+        if (b) selectSkillDomain(b.dataset.domain);
+      });
+      const chipsGrid = document.getElementById('skill-chips-grid');
+      if (chipsGrid) {
+        chipsGrid.addEventListener('click', e => {
+          const chip = e.target.closest('.skill-chip');
+          if (chip && chip.dataset.domain) {
+            selectSkillDomain(chip.dataset.domain);
+            const note = document.getElementById('skill-chip-note');
+            const dom = SKILL_DOMAINS.find(d => d.id === chip.dataset.domain);
+            if (note && dom) note.textContent = `${chip.textContent.trim()} → ${dom.desc}`;
+          }
+        });
+      }
     }
 
     function showToast(message) {
@@ -1518,6 +2527,22 @@
       if (inspectBtn) openModal(inspectBtn.dataset.inspectModel);
     });
 
+    document.querySelectorAll('.milestone-card').forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.milestone;
+        state.activeMilestone = key;
+        document.querySelectorAll('.milestone-card').forEach(c => c.classList.remove('milestone-active'));
+        card.classList.add('milestone-active');
+        const cfg = MILESTONE_CONFIG[key];
+        if (cfg) {
+          selectStackPlatform(cfg.stack);
+          document.getElementById('exp-3d-label').textContent = cfg.label;
+        }
+      });
+    });
+
+    document.getElementById('btn-print-resume').addEventListener('click', () => window.print());
+
     document.querySelectorAll('.shade-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.shadingMode = btn.dataset.shade;
@@ -1525,8 +2550,8 @@
         document.querySelectorAll('.shade-btn').forEach(b => {
           const active = b.dataset.shade === state.shadingMode;
           b.className = active
-            ? 'shade-btn px-3 py-1 rounded-full text-xs font-semibold m3-btn-filled transition-colors'
-            : 'shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors';
+            ? 'shade-btn px-3 py-1 rounded-full text-xs font-medium m3-btn-filled transition-colors'
+            : 'shade-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors';
         });
       });
     });
@@ -1538,8 +2563,8 @@
         document.querySelectorAll('.light-btn').forEach(b => {
           const active = b.dataset.light === state.lightingMode;
           b.className = active
-            ? 'light-btn px-3 py-1 rounded-full text-xs font-semibold m3-btn-tonal transition-colors'
-            : 'light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-high m3-text-muted transition-colors';
+            ? 'light-btn px-3 py-1 rounded-full text-xs font-medium m3-btn-tonal transition-colors'
+            : 'light-btn px-3 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors';
         });
       });
     });
@@ -1550,11 +2575,18 @@
         document.querySelectorAll('.cat-btn').forEach(b => {
           const active = b.dataset.cat === state.activeCategory;
           b.className = active
-            ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-btn-filled transition-colors'
-            : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-semibold m3-surface-container m3-text-muted transition-colors';
+            ? 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-btn-filled transition-colors'
+            : 'cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-colors';
         });
         renderGallery();
       });
+    });
+
+    document.getElementById('btn-explode').addEventListener('click', e => {
+      state.exploded = !state.exploded;
+      e.currentTarget.classList.toggle('m3-btn-filled', state.exploded);
+      e.currentTarget.classList.toggle('m3-surface-container', !state.exploded);
+      e.currentTarget.classList.toggle('m3-text', !state.exploded);
     });
 
     document.getElementById('btn-toggle-rotate').addEventListener('click', e => {
@@ -1598,26 +2630,6 @@
       });
     });
 
-    document.getElementById('btn-copy-profile').addEventListener('click', () => {
-      const url = 'https://www.linkedin.com/in/hadaya-rahman-m/';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('LinkedIn URL copied')).catch(() => fallbackCopy(url));
-      } else {
-        fallbackCopy(url);
-      }
-    });
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (_) {}
-      document.body.removeChild(ta);
-      showToast('LinkedIn URL copied');
-    }
-
-    // Contact Form -> Send directly to Gmail (FormSubmit + mailto fallback)
     document.getElementById('contact-form').addEventListener('submit', async e => {
       e.preventDefault();
       const btn = document.getElementById('btn-submit-msg');
@@ -1635,23 +2647,19 @@
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            name,
-            email,
-            platform,
-            focus,
-            message,
+            name, email, platform, focus, message,
             _subject: `Portfolio Inquiry from ${name} (${platform})`,
             _captcha: 'false'
           })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
-        showToast(`Sent to ${RECIPIENT_GMAIL}!`);
+        showToast('Message sent! Thank you for reaching out.');
         e.target.reset();
       } catch (err) {
         const subject = encodeURIComponent(`Portfolio Inquiry from ${name} (${platform})`);
         const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPlatform: ${platform}\nFocus: ${focus}\n\nMessage:\n${message}`);
         window.location.href = `mailto:${RECIPIENT_GMAIL}?subject=${subject}&body=${body}`;
-        showToast(`Opening email app to send to ${RECIPIENT_GMAIL}`);
+        showToast('Opening your email app to send the message...');
       } finally {
         btn.disabled = false;
         btn.querySelector('span').textContent = 'Send Message';
@@ -1659,9 +2667,16 @@
     });
 
     window.addEventListener('load', () => {
+      initHero3D();
+      initExperience3D();
+      initSkills3D();
+      initContact3D();
       handleResize();
+      generateCardThumbnails();
       loadModel('calendar');
       renderGallery();
+      renderSkillPills();
+      selectSkillDomain('maui');
       updateThemeUI();
       animate();
     });

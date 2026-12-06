@@ -424,6 +424,10 @@
             <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
             LinkedIn
           </a>
+          <button type="button" data-print-resume class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container m3-text font-medium text-xs hover:opacity-90 transition-opacity">
+            <i data-lucide="printer" class="w-3.5 h-3.5 m3-primary-text"></i>
+            <span>Print PDF</span>
+          </button>
           <a href="#contact" class="px-4 py-2 rounded-full m3-btn-filled font-medium text-xs">
             Contact
           </a>
@@ -468,6 +472,10 @@
       <a href="#gallery" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">12 Controls</a>
       <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">Experience &amp; Education</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold m3-primary-text">Connect</a>
+      <button type="button" data-print-resume class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium m3-text flex items-center gap-2">
+        <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
+        Print / Save PDF Resume
+      </button>
     </div>
   </header>
 
@@ -514,6 +522,10 @@
               <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-surface-container text-sm font-medium m3-text">
                 Control Suite
               </a>
+              <button type="button" data-print-resume class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-surface-container text-sm font-medium m3-text hover:opacity-90">
+                <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
+                Print / Save PDF
+              </button>
             </div>
           </div>
 
@@ -665,7 +677,7 @@
             <p class="m3-text-muted text-sm mt-1">Click any Syncfusion role, 3D platform layer, or 3D Skill Core node to explore your engineering stack.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="btn-print-resume" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+            <button id="btn-print-resume" type="button" data-print-resume class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
               <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
               Print / Save PDF
             </button>
@@ -986,10 +998,16 @@
                 <div class="min-w-0 flex-1 space-y-1">
                   <div class="text-xs font-bold m3-text">Scan Live Portfolio</div>
                   <div class="text-[11px] m3-text-muted">Auto-generated from current site URL</div>
-                  <button id="btn-copy-live-url" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full m3-surface-container text-[11px] font-medium m3-text hover:opacity-85">
-                    <i data-lucide="copy" class="w-3 h-3 m3-primary-text"></i>
-                    Copy Live URL
-                  </button>
+                  <div class="flex flex-wrap gap-1.5 pt-0.5">
+                    <button id="btn-copy-live-url" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full m3-surface-container text-[11px] font-medium m3-text hover:opacity-85">
+                      <i data-lucide="copy" class="w-3 h-3 m3-primary-text"></i>
+                      Copy URL
+                    </button>
+                    <button type="button" data-print-resume class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full m3-btn-tonal text-[11px] font-semibold hover:opacity-85">
+                      <i data-lucide="printer" class="w-3 h-3"></i>
+                      Print PDF
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -3212,7 +3230,7 @@
       });
     });
 
-    document.getElementById('btn-print-resume').addEventListener('click', () => window.print());
+    document.querySelectorAll('[data-print-resume]').forEach(b => b.addEventListener('click', () => window.print()));
 
     document.querySelectorAll('.shade-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -3352,7 +3370,7 @@
     }
 
     function renderQrSvg(container, url, sizePx) {
-      if (!container) return;
+      if (!container) return false;
       if (typeof window.qrcode === 'function') {
         try {
           const qr = window.qrcode(0, 'M');
@@ -3361,25 +3379,36 @@
           const n = qr.getModuleCount();
           const pad = 2;
           const total = n + pad * 2;
-          let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+          const scale = 4;
+          const c = document.createElement('canvas');
+          c.width = total * scale;
+          c.height = total * scale;
+          const ctx = c.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.fillStyle = '#111111';
           for (let r = 0; r < n; r++) {
-            for (let c = 0; c < n; c++) {
-              if (qr.isDark(r, c)) {
-                rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" fill="#111111"/>`;
+            for (let col = 0; col < n; col++) {
+              if (qr.isDark(r, col)) {
+                ctx.fillRect((col + pad) * scale, (r + pad) * scale, scale, scale);
               }
             }
           }
-          container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${sizePx}" height="${sizePx}" style="display:block;width:${sizePx}px;height:${sizePx}px;shape-rendering:crispEdges;">${rects}</svg>`;
-          return;
+          const dataUrl = c.toDataURL('image/png');
+          container.innerHTML = `<img src="${dataUrl}" alt="Portfolio QR Code" width="${sizePx}" height="${sizePx}" style="display:block;width:${sizePx}px;height:${sizePx}px;image-rendering:pixelated;" />`;
+          return true;
         } catch (_) {}
       }
-      container.innerHTML = `<span style="font-size:10px;color:#395587;font-weight:700;text-align:center;">QR</span>`;
+      return false;
     }
 
-    function initLiveQRCode() {
+    function initLiveQRCode(attempt = 0) {
       const liveUrl = getPortfolioLiveUrl();
-      renderQrSvg(document.getElementById('qr-code-box'), liveUrl, 68);
-      renderQrSvg(document.getElementById('ats-qr-box'), liveUrl, 58);
+      const ok1 = renderQrSvg(document.getElementById('qr-code-box'), liveUrl, 68);
+      const ok2 = renderQrSvg(document.getElementById('ats-qr-box'), liveUrl, 58);
+      if ((!ok1 || !ok2) && attempt < 25) {
+        setTimeout(() => initLiveQRCode(attempt + 1), 120);
+      }
 
       const copyBtn = document.getElementById('btn-copy-live-url');
       if (copyBtn) {

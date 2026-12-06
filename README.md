@@ -1,6 +1,6 @@
 # Hadaya Rahman M — Interactive 3D Portfolio & Resume
 
-**Live Site:** [https://hadayarahman.netlify.app](https://hadayarahman.netlify.app)
+**Live Site:** [View Here](https://hadaya236.github.io/Resume/)
 
 ## Files Included
 - `index.html` — Self-contained interactive portfolio & resume.

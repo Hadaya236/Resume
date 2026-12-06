@@ -1469,11 +1469,12 @@
       };
     }
 
-    // 2. SfScheduler (Date changes visibly update header + shift 3D appointments!)
+    // 2. SfScheduler (All 9 Syncfusion UG Views: Day, Week, WorkWeek, Month, Agenda, TimelineDay/Week/WorkWeek/Month)
     function buildSchedulerModel() {
       const g = new THREE.Group();
       const bgTex = makeTex(640, 480, () => {});
       let lastKey = '';
+
       function drawGrid(dateStr, view) {
         const key = dateStr + '_' + view;
         if (key === lastKey) return;
@@ -1487,34 +1488,67 @@
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
         ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, 78);
         ctx.fillStyle = '#d8e2ff'; ctx.font = '600 16px Inter, sans-serif';
-        ctx.fillText(`${MONTHS[base.getMonth()]} ${base.getFullYear()}`, 18, 24);
+        ctx.fillText(`${MONTHS[base.getMonth()]} ${base.getFullYear()} • ${DAYS[base.getDay()]} ${base.getDate()}`, 18, 25);
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 21px Inter, sans-serif';
-        ctx.fillText(view + ' View', 18, 54);
+        ctx.fillText(`SchedulerView.${view}`, 18, 55);
 
-        if (view === 'Day') {
-          ctx.fillText(`${DAYS[base.getDay()]} ${base.getDate()} ${MONTHS[base.getMonth()]} Schedule`, 160, 50);
-        } else {
-          for (let i = 0; i < 5; i++) {
-            const d = new Date(base); d.setDate(base.getDate() + i);
-            if (i === 0) {
-              ctx.fillStyle = 'rgba(255,255,255,0.18)';
-              ctx.fillRect(108 + i * 104, 12, 96, 56);
-            }
-            ctx.fillStyle = '#ffffff';
-            ctx.fillText(`${DAYS[d.getDay()]} ${d.getDate()}`, 118 + i * 104, 50);
-          }
-        }
         ctx.strokeStyle = '#e4e2ed'; ctx.lineWidth = 2;
-        ctx.fillStyle = '#464652'; ctx.font = '600 18px Inter, sans-serif';
-        ['09 AM', '10 AM', '11 AM', '12 PM', '01 PM', '02 PM'].forEach((tm, r) => {
-          const y = 114 + r * 60;
-          ctx.fillText(tm, 14, y);
-          ctx.beginPath(); ctx.moveTo(96, y - 16); ctx.lineTo(w - 16, y - 16); ctx.stroke();
-        });
-        if (view === 'Week') {
-          for (let c = 1; c <= 5; c++) {
-            ctx.beginPath(); ctx.moveTo(96 + c * 104, 78); ctx.lineTo(96 + c * 104, h - 12); ctx.stroke();
+
+        if (view === 'Month') {
+          ctx.fillStyle = '#395587'; ctx.font = 'bold 16px Inter, sans-serif';
+          ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].forEach((d, c) => ctx.fillText(d, 26 + c * 88, 102));
+          for (let r = 0; r < 5; r++) {
+            for (let c = 0; c < 7; c++) {
+              const x = 14 + c * 88, y = 114 + r * 70;
+              ctx.strokeRect(x, y, 84, 66);
+              const dayN = r * 7 + c - 1;
+              if (dayN >= 1 && dayN <= 31) {
+                ctx.fillStyle = dayN === base.getDate() ? '#395587' : '#464652';
+                ctx.font = dayN === base.getDate() ? 'bold 18px Inter, sans-serif' : '600 16px Inter, sans-serif';
+                ctx.fillText(String(dayN), x + 8, y + 22);
+              }
+            }
           }
+        } else if (view === 'Agenda') {
+          ctx.fillStyle = '#464652'; ctx.font = 'bold 18px Inter, sans-serif';
+          for (let i = 0; i < 4; i++) {
+            const d = new Date(base); d.setDate(base.getDate() + i);
+            const y = 104 + i * 92;
+            ctx.fillStyle = '#edf1fa'; ctx.fillRect(18, y, w - 36, 78);
+            ctx.fillStyle = '#395587'; ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText(`${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}`, 32, y + 32);
+            ctx.fillStyle = '#464652'; ctx.font = '500 15px Inter, sans-serif';
+            ctx.fillText('Chronological Agenda Slot', 32, y + 58);
+          }
+        } else if (view.startsWith('Timeline')) {
+          const resources = ['Sophia', 'Liam', 'Maya', 'Alex'];
+          const cols = view === 'TimelineDay' ? ['09A','10A','11A','12P','01P','02P'] :
+                       view === 'TimelineMonth' ? ['1','5','10','15','20','25'] :
+                       ['Mon','Tue','Wed','Thu','Fri'];
+          ctx.fillStyle = '#464652'; ctx.font = 'bold 16px Inter, sans-serif';
+          cols.forEach((lbl, i) => ctx.fillText(lbl, 128 + i * (490 / cols.length), 104));
+          resources.forEach((res, r) => {
+            const y = 120 + r * 86;
+            ctx.fillStyle = '#f4f3f9'; ctx.fillRect(14, y, 96, 74);
+            ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText(res, 24, y + 42);
+            ctx.strokeRect(114, y, w - 128, 74);
+          });
+        } else {
+          const colCount = view === 'Day' ? 1 : (view === 'WorkWeek' ? 5 : 7);
+          const colW = 520 / colCount;
+          ctx.fillStyle = '#ffffff'; ctx.font = 'bold 16px Inter, sans-serif';
+          for (let i = 0; i < colCount; i++) {
+            const d = new Date(base); d.setDate(base.getDate() + i);
+            ctx.fillText(`${DAYS[d.getDay()]} ${d.getDate()}`, 104 + i * colW, 102);
+            ctx.beginPath(); ctx.moveTo(96 + i * colW, 82); ctx.lineTo(96 + i * colW, h - 12); ctx.stroke();
+          }
+          ctx.fillStyle = '#464652'; ctx.font = '600 17px Inter, sans-serif';
+          ['09 AM', '10 AM', '11 AM', '12 PM', '01 PM', '02 PM'].forEach((tm, r) => {
+            const y = 140 + r * 54;
+            ctx.fillText(tm, 14, y);
+            ctx.beginPath(); ctx.moveTo(96, y - 16); ctx.lineTo(w - 16, y - 16); ctx.stroke();
+          });
         }
         bgTex.needsUpdate = true;
       }
@@ -1528,10 +1562,10 @@
 
       const colSlots = [-0.8, -0.28, 0.24, 0.76, 1.15];
       const appts = [
-        { col: 0, y: 0.28, dy: 0.42, w: 0.45, h: 0.36, bg: '#395587', fg: '#ffffff', title: 'Sprint Sync' },
-        { col: 1, y: -0.18, dy: 0.02, w: 0.45, h: 0.36, bg: '#4b806f', fg: '#ffffff', title: 'UI Review' },
-        { col: 2, y: 0.3, dy: -0.38, w: 0.45, h: 0.34, bg: '#c27a66', fg: '#ffffff', title: 'MAUI QA' },
-        { col: 3, y: -0.05, dy: -0.78, w: 0.45, h: 0.34, bg: '#d8e2ff', fg: '#001a41', title: 'Release' }
+        { col: 0, y: 0.28, w: 0.45, h: 0.34, bg: '#395587', fg: '#ffffff', title: 'Sprint Sync' },
+        { col: 1, y: -0.18, w: 0.45, h: 0.34, bg: '#4b806f', fg: '#ffffff', title: 'UI Review' },
+        { col: 2, y: 0.3, w: 0.45, h: 0.34, bg: '#c27a66', fg: '#ffffff', title: 'MAUI QA' },
+        { col: 3, y: -0.05, w: 0.45, h: 0.34, bg: '#d8e2ff', fg: '#001a41', title: 'Release' }
       ].map((a, idx) => {
         const tex = makeTex(192, 128, (ctx, w, h) => {
           ctx.fillStyle = a.bg; ctx.fillRect(0, 0, w, h);
@@ -1544,7 +1578,7 @@
         ), 0.12, 0.35 + idx * 0.08);
         m.position.set(colSlots[a.col], a.y, 0.12);
         g.add(m);
-        return { mesh: m, col: a.col, baseY: a.y, dayY: a.dy };
+        return { mesh: m, col: a.col, baseY: a.y };
       });
 
       return {
@@ -1553,19 +1587,50 @@
           drawGrid(state.schedDate, state.schedView);
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          const isDay = state.schedView === 'Day';
+          const v = state.schedView;
           const dayNum = Number((state.schedDate || '2026-12-05').split('-')[2] || 5);
           appts.forEach((b, i) => {
-            const shiftedCol = (b.col + dayNum) % 5;
-            const targetX = isDay ? 0.22 : colSlots[shiftedCol];
-            const targetY = isDay ? b.dayY : (b.baseY + (((dayNum + i) % 3) - 1) * 0.18);
-            b.mesh.position.z += Math.sin(t * 2.0 + i) * 0.022;
-            b.mesh.scale.x += ((isDay ? 3.8 : 1.0) - b.mesh.scale.x) * 0.14;
-            b.mesh.position.x += (targetX - b.mesh.position.x) * 0.14;
-            b.mesh.position.y += (targetY - b.mesh.position.y) * 0.14;
+            let tx = colSlots[(b.col + dayNum) % 5], ty = b.baseY, sx = 1.0, sy = 1.0;
+            if (v === 'Day') {
+              tx = 0.22; ty = 0.42 - i * 0.4; sx = 3.8; sy = 0.9;
+            } else if (v === 'Agenda') {
+              tx = 0.55; ty = 0.45 - i * 0.44; sx = 2.1; sy = 0.72;
+            } else if (v.startsWith('Timeline')) {
+              tx = -0.2 + (((i + dayNum) % 4) * 0.38); ty = 0.38 - i * 0.4; sx = 2.0; sy = 0.78;
+            } else if (v === 'Month') {
+              tx = -0.92 + (((i * 2 + dayNum) % 6) * 0.4); ty = 0.28 - (i % 3) * 0.36; sx = 0.85; sy = 0.55;
+            } else {
+              ty = b.baseY + (((dayNum + i) % 3) - 1) * 0.16;
+            }
+            b.mesh.position.z += Math.sin(t * 2.0 + i) * 0.02;
+            b.mesh.scale.x += (sx - b.mesh.scale.x) * 0.14;
+            b.mesh.scale.y += (sy - b.mesh.scale.y) * 0.14;
+            b.mesh.position.x += (tx - b.mesh.position.x) * 0.14;
+            b.mesh.position.y += (ty - b.mesh.position.y) * 0.14;
           });
         }
       };
+    }
+
+    function makeColumnStrip(items, widthPx, heightPx, highlightBg, highlightFg) {
+      const tex = makeTex(widthPx, heightPx, () => {});
+      function draw(selIdx) {
+        const ctx = tex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, widthPx, heightPx);
+        const rowH = Math.floor((heightPx - 20) / items.length);
+        items.forEach((txt, idx) => {
+          const isMid = idx === selIdx;
+          ctx.fillStyle = isMid ? highlightBg : '#ffffff';
+          ctx.fillRect(8, 10 + idx * rowH, widthPx - 16, rowH - 8);
+          ctx.fillStyle = isMid ? highlightFg : '#464652';
+          ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, widthPx / 2, 10 + idx * rowH + (rowH - 8) / 2);
+        });
+        tex.needsUpdate = true;
+      }
+      return { tex, draw };
     }
 
     const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -2317,19 +2382,19 @@
           if (e.target.value) state.calDate = e.target.value;
         }));
       } else if (id === 'scheduler') {
-        lbl.textContent = 'Schedule Date & View:';
+        lbl.textContent = 'Date & SchedulerView:';
+        const views = ['Day', 'Week', 'WorkWeek', 'Month', 'Agenda', 'TimelineDay', 'TimelineWeek', 'TimelineWorkWeek', 'TimelineMonth'];
         box.innerHTML = `
           <input id="sched-date-input" type="date" value="${state.schedDate}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
-          <button id="sched-view-btn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold m3-btn-tonal">
-            View: ${state.schedView}
-          </button>
+          <select id="sched-view-select" class="px-3 py-1 rounded-full m3-input text-xs font-semibold cursor-pointer">
+            ${views.map(v => `<option value="${v}" ${state.schedView === v ? 'selected' : ''}>${v}</option>`).join('')}
+          </select>
         `;
         ['input', 'change'].forEach(ev => document.getElementById('sched-date-input').addEventListener(ev, e => {
           if (e.target.value) state.schedDate = e.target.value;
         }));
-        document.getElementById('sched-view-btn').addEventListener('click', () => {
-          state.schedView = state.schedView === 'Week' ? 'Day' : 'Week';
-          renderLivePropsBar();
+        document.getElementById('sched-view-select').addEventListener('change', e => {
+          state.schedView = e.target.value;
         });
       } else if (id === 'datepicker') {
         lbl.textContent = 'Pick Date:';

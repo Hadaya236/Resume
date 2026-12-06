@@ -19,6 +19,8 @@
         document.documentElement.classList.toggle('dark', isDark);
         var accent = localStorage.getItem('m3-accent') || 'm3-indigo';
         document.documentElement.setAttribute('data-accent', accent);
+        var glass = localStorage.getItem('m3-glass');
+        if (glass !== 'off') document.documentElement.classList.add('liquid-glass');
       } catch (e) {
         if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
           document.documentElement.classList.add('dark');
@@ -93,6 +95,37 @@
       --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #ede6f6 100%);
     }
 
+    html[data-accent="m3-emerald"] {
+      --md-bg: #f5fbf7;
+      --md-surface: #ffffff;
+      --md-surface-low: #edf6f0;
+      --md-surface-container: #e2efe7;
+      --md-surface-high: #d6e7dd;
+      --md-primary: #146c43;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #b7f0ce;
+      --md-on-primary-container: #002112;
+      --md-secondary-container: #d8ece0;
+      --md-on-secondary-container: #0e2418;
+      --md-header-bg: rgba(245, 251, 247, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #e5f3eb 100%);
+    }
+    html[data-accent="fluent-gold"] {
+      --md-bg: #fcf9f2;
+      --md-surface: #ffffff;
+      --md-surface-low: #f7f2e7;
+      --md-surface-container: #efe8d8;
+      --md-surface-high: #e6ddc8;
+      --md-primary: #8f5f00;
+      --md-on-primary: #ffffff;
+      --md-primary-container: #ffdfa0;
+      --md-on-primary-container: #2d1b00;
+      --md-secondary-container: #f0e4cc;
+      --md-on-secondary-container: #281e0a;
+      --md-header-bg: rgba(252, 249, 242, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #ffffff 0%, #f3ead7 100%);
+    }
+
     html.dark {
       --md-bg: #121318;
       --md-surface: #1a1b22;
@@ -159,6 +192,36 @@
       --md-header-bg: rgba(22, 19, 28, 0.9);
       --md-stage-bg: radial-gradient(circle at 50% 38%, #2c2638 0%, #15121b 100%);
     }
+    html.dark[data-accent="m3-emerald"] {
+      --md-bg: #0f1713;
+      --md-surface: #16211b;
+      --md-surface-low: #121c16;
+      --md-surface-container: #1d2b23;
+      --md-surface-high: #26372d;
+      --md-primary: #75daa0;
+      --md-on-primary: #00391f;
+      --md-primary-container: #00522f;
+      --md-on-primary-container: #b7f0ce;
+      --md-secondary-container: #22352b;
+      --md-on-secondary-container: #d8ece0;
+      --md-header-bg: rgba(15, 23, 19, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #1d2b23 0%, #0e1612 100%);
+    }
+    html.dark[data-accent="fluent-gold"] {
+      --md-bg: #17140e;
+      --md-surface: #211d15;
+      --md-surface-low: #1c1811;
+      --md-surface-container: #2b261b;
+      --md-surface-high: #362f22;
+      --md-primary: #f2c66d;
+      --md-on-primary: #452b00;
+      --md-primary-container: #634000;
+      --md-on-primary-container: #ffdfa0;
+      --md-secondary-container: #352e20;
+      --md-on-secondary-container: #f0e4cc;
+      --md-header-bg: rgba(23, 20, 14, 0.9);
+      --md-stage-bg: radial-gradient(circle at 50% 38%, #2b261b 0%, #15120c 100%);
+    }
     html[data-accent^="fluent"] .m3-card,
     html[data-accent^="fluent"] .m3-card-elevated {
       border-radius: 12px !important;
@@ -212,6 +275,75 @@
     }
     .m3-input:focus { outline: none; border-color: var(--md-primary); }
     .m3-divider { border-color: var(--md-outline-variant); }
+
+    /* Apple-style Cross-Platform Liquid Glass (Android, iOS, Windows, macOS, Linux) */
+    html.liquid-glass body {
+      position: relative;
+    }
+    html.liquid-glass body::before,
+    html.liquid-glass body::after {
+      content: '';
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: -1;
+      filter: blur(80px);
+      opacity: 0.32;
+      transition: background 0.35s ease;
+    }
+    html.liquid-glass body::before {
+      width: 420px;
+      height: 420px;
+      top: -90px;
+      left: -80px;
+      background: var(--md-primary-container);
+    }
+    html.liquid-glass body::after {
+      width: 460px;
+      height: 460px;
+      bottom: -120px;
+      right: -100px;
+      background: var(--md-primary);
+      opacity: 0.16;
+    }
+    html.liquid-glass .m3-card,
+    html.liquid-glass .m3-card-elevated {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.42));
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.25),
+        0 12px 32px rgba(26, 27, 34, 0.08);
+    }
+    html.dark.liquid-glass .m3-card,
+    html.dark.liquid-glass .m3-card-elevated {
+      background: linear-gradient(145deg, rgba(36, 39, 52, 0.66), rgba(22, 24, 33, 0.48));
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      backdrop-filter: blur(22px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+        0 16px 36px rgba(0, 0, 0, 0.36);
+    }
+    html.liquid-glass .m3-surface-low,
+    html.liquid-glass .m3-surface-container {
+      background-color: rgba(255, 255, 255, 0.45);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+    }
+    html.dark.liquid-glass .m3-surface-low,
+    html.dark.liquid-glass .m3-surface-container {
+      background-color: rgba(255, 255, 255, 0.06);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      backdrop-filter: blur(14px) saturate(160%);
+    }
+    html.liquid-glass .m3-header {
+      -webkit-backdrop-filter: blur(24px) saturate(190%);
+      backdrop-filter: blur(24px) saturate(190%);
+    }
     .m3-stage { background: var(--md-stage-bg); }
 
     #viewport-canvas, #exp-canvas, #skills-canvas {
@@ -228,9 +360,10 @@
     }
 
     @media print {
-      header, #viewer, #gallery, #contact, footer, .no-print { display: none !important; }
-      body { background: #fff !important; color: #000 !important; }
-      #about { border: none !important; padding: 0 !important; }
+      header, main, footer, #tour-bar, #asset-modal, #toast, .no-print { display: none !important; }
+      body { background: #fff !important; color: #111 !important; margin: 0 !important; padding: 0 !important; }
+      body::before, body::after { display: none !important; }
+      #ats-print-sheet { display: block !important; }
     }
   </style>
 </head>
@@ -251,7 +384,7 @@
           </div>
         </a>
 
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium m3-text-muted">
+        <nav class="hidden xl:flex items-center gap-5 text-sm font-medium m3-text-muted whitespace-nowrap">
           <a href="#viewer" class="hover:opacity-75 transition-opacity">3D Studio</a>
           <a href="#gallery" class="hover:opacity-75 transition-opacity">12 Controls</a>
           <a href="#about" class="hover:opacity-75 transition-opacity">Experience &amp; Education</a>
@@ -265,6 +398,8 @@
             <button type="button" data-accent-btn="m3-terracotta" title="Material 3 Terracotta" aria-label="Material 3 Terracotta" class="accent-btn w-5 h-5 rounded-full bg-[#9a452e] ring-2 ring-offset-1 ring-transparent transition-all"></button>
             <button type="button" data-accent-btn="fluent-blue" title="Fluent Cobalt" aria-label="Fluent Cobalt" class="accent-btn w-5 h-5 rounded-md bg-[#0067c0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
             <button type="button" data-accent-btn="fluent-plum" title="Fluent Plum" aria-label="Fluent Plum" class="accent-btn w-5 h-5 rounded-md bg-[#6b3fa0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="m3-emerald" title="Material 3 Emerald" aria-label="Material 3 Emerald" class="accent-btn w-5 h-5 rounded-full bg-[#146c43] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="fluent-gold" title="Fluent Amber Gold" aria-label="Fluent Amber Gold" class="accent-btn w-5 h-5 rounded-md bg-[#8f5f00] ring-2 ring-offset-1 ring-transparent transition-all"></button>
           </div>
 
           <div class="flex items-center p-1 rounded-full m3-surface-container">
@@ -277,6 +412,11 @@
               <span>Dark</span>
             </button>
           </div>
+
+          <button type="button" data-toggle-glass aria-label="Toggle Liquid Glass Effect" class="glass-toggle-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-semibold transition-all">
+            <i data-lucide="droplets" class="w-3.5 h-3.5"></i>
+            <span>Glass</span>
+          </button>
 
           <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-secondary font-medium text-xs">
             <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
@@ -299,6 +439,8 @@
           <button type="button" data-accent-btn="m3-terracotta" title="Material 3 Terracotta" aria-label="Material 3 Terracotta" class="accent-btn w-5 h-5 rounded-full bg-[#9a452e] ring-2 ring-offset-1 ring-transparent transition-all"></button>
           <button type="button" data-accent-btn="fluent-blue" title="Fluent Cobalt" aria-label="Fluent Cobalt" class="accent-btn w-5 h-5 rounded-md bg-[#0067c0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
           <button type="button" data-accent-btn="fluent-plum" title="Fluent Plum" aria-label="Fluent Plum" class="accent-btn w-5 h-5 rounded-md bg-[#6b3fa0] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="m3-emerald" title="Material 3 Emerald" aria-label="Material 3 Emerald" class="accent-btn w-5 h-5 rounded-full bg-[#146c43] ring-2 ring-offset-1 ring-transparent transition-all"></button>
+            <button type="button" data-accent-btn="fluent-gold" title="Fluent Amber Gold" aria-label="Fluent Amber Gold" class="accent-btn w-5 h-5 rounded-md bg-[#8f5f00] ring-2 ring-offset-1 ring-transparent transition-all"></button>
         </div>
 
         <div class="flex items-center p-1 rounded-full m3-surface-container">
@@ -311,6 +453,11 @@
             <span>Dark</span>
           </button>
         </div>
+
+        <button type="button" data-toggle-glass aria-label="Toggle Liquid Glass Effect" class="glass-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold transition-all">
+          <i data-lucide="droplets" class="w-3 h-3"></i>
+          <span>Glass</span>
+        </button>
       </div>
     </div>
 
@@ -340,17 +487,21 @@
                   <span>Syncfusion &bull; Tamil Nadu, India &bull; Open to Next Role</span>
                 </div>
                 <h1 class="text-3xl sm:text-4xl font-bold m3-text tracking-tight leading-tight">
-                  Engineering <span class="m3-primary-text">Production UI Controls</span> Across .NET Platforms
+                  Developing <span class="m3-primary-text">UI Features &amp; Fixes</span> Across .NET Platforms
                 </h1>
               </div>
             </div>
 
             <p class="m3-text-muted text-sm sm:text-base leading-relaxed">
-              C# Developer with an MCA in Computer Software Engineering, building enterprise Syncfusion controls—Calendar, Scheduler, Date &amp; Time Pickers, Gauges, Progress Bars, Toolbar, Cards, Backdrop, and Shimmer—across .NET MAUI, WPF, WinUI, UWP, and WinForms.
+              C# Developer with an MCA in Computer Software Engineering, developing features, maintaining 2D UI controls, and resolving bugs across Syncfusion components—Calendar, Scheduler, Pickers, Gauges, Progress Bars, Toolbar, Cards, Backdrop, and Shimmer—in .NET MAUI, WPF, WinUI, UWP, and WinForms. The 3D models below are interactive visual depictions of these 2D controls.
             </p>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <a href="#about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full m3-btn-filled text-sm font-medium">
+              <button id="btn-start-tour" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full m3-btn-filled text-sm font-semibold shadow-sm hover:opacity-95 transition-opacity">
+                <i data-lucide="play-circle" class="w-4 h-4"></i>
+                30s Interview Tour
+              </button>
+              <a href="#about" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full m3-btn-tonal text-sm font-medium">
                 <i data-lucide="award" class="w-4 h-4"></i>
                 Experience &amp; Education
               </a>
@@ -383,7 +534,7 @@
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">Interactive Inspector</span>
-            <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">3D Syncfusion Control Studio</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">3D Depiction Studio <span class="text-sm font-medium m3-text-muted">(2D Control Visualizations)</span></h2>
           </div>
           <button id="btn-inspect-active" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-btn-tonal text-xs font-semibold self-start sm:self-auto">
             <i data-lucide="info" class="w-4 h-4"></i>
@@ -446,6 +597,19 @@
               </div>
             </div>
 
+            <!-- Live Control Property Bar (Drives 3D Model State in Real Time) -->
+            <div id="live-props-bar" class="px-5 py-2.5 border-t m3-divider m3-surface-container flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold m3-primary-text flex items-center gap-1.5">
+                  <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                  <span id="live-prop-label">Live Property:</span>
+                </span>
+              </div>
+              <div id="live-prop-controls" class="flex items-center gap-3 flex-wrap">
+                <!-- Populated dynamically per active 3D control -->
+              </div>
+            </div>
+
             <div class="px-5 py-3.5 border-t m3-divider m3-surface-low flex flex-wrap items-center justify-between gap-4">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="text-xs font-medium m3-text-muted mr-1">Surface:</span>
@@ -473,7 +637,7 @@
           <div>
             <span class="text-xs font-semibold uppercase tracking-wider m3-primary-text">12 Production Controls</span>
             <h2 class="text-2xl sm:text-3xl font-bold m3-text tracking-tight mt-1">Syncfusion UI Control Suite</h2>
-            <p class="mt-1 m3-text-muted text-sm">Realistic 3D models rendered with high-DPI UI textures. Click any control to inspect and explode its layers.</p>
+            <p class="mt-1 m3-text-muted text-sm">Interactive 3D depictions of the 2D Syncfusion controls where I developed features, handled maintenance, and fixed bugs.</p>
           </div>
           <div id="category-filters" class="flex flex-wrap gap-2">
             <button type="button" data-cat="All" class="cat-btn px-3.5 py-1.5 rounded-full text-xs font-medium m3-btn-filled transition-colors">All (12)</button>
@@ -507,6 +671,46 @@
               <i data-lucide="linkedin" class="w-4 h-4"></i>
               Verify on LinkedIn
             </a>
+          </div>
+        </div>
+
+        <!-- Performance & Quality Impact Strip -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="m3-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center shrink-0">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold m3-text">5 .NET Stacks</div>
+              <div class="text-[11px] m3-text-muted">MAUI, WPF, WinUI, UWP, WinForms</div>
+            </div>
+          </div>
+          <div class="m3-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold m3-text">UI Automation</div>
+              <div class="text-[11px] m3-text-muted">Regression test coverage</div>
+            </div>
+          </div>
+          <div class="m3-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center shrink-0">
+              <i data-lucide="zap" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold m3-text">60 FPS UI</div>
+              <div class="text-[11px] m3-text-muted">Virtualized rendering &amp; fixes</div>
+            </div>
+          </div>
+          <div class="m3-card rounded-2xl p-4 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl m3-btn-tonal flex items-center justify-center shrink-0">
+              <i data-lucide="wrench" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-sm font-bold m3-text">Escalation Lead</div>
+              <div class="text-[11px] m3-text-muted">Root-cause debugging &amp; mentoring</div>
+            </div>
           </div>
         </div>
 
@@ -631,7 +835,7 @@
                     <span class="text-xs font-mono m3-primary-text font-semibold">Jan 2026 &ndash; Present (Remote)</span>
                   </div>
                   <ul class="mt-2 space-y-1 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                    <li>Build and maintain Calendar, Scheduler, Date Picker, and Time Picker controls across .NET MAUI, WPF, WinUI, WinForms, and UWP.</li>
+                    <li>Develop new features, maintain existing functionality, and fix bugs across Calendar, Scheduler, Date Picker, and Time Picker in .NET MAUI, WPF, WinUI, WinForms, and UWP.</li>
                     <li>Lead team workflows, mentor developers, manage escalations, and integrate SQLite, Firebase, and AI prompt engineering.</li>
                   </ul>
                 </button>
@@ -642,8 +846,8 @@
                     <span class="text-xs font-mono m3-primary-text font-semibold">Nov 2024 &ndash; Jan 2026 (Remote)</span>
                   </div>
                   <ul class="mt-2 space-y-1 text-xs sm:text-sm m3-text-muted list-disc list-inside">
-                    <li>Built .NET MAUI Linear &amp; Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.</li>
-                    <li>Maintained WPF/WinUI/UWP/WinForms pickers &amp; gauges and handled root-cause debugging.</li>
+                    <li>Worked on features, maintenance, and bug fixes for .NET MAUI Linear &amp; Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.</li>
+                    <li>Maintained WPF, WinUI, UWP, and WinForms pickers &amp; gauges with root-cause debugging and customer issue resolution.</li>
                   </ul>
                 </button>
 
@@ -863,6 +1067,91 @@
     </div>
   </div>
 
+  <!-- Guided 30s Interview Tour Bar -->
+  <div id="tour-bar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-xl m3-card-elevated rounded-2xl p-4 shadow-2xl no-print">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2">
+        <span id="tour-step-badge" class="px-2.5 py-0.5 rounded-full m3-btn-filled text-[11px] font-bold">1 / 4</span>
+        <span id="tour-title" class="text-sm font-bold m3-text">Profile &amp; Engineering Focus</span>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button id="tour-next" type="button" class="px-3 py-1 rounded-full m3-btn-tonal text-xs font-semibold">Next</button>
+        <button id="tour-close" type="button" aria-label="End Tour" class="p-1 rounded-full m3-text-muted hover:opacity-80">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+    <p id="tour-desc" class="text-xs m3-text-muted mt-1.5 leading-relaxed"></p>
+    <div class="w-full h-1 rounded-full m3-surface-container mt-3 overflow-hidden">
+      <div id="tour-progress" class="h-full m3-btn-filled transition-all duration-300" style="width: 25%"></div>
+    </div>
+  </div>
+
+  <!-- ATS-Friendly Single-Column Print Resume (Visible only when Printing / Saving PDF) -->
+  <section id="ats-print-sheet" class="hidden max-w-3xl mx-auto p-8 text-black bg-white font-sans text-sm leading-snug">
+    <div class="border-b-2 border-gray-800 pb-3 mb-4">
+      <h1 class="text-2xl font-bold tracking-tight">HADAYA RAHMAN M</h1>
+      <p class="text-sm font-semibold text-gray-700">Software Engineer Level 2 @ Syncfusion | C# &amp; .NET Cross-Platform UI Developer</p>
+      <p class="text-xs text-gray-600 mt-1">
+        Tamil Nadu, India &bull; Phone: +91 8220419400 &bull; Email: hadhayarahman@gmail.com &bull; LinkedIn: linkedin.com/in/hadaya-rahman-m &bull; GitHub: github.com/Hadaya236
+      </p>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider border-b border-gray-300 pb-1 mb-1.5">Professional Summary</h2>
+      <p class="text-xs text-gray-800">
+        C# Developer specializing in cross-platform and desktop UI engineering with .NET MAUI, WPF, WinUI, WinForms, and UWP (2 yrs 9 mos at Syncfusion), backed by an MCA in Computer Software Engineering. Experienced in developing UI control features, maintaining production components, resolving customer escalations, writing UI automation tests, and integrating SQLite, Firebase, and AI prompt engineering.
+      </p>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider border-b border-gray-300 pb-1 mb-2">Work Experience &mdash; Syncfusion (Chennai, Tamil Nadu, India)</h2>
+      <div class="space-y-2.5 text-xs">
+        <div>
+          <div class="flex justify-between font-bold"><span>Software Engineer Level 2 (Remote)</span><span>Jan 2026 &ndash; Present</span></div>
+          <ul class="list-disc list-inside text-gray-800 mt-0.5">
+            <li>Develop new features, maintain controls, and resolve bugs across Calendar, Scheduler, Date Picker, and Time Picker in .NET MAUI, WPF, WinUI, WinForms, and UWP.</li>
+            <li>Lead team workflows, mentor developers, manage high-priority support escalations, and integrate SQLite, Firebase, and AI prompt engineering.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex justify-between font-bold"><span>Software Engineer Level 1 (Remote)</span><span>Nov 2024 &ndash; Jan 2026</span></div>
+          <ul class="list-disc list-inside text-gray-800 mt-0.5">
+            <li>Worked on features, maintenance, and bug fixes for .NET MAUI Linear &amp; Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.</li>
+            <li>Maintained WPF, WinUI, UWP, and WinForms pickers &amp; gauges with root-cause debugging and customer issue resolution.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex justify-between font-bold"><span>Junior Developer (Remote)</span><span>Jul 2024 &ndash; Nov 2024</span></div>
+          <ul class="list-disc list-inside text-gray-800 mt-0.5">
+            <li>Developed .NET MAUI interfaces in XAML, maintained legacy Xamarin apps, and wrote UI automation regression test scripts.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="flex justify-between font-bold"><span>Trainee (On-site)</span><span>Apr 2024 &ndash; Jul 2024</span></div>
+          <ul class="list-disc list-inside text-gray-800 mt-0.5">
+            <li>Built cross-platform C#, Xamarin, and .NET MAUI foundations, XAML layouts, and reusable data-binding components.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="text-xs font-bold uppercase tracking-wider border-b border-gray-300 pb-1 mb-1.5">Education</h2>
+      <div class="text-xs space-y-1">
+        <div class="flex justify-between"><span><strong>Master of Computer Applications (MCA)</strong>, Computer Software Engineering &mdash; Mohamed Sathak Engineering College, Kilakarai</span><span>Oct 2021 &ndash; Jul 2023</span></div>
+        <div class="flex justify-between"><span><strong>Bachelor of Computer Applications (BCA)</strong>, Computer Science &mdash; Syed Hameetha Arts &amp; Science College, Kilakarai</span><span>2018 &ndash; 2021</span></div>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="text-xs font-bold uppercase tracking-wider border-b border-gray-300 pb-1 mb-1.5">Technical Skills &amp; Control Coverage</h2>
+      <p class="text-xs text-gray-800"><strong>Languages &amp; Frameworks:</strong> C#, .NET MAUI, WPF, WinUI, WinForms, UWP, XAML, Xamarin, Core Java, Spring Boot, C++, JavaScript, CSS</p>
+      <p class="text-xs text-gray-800 mt-0.5"><strong>Data, AI &amp; Engineering:</strong> SQLite, Firebase, AI &amp; Prompt Engineering, UI Automation, Debugging, Team Management, Technical Support</p>
+      <p class="text-xs text-gray-800 mt-0.5"><strong>Controls Worked On:</strong> .NET MAUI (Calendar, Scheduler, Picker, DatePicker, TimePicker, DateTimePicker, Linear &amp; Radial Gauge, Linear/Circular/Step ProgressBar, Toolbar, Cards, Backdrop, Shimmer); WPF/WinUI/UWP (Calendar, Date/Time Pickers, Gauges); WinForms (Calendar, Date/Time Pickers).</p>
+    </div>
+  </section>
+
   <!-- Toast Notification -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl m3-card-elevated text-sm m3-text flex items-center gap-2.5">
     <i data-lucide="check-circle-2" class="w-4 h-4 m3-primary-text shrink-0"></i>
@@ -910,8 +1199,8 @@
         id: 'timepicker',
         title: 'SfTimePicker',
         category: 'Pickers',
-        shortDesc: 'Precision analog/digital time selector with 12/24h dial, AM/PM toggle, and sweeping hands.',
-        fullDesc: 'Syncfusion SfTimePicker provides hour, minute, second, and AM/PM selection with customizable intervals, format strings, and responsive touch/keyboard navigation across all 5 .NET stacks.',
+        shortDesc: 'Multi-column Hour | Minute | AM/PM spinner with Header, ColumnHeader, SelectionView & OK/Cancel Footer.',
+        fullDesc: 'As documented in Syncfusion UG, SfTimePicker provides multi-column Hour, Minute, Second, and AM/PM selection with customizable intervals, 9 predefined time formats, looping, and Dialog/Default modes across all 5 .NET stacks.',
         maps: 'Current & Past (All 5 Stacks)',
         tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP', 'WinForms'],
         icon: 'clock'
@@ -951,7 +1240,7 @@
         title: 'SfLinearGauge',
         category: 'Data Viz',
         shortDesc: 'Horizontal & vertical linear scale with custom tick labels, color ranges, and interactive marker pointer.',
-        fullDesc: 'Syncfusion SfLinearGauge plots values along a horizontal or vertical axis with customizable major/minor ticks, multi-range color bands, and draggable shape/bar pointers.',
+        fullDesc: 'Worked on features, maintenance, and bug fixes for SfLinearGauge across horizontal/vertical scales, ticks, color ranges, and marker/bar pointers.',
         maps: 'Junior → SE Level 1',
         tools: ['.NET MAUI', 'WPF', 'WinUI', 'UWP'],
         icon: 'sliders-horizontal'
@@ -961,7 +1250,7 @@
         title: 'Linear & Circular Progress',
         category: 'Indicators',
         shortDesc: 'Determinate & indeterminate Circular Progress ring with KPI label and segmented Linear Progress bar.',
-        fullDesc: 'Built for .NET MAUI between Junior Developer and SE Level 1: SfCircularProgressBar and SfLinearProgressBar supporting determinate segments, indeterminate sweeps, and custom track styling.',
+        fullDesc: 'Contributed features, maintenance, and bug fixes for .NET MAUI Linear and Circular ProgressBar controls between Junior Developer and SE Level 1.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'C#', 'XAML'],
         icon: 'loader'
@@ -971,7 +1260,7 @@
         title: 'SfStepProgressBar',
         category: 'Indicators',
         shortDesc: 'Multi-stage horizontal/vertical workflow tracker with Completed, In-Progress & Not-Started states.',
-        fullDesc: 'Syncfusion SfStepProgressBar visualizes sequential workflows (Design → Build → Test → Ship) with customizable step shapes, tick/dot indicators, and status labels.',
+        fullDesc: 'Worked on features, maintenance, and bug fixes for .NET MAUI SfStepProgressBar—supporting horizontal/vertical steps, status states, and custom indicators.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'C#', 'XAML'],
         icon: 'git-commit-horizontal'
@@ -981,7 +1270,7 @@
         title: 'SfToolbar & SfCards',
         category: 'Layout & FX',
         shortDesc: 'Elevated Material 3 Card deck paired with an interactive ICommand Toolbar action strip.',
-        fullDesc: 'Engineered for .NET MAUI between Junior Developer and SE Level 1: SfToolbar with ICommand item binding and SfCards for elevated, swipeable content surfaces.',
+        fullDesc: 'Worked on features, maintenance, and bug fixes for .NET MAUI SfToolbar (ICommand interactions) and SfCards between Junior Developer and SE Level 1.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'XAML', 'ICommand'],
         icon: 'layout-dashboard'
@@ -991,7 +1280,7 @@
         title: 'SfBackdrop & SfShimmer',
         category: 'Layout & FX',
         shortDesc: 'Two-layer Backdrop Page (back navigation + front curved sheet) with animated Shimmer wave.',
-        fullDesc: 'Developed for .NET MAUI between Junior Developer and SE Level 1: SfBackdropPage reveal architecture paired with SfShimmer skeleton loading wave effects.',
+        fullDesc: 'Worked on features, maintenance, and bug fixes for .NET MAUI SfBackdropPage and SfShimmer loading effects between Junior Developer and SE Level 1.',
         maps: 'Junior → SE Level 1 (.NET MAUI)',
         tools: ['.NET MAUI', 'XAML', 'C#'],
         icon: 'sparkles'
@@ -1020,7 +1309,22 @@
       modalModelId: null,
       thumbnails: {},
       activeMilestone: 'se2',
-      activeSkillDomain: 'maui'
+      activeSkillDomain: 'maui',
+      liveAuto: true,
+      liveValue: 74,
+      liveStep: 3,
+      liveMode: 'range',
+      calDate: '2026-12-05',
+      calRange: false,
+      schedDate: '2026-12-05',
+      schedView: 'Week',
+      dpDate: '2026-12-05',
+      tpTime: '10:30',
+      dtpValue: '2026-12-05T10:30',
+      pickerRow: 2,
+      cardFocus: 'all',
+      backdropOpen: true,
+      shimmerSpeed: 2.0
     };
 
     // =========================================================================
@@ -1053,23 +1357,13 @@
       return mesh;
     }
 
-    // 1. SfCalendar (With real Month Header, Weekday Labels & Numbered Day Cells)
+    // 1. SfCalendar (Real Date Picker + Single/Range Mode, draws immediately for thumbnails)
     function buildCalendarModel() {
       const g = new THREE.Group();
       const chassis = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.85, 2.35, 0.14), M3_MATS.surfaceDark()), 0, -0.38);
       g.add(chassis);
 
-      const headerTex = makeTex(512, 128, (ctx, w, h) => {
-        ctx.fillStyle = '#395587';
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 34px Inter, sans-serif';
-        ctx.fillText('December 2026', 28, 58);
-        ctx.fillStyle = '#d8e2ff';
-        ctx.font = '600 22px Inter, sans-serif';
-        const days = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
-        days.forEach((d, i) => ctx.fillText(d, 38 + i * 68, 108));
-      });
+      const headerTex = makeTex(512, 128, () => {});
       const header = tagLayer(new THREE.Mesh(
         new THREE.BoxGeometry(2.65, 0.52, 0.08),
         new THREE.MeshStandardMaterial({ map: headerTex, roughness: 0.35 })
@@ -1077,82 +1371,123 @@
       header.position.set(0, 0.78, 0.1);
       g.add(header);
 
-      let activeCell = null;
+      const cells = [];
       const dots = [];
-      for (let r = 0; r < 5; r++) {
+      for (let r = 0; r < 6; r++) {
         for (let c = 0; c < 7; c++) {
-          const dayNum = r * 7 + c - 1;
-          const label = dayNum >= 1 && dayNum <= 31 ? String(dayNum) : '';
-          const isSel = dayNum === 5;
-          const isRange = dayNum >= 6 && dayNum <= 9;
-          const cellTex = makeTex(96, 96, (ctx, w, h) => {
-            ctx.fillStyle = isSel ? '#395587' : (isRange ? '#d8e2ff' : '#ffffff');
-            ctx.fillRect(0, 0, w, h);
-            if (label) {
-              ctx.fillStyle = isSel ? '#ffffff' : (c === 0 || c === 6 ? '#395587' : '#1a1b22');
-              ctx.font = isSel ? 'bold 38px Inter, sans-serif' : '600 32px Inter, sans-serif';
-              ctx.textAlign = 'center';
-              ctx.textBaseline = 'middle';
-              ctx.fillText(label, w / 2, h / 2);
-            }
-          });
-          const bz = isSel ? 0.14 : 0.1;
+          const tex = makeTex(96, 96, () => {});
           const cell = tagLayer(new THREE.Mesh(
-            new THREE.BoxGeometry(0.32, 0.26, isSel ? 0.1 : 0.05),
-            new THREE.MeshStandardMaterial({ map: cellTex, roughness: 0.38 })
-          ), bz, isSel ? 0.52 : 0.22);
+            new THREE.BoxGeometry(0.32, 0.22, 0.06),
+            new THREE.MeshStandardMaterial({ map: tex, roughness: 0.38 })
+          ), 0.1, 0.22);
           const x = -1.05 + c * 0.35;
-          const y = 0.28 - r * 0.3;
-          cell.position.set(x, y, bz);
+          const y = 0.36 - r * 0.26;
+          cell.position.set(x, y, 0.1);
           g.add(cell);
-          if (isSel) activeCell = cell;
+          cells.push({ mesh: cell, tex, idx: r * 7 + c, col: c });
 
-          if (dayNum === 12 || dayNum === 18 || dayNum === 24) {
-            const dot = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 12), M3_MATS.terracotta()), 0.15, 0.65);
-            dot.position.set(x + 0.09, y - 0.07, 0.15);
+          if ((r === 1 && c === 5) || (r === 2 && c === 4) || (r === 3 && c === 3)) {
+            const dot = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.036, 12, 12), M3_MATS.terracotta()), 0.15, 0.65);
+            dot.position.set(x + 0.09, y - 0.06, 0.15);
             g.add(dot);
             dots.push(dot);
           }
         }
       }
 
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      let lastKey = '';
+      function redrawCalendar(dateStr, isRange) {
+        const key = dateStr + '_' + isRange;
+        if (key === lastKey) return;
+        lastKey = key;
+        const parts = (dateStr || '2026-12-05').split('-').map(Number);
+        const yr = parts[0] || 2026, mo = (parts[1] || 12) - 1, selDay = parts[2] || 5;
+        const firstWeekday = new Date(yr, mo, 1).getDay();
+        const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+
+        const hctx = headerTex.image.getContext('2d');
+        hctx.fillStyle = '#395587'; hctx.fillRect(0, 0, 512, 128);
+        hctx.fillStyle = '#ffffff'; hctx.font = 'bold 34px Inter, sans-serif';
+        hctx.fillText(`${MONTHS[mo]} ${yr}`, 28, 58);
+        hctx.fillStyle = '#d8e2ff'; hctx.font = '600 22px Inter, sans-serif';
+        ['S', 'M', 'T', 'W', 'T', 'F', 'S'].forEach((d, i) => hctx.fillText(d, 38 + i * 68, 108));
+        headerTex.needsUpdate = true;
+
+        cells.forEach(item => {
+          const d = item.idx - firstWeekday + 1;
+          const valid = d >= 1 && d <= daysInMonth;
+          const isSel = valid && d === selDay;
+          const inRange = valid && isRange && d > selDay && d <= Math.min(daysInMonth, selDay + 4);
+          const ctx = item.tex.image.getContext('2d');
+          ctx.fillStyle = isSel ? '#395587' : (inRange ? '#d8e2ff' : '#ffffff');
+          ctx.fillRect(0, 0, 96, 96);
+          if (valid) {
+            ctx.fillStyle = isSel ? '#ffffff' : (item.col === 0 || item.col === 6 ? '#395587' : '#1a1b22');
+            ctx.font = isSel ? 'bold 38px Inter, sans-serif' : '600 32px Inter, sans-serif';
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(String(d), 48, 48);
+          }
+          item.tex.needsUpdate = true;
+          item.mesh.userData.baseZ = isSel ? 0.16 : (inRange ? 0.12 : 0.1);
+          item.mesh.userData.explodeOffset = isSel ? 0.55 : 0.22;
+        });
+      }
+      redrawCalendar(state.calDate, state.calRange);
+
       return {
         group: g,
         animate: (t, exp) => {
+          redrawCalendar(state.calDate, state.calRange);
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          if (activeCell) activeCell.position.z += Math.sin(t * 2.5) * 0.025;
           dots.forEach((d, i) => d.scale.setScalar(1 + Math.sin(t * 2.8 + i) * 0.15));
         }
       };
     }
 
-    // 2. SfScheduler (With Time Ruler, Day Headers & Labeled Appointment Cards)
+    // 2. SfScheduler (Interactive Date & Week/Day View)
     function buildSchedulerModel() {
       const g = new THREE.Group();
-      const bgTex = makeTex(640, 480, (ctx, w, h) => {
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#395587';
-        ctx.fillRect(0, 0, w, 72);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = 'bold 24px Inter, sans-serif';
-        ['Time', 'Mon 1', 'Tue 2', 'Wed 3', 'Thu 4', 'Fri 5'].forEach((lbl, i) => {
-          ctx.fillText(lbl, 18 + i * 104, 44);
-        });
-        ctx.strokeStyle = '#e4e2ed';
-        ctx.lineWidth = 2;
-        ctx.fillStyle = '#464652';
-        ctx.font = '600 18px Inter, sans-serif';
+      const bgTex = makeTex(640, 480, () => {});
+      let lastKey = '';
+      function drawGrid(dateStr, view) {
+        const key = dateStr + '_' + view;
+        if (key === lastKey) return;
+        lastKey = key;
+        const parts = (dateStr || '2026-12-05').split('-').map(Number);
+        const base = new Date(parts[0] || 2026, (parts[1] || 12) - 1, parts[2] || 5);
+        const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+        const ctx = bgTex.image.getContext('2d');
+        const w = 640, h = 480;
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, 72);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 22px Inter, sans-serif';
+        ctx.fillText(view, 18, 44);
+        if (view === 'Day') {
+          ctx.fillText(`${DAYS[base.getDay()]} ${base.getDate()} Schedule`, 160, 44);
+        } else {
+          for (let i = 0; i < 5; i++) {
+            const d = new Date(base); d.setDate(base.getDate() + i);
+            ctx.fillText(`${DAYS[d.getDay()]} ${d.getDate()}`, 118 + i * 104, 44);
+          }
+        }
+        ctx.strokeStyle = '#e4e2ed'; ctx.lineWidth = 2;
+        ctx.fillStyle = '#464652'; ctx.font = '600 18px Inter, sans-serif';
         ['09 AM', '10 AM', '11 AM', '12 PM', '01 PM', '02 PM'].forEach((tm, r) => {
           const y = 110 + r * 62;
           ctx.fillText(tm, 14, y);
           ctx.beginPath(); ctx.moveTo(96, y - 16); ctx.lineTo(w - 16, y - 16); ctx.stroke();
         });
-        for (let c = 1; c <= 5; c++) {
-          ctx.beginPath(); ctx.moveTo(96 + c * 104, 72); ctx.lineTo(96 + c * 104, h - 12); ctx.stroke();
+        if (view === 'Week') {
+          for (let c = 1; c <= 5; c++) {
+            ctx.beginPath(); ctx.moveTo(96 + c * 104, 72); ctx.lineTo(96 + c * 104, h - 12); ctx.stroke();
+          }
         }
-      });
+        bgTex.needsUpdate = true;
+      }
+      drawGrid(state.schedDate, state.schedView);
+
       const board = tagLayer(new THREE.Mesh(
         new THREE.BoxGeometry(3.05, 2.25, 0.14),
         new THREE.MeshStandardMaterial({ map: bgTex, roughness: 0.4 })
@@ -1160,19 +1495,15 @@
       g.add(board);
 
       const appts = [
-        { x: -0.52, y: 0.24, w: 0.46, h: 0.42, bg: '#395587', fg: '#ffffff', title: 'Sprint Sync' },
-        { x: 0.0, y: -0.18, w: 0.46, h: 0.56, bg: '#4b806f', fg: '#ffffff', title: 'UI Review' },
-        { x: 0.52, y: 0.3, w: 0.46, h: 0.34, bg: '#c27a66', fg: '#ffffff', title: 'MAUI QA' },
-        { x: 1.04, y: -0.05, w: 0.46, h: 0.48, bg: '#d8e2ff', fg: '#001a41', title: 'Release' }
+        { x: -0.52, y: 0.28, dy: 0.44, w: 0.46, h: 0.36, bg: '#395587', fg: '#ffffff', title: 'Sprint Sync' },
+        { x: 0.0, y: -0.18, dy: 0.02, w: 0.46, h: 0.36, bg: '#4b806f', fg: '#ffffff', title: 'UI Review' },
+        { x: 0.52, y: 0.3, dy: -0.4, w: 0.46, h: 0.34, bg: '#c27a66', fg: '#ffffff', title: 'MAUI QA' },
+        { x: 1.04, y: -0.05, dy: -0.8, w: 0.46, h: 0.34, bg: '#d8e2ff', fg: '#001a41', title: 'Release' }
       ].map((a, idx) => {
         const tex = makeTex(192, 128, (ctx, w, h) => {
-          ctx.fillStyle = a.bg;
-          ctx.fillRect(0, 0, w, h);
-          ctx.fillStyle = a.fg;
-          ctx.font = 'bold 26px Inter, sans-serif';
-          ctx.fillText(a.title, 16, 56);
-          ctx.font = '500 18px Inter, sans-serif';
-          ctx.fillText('Confirmed', 16, 92);
+          ctx.fillStyle = a.bg; ctx.fillRect(0, 0, w, h);
+          ctx.fillStyle = a.fg; ctx.font = 'bold 26px Inter, sans-serif'; ctx.fillText(a.title, 16, 56);
+          ctx.font = '500 18px Inter, sans-serif'; ctx.fillText('Confirmed', 16, 92);
         });
         const m = tagLayer(new THREE.Mesh(
           new THREE.BoxGeometry(a.w, a.h, 0.1),
@@ -1180,326 +1511,329 @@
         ), 0.12, 0.35 + idx * 0.08);
         m.position.set(a.x, a.y, 0.12);
         g.add(m);
-        return m;
+        return { mesh: m, baseX: a.x, baseY: a.y, dayY: a.dy };
       });
 
       return {
         group: g,
         animate: (t, exp) => {
+          drawGrid(state.schedDate, state.schedView);
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          appts.forEach((b, i) => { b.position.z += Math.sin(t * 2.0 + i) * 0.028; });
+          const isDay = state.schedView === 'Day';
+          appts.forEach((b, i) => {
+            b.mesh.position.z += Math.sin(t * 2.0 + i) * 0.022;
+            b.mesh.scale.x += ((isDay ? 3.8 : 1.0) - b.mesh.scale.x) * 0.14;
+            b.mesh.position.x += ((isDay ? 0.22 : b.baseX) - b.mesh.position.x) * 0.14;
+            b.mesh.position.y += ((isDay ? b.dayY : b.baseY) - b.mesh.position.y) * 0.14;
+          });
         }
       };
     }
 
-    // 3. SfDatePicker (Authentic Multi-Column Picker with Upright Month | Day | Year & Selection Band)
+    function makeColumnStrip(items, widthPx, heightPx, highlightBg, highlightFg) {
+      const tex = makeTex(widthPx, heightPx, () => {});
+      function draw(selIdx) {
+        const ctx = tex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, widthPx, heightPx);
+        const rowH = Math.floor((heightPx - 20) / items.length);
+        items.forEach((txt, idx) => {
+          const isMid = idx === selIdx;
+          ctx.fillStyle = isMid ? highlightBg : '#ffffff';
+          ctx.fillRect(8, 10 + idx * rowH, widthPx - 16, rowH - 8);
+          ctx.fillStyle = isMid ? highlightFg : '#464652';
+          ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(txt, widthPx / 2, 10 + idx * rowH + (rowH - 8) / 2);
+        });
+        tex.needsUpdate = true;
+      }
+      return { tex, draw };
+    }
+
+    const SHORT_MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function rollingList(val, offsetFn) {
+      return [-2, -1, 0, 1, 2].map(d => offsetFn(val, d));
+    }
+
+    // 3. SfDatePicker (Draws immediately + reacts to real <input type="date">)
     function buildDatePickerModel() {
       const g = new THREE.Group();
       const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
-      frame.position.z = -0.05;
-      g.add(frame);
+      frame.position.z = -0.05; g.add(frame);
 
       const hdrTex = makeTex(512, 128, (ctx, w, h) => {
         ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
-        ctx.fillText('Select Date', 24, 52);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif'; ctx.fillText('Select Date', 24, 52);
         ctx.fillStyle = '#d8e2ff'; ctx.font = '600 22px Inter, sans-serif';
-        ctx.fillText('Month', 54, 102);
-        ctx.fillText('Day', 236, 102);
-        ctx.fillText('Year', 392, 102);
+        ctx.fillText('Month', 54, 102); ctx.fillText('Day', 236, 102); ctx.fillText('Year', 392, 102);
       });
-      const hdr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.58, 0.5, 0.08),
-        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      hdr.position.set(0, 0.84, 0.08);
-      g.add(hdr);
+      const hdr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08); g.add(hdr);
 
-      const cols = [
-        ['Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
-        ['03', '04', '05', '06', '07'],
-        ['2024', '2025', '2026', '2027', '2028']
-      ];
-      const colStrips = [];
-      cols.forEach((items, i) => {
-        const tex = makeTex(192, 360, (ctx, w, h) => {
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-          items.forEach((txt, idx) => {
-            const isMid = idx === 2;
-            ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
-            ctx.fillRect(8, 12 + idx * 68, w - 16, 58);
-            ctx.fillStyle = isMid ? '#001a41' : '#464652';
-            ctx.font = isMid ? 'bold 34px Inter, sans-serif' : '500 28px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(txt, w / 2, 41 + idx * 68);
-          });
-        });
-        const strip = tagLayer(new THREE.Mesh(
-          new THREE.BoxGeometry(0.8, 1.28, 0.08),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
-        ), 0.08, 0.3 + i * 0.08);
-        strip.position.set(-0.84 + i * 0.84, -0.06, 0.08);
-        g.add(strip);
-        colStrips.push(strip);
+      const mTex = makeTex(192, 360, () => {});
+      const dTex = makeTex(192, 360, () => {});
+      const yTex = makeTex(192, 360, () => {});
+      [mTex, dTex, yTex].forEach((tex, i) => {
+        const mesh = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.28, 0.08), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })), 0.08, 0.3 + i * 0.08);
+        mesh.position.set(-0.84 + i * 0.84, -0.06, 0.08);
+        g.add(mesh);
       });
-
-      // Elevated 3D Selection Highlight Bar across Dec | 05 | 2026
-      const selBar = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.56, 0.24, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.22, roughness: 0.2 })
-      ), 0.14, 0.55);
-      selBar.position.set(0, -0.06, 0.14);
-      g.add(selBar);
 
       const ftrTex = makeTex(512, 80, (ctx, w, h) => {
         ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
-        ctx.fillText('Cancel', 280, 48);
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
-        ctx.fillText('OK', 420, 48);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif'; ctx.fillText('Cancel', 280, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('OK', 420, 48);
       });
-      const ftr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.58, 0.3, 0.08),
-        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      ftr.position.set(0, -0.88, 0.08);
-      g.add(ftr);
+      const ftr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.3, 0.08), new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08); g.add(ftr);
+
+      function drawCol(tex, items) {
+        const ctx = tex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 192, 360);
+        items.forEach((txt, idx) => {
+          const isMid = idx === 2;
+          ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
+          ctx.fillRect(8, 10 + idx * 68, 176, 60);
+          ctx.fillStyle = isMid ? '#001a41' : '#464652';
+          ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, 96, 40 + idx * 68);
+        });
+        tex.needsUpdate = true;
+      }
+
+      let lastVal = '';
+      function syncDate(dateStr) {
+        if (dateStr === lastVal) return;
+        lastVal = dateStr;
+        const p = (dateStr || '2026-12-05').split('-').map(Number);
+        const yr = p[0] || 2026, mo = (p[1] || 12) - 1, dy = p[2] || 5;
+        drawCol(mTex, rollingList(mo, (v, d) => SHORT_MONTHS[(v + d + 12) % 12]));
+        drawCol(dTex, rollingList(dy, (v, d) => String(((v - 1 + d + 31) % 31) + 1).padStart(2, '0')));
+        drawCol(yTex, rollingList(yr, (v, d) => String(v + d)));
+      }
+      syncDate(state.dpDate);
 
       return {
         group: g,
         animate: (t, exp) => {
+          syncDate(state.dpDate);
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          colStrips.forEach((st, i) => {
-            st.position.y = -0.06 + Math.sin(t * 1.8 + i * 0.9) * 0.035;
-          });
         }
       };
     }
 
-    // 4. SfTimePicker (Analog Clock Dial with 1–12 Numerals + Sweeping Hands)
+    // 4. SfTimePicker (Syncfusion MAUI UG Multi-Column Hr | Min | AM/PM — draws immediately!)
     function buildTimePickerModel() {
       const g = new THREE.Group();
-      const dialTex = makeTex(512, 512, (ctx, w, h) => {
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#d8e2ff'; ctx.lineWidth = 8;
-        ctx.beginPath(); ctx.arc(w / 2, h / 2, 230, 0, Math.PI * 2); ctx.stroke();
-        ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 34px Inter, sans-serif';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        for (let n = 1; n <= 12; n++) {
-          const ang = (n / 12) * Math.PI * 2 - Math.PI / 2;
-          ctx.fillText(String(n), w / 2 + Math.cos(ang) * 182, h / 2 + Math.sin(ang) * 182);
-        }
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
-        ctx.fillText('10 : 30 AM', w / 2, h / 2 + 82);
+      const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
+      frame.position.z = -0.05; g.add(frame);
+
+      const hdrTex = makeTex(512, 128, () => {});
+      const hdr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08); g.add(hdr);
+
+      const hrStrip = makeColumnStrip(['08','09','10','11','12'], 192, 360, '#d8e2ff', '#001a41');
+      const minStrip = makeColumnStrip(['28','29','30','31','32'], 192, 360, '#d8e2ff', '#001a41');
+      const apStrip = makeColumnStrip(['AM', 'PM'], 192, 360, '#ffdad0', '#3b0900');
+
+      const hrTex = hrStrip.tex, minTex = minStrip.tex;
+      [hrTex, minTex, apStrip.tex].forEach((tex, i) => {
+        const mesh = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.28, 0.08), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })), 0.08, 0.3 + i * 0.08);
+        mesh.position.set(-0.84 + i * 0.84, -0.06, 0.08);
+        g.add(mesh);
       });
-      const dial = tagLayer(new THREE.Mesh(
-        new THREE.CylinderGeometry(1.15, 1.15, 0.16, 40),
-        new THREE.MeshStandardMaterial({ map: dialTex, roughness: 0.3 })
-      ), 0, -0.3);
-      dial.rotation.x = Math.PI / 2;
-      dial.rotation.y = Math.PI / 2;
-      g.add(dial);
 
-      const bezel = tagLayer(new THREE.Mesh(new THREE.TorusGeometry(1.17, 0.055, 14, 48), M3_MATS.primary()), 0.06, 0.15);
-      bezel.position.z = 0.06;
-      g.add(bezel);
+      const ftrTex = makeTex(512, 80, (ctx, w, h) => {
+        ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif'; ctx.fillText('Cancel', 280, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('OK', 420, 48);
+      });
+      const ftr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.3, 0.08), new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08); g.add(ftr);
 
-      const hourPivot = new THREE.Group(); hourPivot.position.z = 0.12;
-      const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.55, 0.04), M3_MATS.surfaceDark());
-      hourHand.position.y = 0.25; hourPivot.add(hourHand); g.add(hourPivot);
+      function drawCustomCol(tex, items) {
+        const ctx = tex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 192, 360);
+        items.forEach((txt, idx) => {
+          const isMid = idx === 2;
+          ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
+          ctx.fillRect(8, 10 + idx * 68, 176, 60);
+          ctx.fillStyle = isMid ? '#001a41' : '#464652';
+          ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, 96, 40 + idx * 68);
+        });
+        tex.needsUpdate = true;
+      }
 
-      const minPivot = new THREE.Group(); minPivot.position.z = 0.16;
-      const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.82, 0.04), M3_MATS.terracotta());
-      minHand.position.y = 0.36; minPivot.add(minHand); g.add(minPivot);
+      let lastTime = '';
+      function syncTime(timeStr) {
+        if (timeStr === lastTime) return;
+        lastTime = timeStr;
+        const p = (timeStr || '10:30').split(':').map(Number);
+        const h24 = isNaN(p[0]) ? 10 : p[0], mn = isNaN(p[1]) ? 30 : p[1];
+        const ap = h24 >= 12 ? 'PM' : 'AM';
+        const h12 = (h24 % 12) || 12;
 
-      const pin = tagLayer(new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), M3_MATS.warmGold()), 0.18, 0.55);
-      pin.position.z = 0.18; g.add(pin);
+        const ctx = hdrTex.image.getContext('2d');
+        ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, 512, 128);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
+        ctx.fillText(`Select Time  (${String(h12).padStart(2, '0')}:${String(mn).padStart(2, '0')} ${ap})`, 24, 52);
+        ctx.fillStyle = '#d8e2ff'; ctx.font = '600 22px Inter, sans-serif';
+        ctx.fillText('Hour', 62, 102); ctx.fillText('Minute', 222, 102); ctx.fillText('Format', 384, 102);
+        hdrTex.needsUpdate = true;
+
+        drawCustomCol(hrTex, rollingList(h12, (v, d) => String(((v - 1 + d + 12) % 12) + 1).padStart(2, '0')));
+        drawCustomCol(minTex, rollingList(mn, (v, d) => String((v + d + 60) % 60).padStart(2, '0')));
+        apStrip.draw(ap === 'AM' ? 0 : 1);
+      }
+      syncTime(state.tpTime);
 
       return {
         group: g,
         animate: (t, exp) => {
-          dial.position.z = -exp * 0.3;
-          bezel.position.z = 0.06 + exp * 0.15;
-          hourPivot.position.z = 0.12 + exp * 0.3;
-          minPivot.position.z = 0.16 + exp * 0.45;
-          pin.position.z = 0.18 + exp * 0.55;
-          minPivot.rotation.z = -t * 1.2;
-          hourPivot.rotation.z = -t * 0.2;
+          syncTime(state.tpTime);
+          g.position.y = Math.sin(t * 1.3) * 0.05;
+          g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
         }
       };
     }
 
-    // 4b. SfPicker (Multi-column Item Picker: Header, ColumnHeader, SelectionView & FooterView)
+    // 4b. SfPicker (Draws immediately + reacts to selected item)
     function buildPickerModel() {
       const g = new THREE.Group();
       const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.75, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
-      frame.position.z = -0.05;
-      g.add(frame);
+      frame.position.z = -0.05; g.add(frame);
 
       const hdrTex = makeTex(512, 128, (ctx, w, h) => {
         ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
-        ctx.fillText('Select Item', 24, 52);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif'; ctx.fillText('Select Item', 24, 52);
         ctx.fillStyle = '#d8e2ff'; ctx.font = '600 22px Inter, sans-serif';
-        ctx.fillText('Framework', 72, 102);
-        ctx.fillText('Control', 320, 102);
+        ctx.fillText('Framework', 72, 102); ctx.fillText('Control', 320, 102);
       });
-      const hdr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.58, 0.5, 0.08),
-        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      hdr.position.set(0, 0.84, 0.08);
-      g.add(hdr);
+      const hdr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08); g.add(hdr);
 
-      const cols = [
-        ['Xamarin', 'WPF', '.NET MAUI', 'WinUI', 'WinForms'],
-        ['Gauges', 'Scheduler', 'SfPicker', 'Calendar', 'Shimmer']
+      const strips = [
+        makeColumnStrip(['Xamarin', 'WPF', '.NET MAUI', 'WinUI', 'WinForms'], 256, 360, '#d8e2ff', '#001a41'),
+        makeColumnStrip(['Gauges', 'Scheduler', 'SfPicker', 'Calendar', 'Shimmer'], 256, 360, '#d8e2ff', '#001a41')
       ];
-      const colStrips = [];
-      cols.forEach((items, i) => {
-        const tex = makeTex(256, 360, (ctx, w, h) => {
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-          items.forEach((txt, idx) => {
-            const isMid = idx === 2;
-            ctx.fillStyle = isMid ? '#d8e2ff' : '#ffffff';
-            ctx.fillRect(10, 12 + idx * 68, w - 20, 58);
-            ctx.fillStyle = isMid ? '#001a41' : '#464652';
-            ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(txt, w / 2, 41 + idx * 68);
-          });
-        });
-        const strip = tagLayer(new THREE.Mesh(
-          new THREE.BoxGeometry(1.22, 1.28, 0.08),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
-        ), 0.08, 0.3 + i * 0.12);
-        strip.position.set(-0.64 + i * 1.28, -0.06, 0.08);
-        g.add(strip);
-        colStrips.push(strip);
+      strips.forEach((sObj, i) => {
+        sObj.draw(state.pickerRow);
+        const mesh = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(1.22, 1.28, 0.08), new THREE.MeshStandardMaterial({ map: sObj.tex, roughness: 0.35 })), 0.08, 0.3 + i * 0.12);
+        mesh.position.set(-0.64 + i * 1.28, -0.06, 0.08);
+        g.add(mesh);
       });
-
-      const selBar = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.56, 0.24, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.22, roughness: 0.2 })
-      ), 0.14, 0.55);
-      selBar.position.set(0, -0.06, 0.14);
-      g.add(selBar);
 
       const ftrTex = makeTex(512, 80, (ctx, w, h) => {
         ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
-        ctx.fillText('Cancel', 280, 48);
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
-        ctx.fillText('OK', 420, 48);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif'; ctx.fillText('Cancel', 280, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('OK', 420, 48);
       });
-      const ftr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.58, 0.3, 0.08),
-        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      ftr.position.set(0, -0.88, 0.08);
-      g.add(ftr);
+      const ftr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.58, 0.3, 0.08), new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08); g.add(ftr);
 
+      let lastRow = state.pickerRow;
       return {
         group: g,
         animate: (t, exp) => {
+          if (state.pickerRow !== lastRow) {
+            lastRow = state.pickerRow;
+            strips.forEach(sObj => sObj.draw(state.pickerRow));
+          }
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          colStrips.forEach((st, i) => { st.position.y = -0.06 + Math.sin(t * 1.7 + i * 1.1) * 0.035; });
         }
       };
     }
 
-    // 4c. SfDateTimePicker (Combined 5-Column Date & Time Picker: Month | Day | Year | Hr | Min)
+    // 4c. SfDateTimePicker (Draws immediately + reacts to real <input type="datetime-local">)
     function buildDateTimePickerModel() {
       const g = new THREE.Group();
       const frame = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(3.05, 2.35, 0.14), M3_MATS.surfaceDark()), -0.05, -0.38);
-      frame.position.z = -0.05;
-      g.add(frame);
+      frame.position.z = -0.05; g.add(frame);
 
       const hdrTex = makeTex(640, 128, (ctx, w, h) => {
         ctx.fillStyle = '#395587'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif';
-        ctx.fillText('Select Date & Time', 24, 50);
+        ctx.fillStyle = '#ffffff'; ctx.font = 'bold 30px Inter, sans-serif'; ctx.fillText('Select Date & Time', 24, 50);
         ctx.fillStyle = '#d8e2ff'; ctx.font = '600 20px Inter, sans-serif';
         ['Mon', 'Day', 'Year', 'Hr', 'Min'].forEach((lbl, i) => ctx.fillText(lbl, 44 + i * 122, 102));
       });
-      const hdr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.88, 0.5, 0.08),
-        new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      hdr.position.set(0, 0.84, 0.08);
-      g.add(hdr);
+      const hdr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.88, 0.5, 0.08), new THREE.MeshStandardMaterial({ map: hdrTex, roughness: 0.35 })), 0.08, 0.22);
+      hdr.position.set(0, 0.84, 0.08); g.add(hdr);
 
-      const cols = [
-        ['Oct', 'Nov', 'Dec', 'Jan', 'Feb'],
-        ['03', '04', '05', '06', '07'],
-        ['24', '25', '26', '27', '28'],
-        ['08', '09', '10', '11', '12'],
-        ['15', '20', '30', '45', '00']
-      ];
-      const colStrips = [];
-      cols.forEach((items, i) => {
-        const tex = makeTex(128, 360, (ctx, w, h) => {
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-          items.forEach((txt, idx) => {
-            const isMid = idx === 2;
-            ctx.fillStyle = isMid ? (i >= 3 ? '#ffdad0' : '#d8e2ff') : '#ffffff';
-            ctx.fillRect(6, 12 + idx * 68, w - 12, 58);
-            ctx.fillStyle = isMid ? '#1a1b22' : '#464652';
-            ctx.font = isMid ? 'bold 32px Inter, sans-serif' : '500 26px Inter, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'middle';
-            ctx.fillText(txt, w / 2, 41 + idx * 68);
-          });
-        });
-        const strip = tagLayer(new THREE.Mesh(
-          new THREE.BoxGeometry(0.54, 1.28, 0.08),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })
-        ), 0.08, 0.25 + i * 0.06);
-        strip.position.set(-1.14 + i * 0.57, -0.06, 0.08);
-        g.add(strip);
-        colStrips.push(strip);
+      const texList = [0,1,2,3,4].map(i => {
+        const tex = makeTex(128, 360, () => {});
+        const mesh = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(0.54, 1.28, 0.08), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.35 })), 0.08, 0.25 + i * 0.06);
+        mesh.position.set(-1.14 + i * 0.57, -0.06, 0.08);
+        g.add(mesh);
+        return tex;
       });
-
-      const selBar = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.86, 0.24, 0.05),
-        new THREE.MeshStandardMaterial({ color: 0x395587, transparent: true, opacity: 0.2, roughness: 0.2 })
-      ), 0.14, 0.58);
-      selBar.position.set(0, -0.06, 0.14);
-      g.add(selBar);
 
       const ftrTex = makeTex(640, 80, (ctx, w, h) => {
         ctx.fillStyle = '#ecebf4'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif';
-        ctx.fillText('Cancel', 380, 48);
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif';
-        ctx.fillText('OK', 540, 48);
+        ctx.fillStyle = '#464652'; ctx.font = '600 24px Inter, sans-serif'; ctx.fillText('Cancel', 380, 48);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 24px Inter, sans-serif'; ctx.fillText('OK', 540, 48);
       });
-      const ftr = tagLayer(new THREE.Mesh(
-        new THREE.BoxGeometry(2.88, 0.3, 0.08),
-        new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })
-      ), 0.08, 0.22);
-      ftr.position.set(0, -0.88, 0.08);
-      g.add(ftr);
+      const ftr = tagLayer(new THREE.Mesh(new THREE.BoxGeometry(2.88, 0.3, 0.08), new THREE.MeshStandardMaterial({ map: ftrTex, roughness: 0.35 })), 0.08, 0.22);
+      ftr.position.set(0, -0.88, 0.08); g.add(ftr);
+
+      function drawDtCol(tex, items, bg) {
+        const ctx = tex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 128, 360);
+        items.forEach((txt, idx) => {
+          const isMid = idx === 2;
+          ctx.fillStyle = isMid ? bg : '#ffffff';
+          ctx.fillRect(6, 10 + idx * 68, 116, 60);
+          ctx.fillStyle = isMid ? '#1a1b22' : '#464652';
+          ctx.font = isMid ? 'bold 30px Inter, sans-serif' : '500 24px Inter, sans-serif';
+          ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+          ctx.fillText(txt, 64, 40 + idx * 68);
+        });
+        tex.needsUpdate = true;
+      }
+
+      let lastVal = '';
+      function syncDt(dtStr) {
+        if (dtStr === lastVal) return;
+        lastVal = dtStr;
+        const [dPart, tPart] = (dtStr || '2026-12-05T10:30').split('T');
+        const dp = (dPart || '2026-12-05').split('-').map(Number);
+        const tp = (tPart || '10:30').split(':').map(Number);
+        const yr = (dp[0] || 2026) % 100, mo = (dp[1] || 12) - 1, dy = dp[2] || 5;
+        const hr = isNaN(tp[0]) ? 10 : tp[0], mn = isNaN(tp[1]) ? 30 : tp[1];
+        drawDtCol(texList[0], rollingList(mo, (v, d) => SHORT_MONTHS[(v + d + 12) % 12]), '#d8e2ff');
+        drawDtCol(texList[1], rollingList(dy, (v, d) => String(((v - 1 + d + 31) % 31) + 1).padStart(2, '0')), '#d8e2ff');
+        drawDtCol(texList[2], rollingList(yr, (v, d) => String((v + d + 100) % 100).padStart(2, '0')), '#d8e2ff');
+        drawDtCol(texList[3], rollingList(hr, (v, d) => String((v + d + 24) % 24).padStart(2, '0')), '#ffdad0');
+        drawDtCol(texList[4], rollingList(mn, (v, d) => String((v + d + 60) % 60).padStart(2, '0')), '#ffdad0');
+      }
+      syncDt(state.dtpValue);
 
       return {
         group: g,
         animate: (t, exp) => {
+          syncDt(state.dtpValue);
           g.position.y = Math.sin(t * 1.3) * 0.05;
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          colStrips.forEach((st, i) => { st.position.y = -0.06 + Math.sin(t * 1.8 + i * 0.65) * 0.032; });
         }
       };
     }
 
-    // 5. SfRadialGauge (Scale Ticks, 0-100 Labels, Threshold Arcs, Tapered Needle & KPI Readout)
+    // 5. SfRadialGauge (Dynamic Live-Updating 3D Value Readout)
     function buildRadialGaugeModel() {
       const g = new THREE.Group();
-      const faceTex = makeTex(512, 512, (ctx, w, h) => {
+      const faceTex = makeTex(512, 512, () => {});
+      let lastPct = -1;
+      function drawGaugeFace(pct) {
+        if (pct === lastPct) return;
+        lastPct = pct;
+        const ctx = faceTex.image.getContext('2d');
+        const w = 512, h = 512;
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = '#395587'; ctx.lineWidth = 4;
         ctx.fillStyle = '#1a1b22'; ctx.font = 'bold 24px Inter, sans-serif';
@@ -1512,9 +1846,12 @@
           ctx.stroke();
           ctx.fillText(String(i * 10), w / 2 + Math.cos(ang) * 158, h / 2 + Math.sin(ang) * 158);
         }
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 40px Inter, sans-serif';
-        ctx.fillText('74%', w / 2, h / 2 + 95);
-      });
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 44px Inter, sans-serif';
+        ctx.fillText(pct + '%', w / 2, h / 2 + 95);
+        faceTex.needsUpdate = true;
+      }
+      drawGaugeFace(state.liveValue);
+
       const face = tagLayer(new THREE.Mesh(
         new THREE.CylinderGeometry(1.28, 1.28, 0.14, 42),
         new THREE.MeshStandardMaterial({ map: faceTex, roughness: 0.3 })
@@ -1540,7 +1877,16 @@
           arc1.position.z = 0.09 + exp * 0.2;
           arc2.position.z = 0.09 + exp * 0.2;
           needlePivot.position.z = 0.15 + exp * 0.45;
-          needlePivot.rotation.z = Math.sin(t * 1.5) * 1.1;
+          const norm = state.liveAuto ? ((Math.sin(t * 1.4) + 1) * 0.5) : (state.liveValue / 100);
+          const pct = Math.round(norm * 100);
+          drawGaugeFace(pct);
+          needlePivot.rotation.z = (0.5 - norm) * 2.2;
+          if (state.liveAuto && state.activeModelId === 'radialgauge') {
+            const rEl = document.getElementById('live-val-readout');
+            const sEl = document.getElementById('live-slider');
+            if (rEl) rEl.textContent = pct + '%';
+            if (sEl) sEl.value = pct;
+          }
         }
       };
     }
@@ -1575,20 +1921,36 @@
         group: g,
         animate: (t, exp) => {
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          pointer.position.x = -1.05 + ((Math.sin(t * 1.4) + 1) * 0.5) * 2.1;
+          const norm = state.liveAuto ? ((Math.sin(t * 1.4) + 1) * 0.5) : (state.liveValue / 100);
+          pointer.position.x = -1.05 + norm * 2.1;
+          if (state.liveAuto && state.activeModelId === 'lineargauge') {
+            const pct = Math.round(norm * 100);
+            const rEl = document.getElementById('live-val-readout');
+            const sEl = document.getElementById('live-slider');
+            if (rEl) rEl.textContent = pct + '%';
+            if (sEl) sEl.value = pct;
+          }
         }
       };
     }
 
-    // 7. Linear & Circular ProgressBar (With "78%" Center Label & Segmented Bar)
+    // 7. Linear & Circular ProgressBar (Dynamic Live-Updating 3D % Readout)
     function buildProgressBarModel() {
       const g = new THREE.Group();
-      const centerTex = makeTex(256, 256, (ctx, w, h) => {
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
-        ctx.fillStyle = '#395587'; ctx.font = 'bold 64px Inter, sans-serif';
+      const centerTex = makeTex(256, 256, () => {});
+      let lastPct = -1;
+      function drawPct(pct) {
+        if (pct === lastPct) return;
+        lastPct = pct;
+        const ctx = centerTex.image.getContext('2d');
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, 256, 256);
+        ctx.fillStyle = '#395587'; ctx.font = 'bold 62px Inter, sans-serif';
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText('78%', w / 2, h / 2);
-      });
+        ctx.fillText(pct + '%', 128, 128);
+        centerTex.needsUpdate = true;
+      }
+      drawPct(state.liveValue);
+
       const disc = tagLayer(new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.65, 0.08, 32), new THREE.MeshStandardMaterial({ map: centerTex, roughness: 0.3 })), 0, -0.25);
       disc.rotation.x = Math.PI / 2; disc.rotation.y = Math.PI / 2; disc.position.y = 0.45;
       g.add(disc);
@@ -1608,8 +1970,18 @@
         group: g,
         animate: (t, exp) => {
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          ringFill.rotation.z = -t * 1.4;
-          linPulse.position.x = Math.sin(t * 1.8) * 0.78;
+          const norm = state.liveAuto ? ((Math.sin(t * 1.5) + 1) * 0.5) : (state.liveValue / 100);
+          const pct = Math.round(norm * 100);
+          drawPct(pct);
+          ringFill.rotation.z = -norm * Math.PI * 1.5;
+          linPulse.scale.x = Math.max(0.15, norm);
+          linPulse.position.x = -1.3 + (linPulse.scale.x * 0.95) * 0.5;
+          if (state.liveAuto && state.activeModelId === 'progressbar') {
+            const rEl = document.getElementById('live-val-readout');
+            const sEl = document.getElementById('live-slider');
+            if (rEl) rEl.textContent = pct + '%';
+            if (sEl) sEl.value = pct;
+          }
         }
       };
     }
@@ -1654,7 +2026,11 @@
         group: g,
         animate: (t, exp) => {
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          nodes.forEach((n, i) => n.scale.setScalar(1 + Math.sin(t * 2.5 - i * 0.7) * 0.1));
+          const curStep = state.liveAuto ? ((Math.floor(t * 0.7) % 4) + 1) : state.liveStep;
+          nodes.forEach((n, i) => {
+            const active = i < curStep;
+            n.scale.setScalar(active ? 1.18 + Math.sin(t * 2.5 - i) * 0.06 : 0.85);
+          });
         }
       };
     }
@@ -1695,8 +2071,8 @@
         group: g,
         animate: (t, exp) => {
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          c1.position.z += Math.sin(t * 1.4) * 0.03;
-          c2.position.z += Math.cos(t * 1.4) * 0.03;
+          c1.position.z += (state.cardFocus === 'maui' ? 0.25 : 0) + Math.sin(t * 1.4) * 0.03;
+          c2.position.z += (state.cardFocus === 'tasks' ? 0.25 : 0) + Math.cos(t * 1.4) * 0.03;
         }
       };
     }
@@ -1729,7 +2105,8 @@
         group: g,
         animate: (t, exp) => {
           g.traverse(o => { if (o.isMesh && o.userData.baseZ !== undefined) o.position.z = o.userData.baseZ + o.userData.explodeOffset * exp; });
-          shimmerWave.position.x = Math.sin(t * 2.0) * 0.9;
+          front.position.y = state.backdropOpen ? -0.28 : 0.05;
+          shimmerWave.position.x = Math.sin(t * state.shimmerSpeed) * 0.9;
         }
       };
     }
@@ -1863,7 +2240,207 @@
       const idx = MODELS.findIndex(m => m.id === modelId) + 1;
       document.getElementById('active-index-badge').textContent = `${String(idx).padStart(2, '0')} / ${MODELS.length}`;
       renderSelectorList();
+      renderLivePropsBar();
     }
+
+    function renderLivePropsBar() {
+      const lbl = document.getElementById('live-prop-label');
+      const box = document.getElementById('live-prop-controls');
+      if (!lbl || !box) return;
+      const id = state.activeModelId;
+
+      if (id === 'radialgauge' || id === 'lineargauge' || id === 'progressbar') {
+        lbl.textContent = id === 'progressbar' ? 'Progress Value:' : 'Gauge Pointer:';
+        box.innerHTML = `
+          <button id="live-auto-btn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold transition-all ${state.liveAuto ? 'm3-btn-filled' : 'm3-surface-low m3-text'}">
+            Auto: ${state.liveAuto ? 'ON' : 'OFF'}
+          </button>
+          <input id="live-slider" type="range" min="0" max="100" value="${state.liveValue}" class="w-32 sm:w-44 accent-current m3-primary-text cursor-pointer" />
+          <span id="live-val-readout" class="px-2.5 py-0.5 rounded-full m3-btn-tonal text-xs font-mono font-bold">${state.liveValue}%</span>
+        `;
+        document.getElementById('live-auto-btn').addEventListener('click', () => {
+          state.liveAuto = !state.liveAuto;
+          renderLivePropsBar();
+        });
+        document.getElementById('live-slider').addEventListener('input', e => {
+          if (state.liveAuto) {
+            state.liveAuto = false;
+            const ab = document.getElementById('live-auto-btn');
+            if (ab) { ab.textContent = 'Auto: OFF'; ab.className = 'px-3 py-1 rounded-full text-xs font-semibold transition-all m3-surface-low m3-text'; }
+          }
+          state.liveValue = Number(e.target.value);
+          document.getElementById('live-val-readout').textContent = state.liveValue + '%';
+        });
+      } else if (id === 'stepprogress') {
+        lbl.textContent = 'Active Step:';
+        box.innerHTML = `
+          <button id="live-auto-btn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold transition-all ${state.liveAuto ? 'm3-btn-filled' : 'm3-surface-low m3-text'}">
+            Auto: ${state.liveAuto ? 'ON' : 'OFF'}
+          </button>
+        ` + [1, 2, 3, 4].map(st => `
+          <button type="button" data-step-set="${st}" class="px-2.5 py-1 rounded-full text-xs font-semibold transition-all ${!state.liveAuto && state.liveStep === st ? 'm3-btn-tonal' : 'm3-surface-low m3-text'}">Step ${st}</button>
+        `).join('');
+        document.getElementById('live-auto-btn').addEventListener('click', () => {
+          state.liveAuto = !state.liveAuto;
+          renderLivePropsBar();
+        });
+        box.querySelectorAll('[data-step-set]').forEach(b => {
+          b.addEventListener('click', () => {
+            state.liveAuto = false;
+            state.liveStep = Number(b.dataset.stepSet);
+            renderLivePropsBar();
+          });
+        });
+      } else if (id === 'calendar') {
+        lbl.textContent = 'Pick Date & Mode:';
+        box.innerHTML = `
+          <input id="cal-date-input" type="date" value="${state.calDate}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
+          <button id="cal-mode-btn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold ${state.calRange ? 'm3-btn-filled' : 'm3-surface-low m3-text'}">
+            ${state.calRange ? 'Range Mode (5d)' : 'Single Mode'}
+          </button>
+        `;
+        ['input', 'change'].forEach(ev => document.getElementById('cal-date-input').addEventListener(ev, e => {
+          if (e.target.value) state.calDate = e.target.value;
+        }));
+        document.getElementById('cal-mode-btn').addEventListener('click', () => {
+          state.calRange = !state.calRange;
+          renderLivePropsBar();
+        });
+      } else if (id === 'scheduler') {
+        lbl.textContent = 'Schedule Date & View:';
+        box.innerHTML = `
+          <input id="sched-date-input" type="date" value="${state.schedDate}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
+          <button id="sched-view-btn" type="button" class="px-3 py-1 rounded-full text-xs font-semibold m3-btn-tonal">
+            View: ${state.schedView}
+          </button>
+        `;
+        ['input', 'change'].forEach(ev => document.getElementById('sched-date-input').addEventListener(ev, e => {
+          if (e.target.value) state.schedDate = e.target.value;
+        }));
+        document.getElementById('sched-view-btn').addEventListener('click', () => {
+          state.schedView = state.schedView === 'Week' ? 'Day' : 'Week';
+          renderLivePropsBar();
+        });
+      } else if (id === 'datepicker') {
+        lbl.textContent = 'Pick Date:';
+        box.innerHTML = `
+          <input id="dp-date-input" type="date" value="${state.dpDate}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
+          <span class="text-xs m3-text-muted">Updates 3D Month | Day | Year</span>
+        `;
+        ['input', 'change'].forEach(ev => document.getElementById('dp-date-input').addEventListener(ev, e => {
+          if (e.target.value) state.dpDate = e.target.value;
+        }));
+      } else if (id === 'timepicker') {
+        lbl.textContent = 'Pick Time:';
+        box.innerHTML = `
+          <input id="tp-time-input" type="time" value="${state.tpTime}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
+          <span class="text-xs m3-text-muted">Updates 3D Hr | Min | AM/PM</span>
+        `;
+        ['input', 'change'].forEach(ev => document.getElementById('tp-time-input').addEventListener(ev, e => {
+          if (e.target.value) state.tpTime = e.target.value;
+        }));
+      } else if (id === 'datetimepicker') {
+        lbl.textContent = 'Pick Date & Time:';
+        box.innerHTML = `
+          <input id="dtp-input" type="datetime-local" value="${state.dtpValue}" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer" />
+        `;
+        ['input', 'change'].forEach(ev => document.getElementById('dtp-input').addEventListener(ev, e => {
+          if (e.target.value) state.dtpValue = e.target.value;
+        }));
+      } else if (id === 'picker') {
+        lbl.textContent = 'Pick Item:';
+        const items = ['Xamarin / Gauges', 'WPF / Scheduler', '.NET MAUI / SfPicker', 'WinUI / Calendar', 'WinForms / Shimmer'];
+        box.innerHTML = `
+          <select id="pk-select" class="px-3 py-1 rounded-full m3-input text-xs font-medium cursor-pointer">
+            ${items.map((lblTxt, idx) => `<option value="${idx}" ${state.pickerRow === idx ? 'selected' : ''}>${lblTxt}</option>`).join('')}
+          </select>
+        `;
+        document.getElementById('pk-select').addEventListener('change', e => {
+          state.pickerRow = Number(e.target.value);
+        });
+      } else if (id === 'toolbarcards') {
+        lbl.textContent = 'Focus Card:';
+        box.innerHTML = [
+          { k: 'all', t: 'All Cards' },
+          { k: 'maui', t: '.NET MAUI Card' },
+          { k: 'tasks', t: 'Active Tasks Card' }
+        ].map(c => `<button type="button" data-cf="${c.k}" class="px-3 py-1 rounded-full text-xs font-semibold ${state.cardFocus === c.k ? 'm3-btn-filled' : 'm3-surface-low m3-text'}">${c.t}</button>`).join('');
+        box.querySelectorAll('[data-cf]').forEach(b => {
+          b.addEventListener('click', () => { state.cardFocus = b.dataset.cf; renderLivePropsBar(); });
+        });
+      } else {
+        lbl.textContent = 'Backdrop & Shimmer:';
+        box.innerHTML = `
+          <button id="bd-toggle" type="button" class="px-3 py-1 rounded-full text-xs font-semibold ${state.backdropOpen ? 'm3-btn-filled' : 'm3-surface-low m3-text'}">
+            Backdrop: ${state.backdropOpen ? 'Revealed' : 'Collapsed'}
+          </button>
+          <button id="shm-speed" type="button" class="px-3 py-1 rounded-full text-xs font-semibold m3-btn-tonal">
+            Shimmer: ${state.shimmerSpeed > 2.5 ? 'Fast' : 'Smooth'}
+          </button>
+        `;
+        document.getElementById('bd-toggle').addEventListener('click', () => { state.backdropOpen = !state.backdropOpen; renderLivePropsBar(); });
+        document.getElementById('shm-speed').addEventListener('click', () => { state.shimmerSpeed = state.shimmerSpeed > 2.5 ? 2.0 : 4.2; renderLivePropsBar(); });
+      }
+    }
+
+    // Guided 30s Interview Tour
+    const TOUR_STEPS = [
+      {
+        title: '1. C# & .NET UI Engineering Profile',
+        desc: 'Software Engineer Level 2 at Syncfusion (2y 9m) with an MCA, focused on UI features, maintenance, and bug fixes across 5 .NET stacks.',
+        action: () => document.getElementById('hero').scrollIntoView({ behavior: 'smooth' })
+      },
+      {
+        title: '2. 3D Syncfusion Control Studio',
+        desc: 'Interactive 3D depictions of the 2D controls you worked on—with Explode Layers and Auto/Manual live property sliders.',
+        action: () => {
+          loadModel('radialgauge');
+          document.getElementById('viewer').scrollIntoView({ behavior: 'smooth' });
+        }
+      },
+      {
+        title: '3. Experience, Platform Stack & Impact',
+        desc: 'Interactive 3D Platform Stack synced with your Syncfusion roles, UI automation coverage, and 60 FPS quality highlights.',
+        action: () => document.getElementById('about').scrollIntoView({ behavior: 'smooth' })
+      },
+      {
+        title: '4. Direct Recruiter Contact',
+        desc: 'Instant WhatsApp, Call, Email, LinkedIn, GitHub, and Gmail-connected contact form.',
+        action: () => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })
+      }
+    ];
+    let tourIdx = 0, tourTimer = null;
+
+    function showTourStep(idx) {
+      tourIdx = idx;
+      const step = TOUR_STEPS[idx];
+      document.getElementById('tour-bar').classList.remove('hidden');
+      document.getElementById('tour-step-badge').textContent = `${idx + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-title').textContent = step.title;
+      document.getElementById('tour-desc').textContent = step.desc;
+      document.getElementById('tour-progress').style.width = `${((idx + 1) / TOUR_STEPS.length) * 100}%`;
+      step.action();
+    }
+
+    function stopTour() {
+      clearInterval(tourTimer);
+      tourTimer = null;
+      document.getElementById('tour-bar').classList.add('hidden');
+    }
+
+    document.getElementById('btn-start-tour').addEventListener('click', () => {
+      clearInterval(tourTimer);
+      showTourStep(0);
+      tourTimer = setInterval(() => {
+        if (tourIdx + 1 < TOUR_STEPS.length) showTourStep(tourIdx + 1);
+        else stopTour();
+      }, 7500);
+    });
+    document.getElementById('tour-next').addEventListener('click', () => {
+      if (tourIdx + 1 < TOUR_STEPS.length) showTourStep(tourIdx + 1);
+      else stopTour();
+    });
+    document.getElementById('tour-close').addEventListener('click', stopTour);
 
     function generateCardThumbnails() {
       const thumbRenderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
@@ -2355,7 +2932,16 @@
         b.classList.toggle('ring-slate-400', b.dataset.accentBtn === accent);
         b.classList.toggle('ring-transparent', b.dataset.accentBtn !== accent);
       });
+      const isGlass = document.documentElement.classList.contains('liquid-glass');
+      document.querySelectorAll('.glass-toggle-btn').forEach(btn => {
+        btn.className = isGlass
+          ? 'glass-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold m3-btn-tonal transition-all'
+          : 'glass-toggle-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium m3-surface-container m3-text-muted transition-all';
+      });
       pedestalMat.color.setHex(isDark ? 0x252734 : 0xe3e6f2);
+      pedestalMat.transparent = isGlass;
+      pedestalMat.opacity = isGlass ? 0.65 : 1.0;
+      pedestalMat.roughness = isGlass ? 0.18 : 0.85;
       if (state.shadingMode === 'wireframe') applyShadingMode('wireframe');
       if (window.lucide) lucide.createIcons();
     }
@@ -2365,6 +2951,15 @@
         const isDark = btn.dataset.setTheme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
         try { localStorage.setItem('m3-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+        updateThemeUI();
+      });
+    });
+
+    document.querySelectorAll('[data-toggle-glass]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isGlass = !document.documentElement.classList.contains('liquid-glass');
+        document.documentElement.classList.toggle('liquid-glass', isGlass);
+        try { localStorage.setItem('m3-glass', isGlass ? 'on' : 'off'); } catch (_) {}
         updateThemeUI();
       });
     });

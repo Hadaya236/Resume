@@ -3354,19 +3354,26 @@
     function renderQrSvg(container, url, sizePx) {
       if (!container) return;
       if (typeof window.qrcode === 'function') {
-        const qr = window.qrcode(0, 'M');
-        qr.addData(url);
-        qr.make();
-        container.innerHTML = qr.createSvgTag({ cellSize: 3, margin: 1, scalable: true });
-        const svg = container.querySelector('svg');
-        if (svg) {
-          svg.setAttribute('width', String(sizePx));
-          svg.setAttribute('height', String(sizePx));
-          svg.style.width = sizePx + 'px';
-          svg.style.height = sizePx + 'px';
-          svg.style.display = 'block';
-        }
+        try {
+          const qr = window.qrcode(0, 'M');
+          qr.addData(url);
+          qr.make();
+          const n = qr.getModuleCount();
+          const pad = 2;
+          const total = n + pad * 2;
+          let rects = `<rect width="${total}" height="${total}" fill="#ffffff"/>`;
+          for (let r = 0; r < n; r++) {
+            for (let c = 0; c < n; c++) {
+              if (qr.isDark(r, c)) {
+                rects += `<rect x="${c + pad}" y="${r + pad}" width="1" height="1" fill="#111111"/>`;
+              }
+            }
+          }
+          container.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} ${total}" width="${sizePx}" height="${sizePx}" style="display:block;width:${sizePx}px;height:${sizePx}px;shape-rendering:crispEdges;">${rects}</svg>`;
+          return;
+        } catch (_) {}
       }
+      container.innerHTML = `<span style="font-size:10px;color:#395587;font-weight:700;text-align:center;">QR</span>`;
     }
 
     function initLiveQRCode() {

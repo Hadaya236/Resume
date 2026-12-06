@@ -7,7 +7,8 @@
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -467,15 +468,40 @@
       </div>
     </div>
 
-    <div id="mobile-menu" class="hidden md:hidden border-t m3-divider m3-card px-4 py-3 space-y-2">
-      <a href="#viewer" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">3D Studio</a>
-      <a href="#gallery" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">12 Controls</a>
-      <a href="#about" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-medium m3-text">Experience &amp; Education</a>
-      <a href="#contact" class="mobile-nav-link block px-3 py-2 rounded-xl text-sm font-semibold m3-primary-text">Connect</a>
-      <button type="button" data-print-resume class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium m3-text flex items-center gap-2">
-        <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
-        Print / Save PDF Resume
-      </button>
+    <div id="mobile-menu" class="hidden md:hidden border-t m3-divider m3-card px-4 py-3 space-y-1.5">
+      <a href="#viewer" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium m3-text">
+        <i data-lucide="box" class="w-4 h-4 m3-primary-text"></i>
+        <span>3D Studio</span>
+      </a>
+      <a href="#gallery" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium m3-text">
+        <i data-lucide="layers" class="w-4 h-4 m3-primary-text"></i>
+        <span>12 Controls</span>
+      </a>
+      <a href="#about" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-medium m3-text">
+        <i data-lucide="award" class="w-4 h-4 m3-primary-text"></i>
+        <span>Experience &amp; Education</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-sm font-semibold m3-primary-text">
+        <i data-lucide="send" class="w-4 h-4"></i>
+        <span>Connect</span>
+      </a>
+      <div class="pt-2 mt-1 border-t m3-divider flex flex-wrap gap-1.5 px-1">
+        <button type="button" data-print-resume class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full m3-btn-tonal text-xs font-semibold">
+          <i data-lucide="printer" class="w-3.5 h-3.5"></i> PDF
+        </button>
+        <button type="button" data-export-format="docx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full m3-surface-container text-xs font-semibold m3-text">
+          <i data-lucide="file-text" class="w-3.5 h-3.5 m3-primary-text"></i> Word
+        </button>
+        <button type="button" data-export-format="xlsx" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full m3-surface-container text-xs font-semibold m3-text">
+          <i data-lucide="table" class="w-3.5 h-3.5 m3-primary-text"></i> Excel
+        </button>
+        <button type="button" data-export-format="md" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full m3-surface-container text-xs font-semibold m3-text">
+          <i data-lucide="file-code" class="w-3.5 h-3.5 m3-primary-text"></i> MD
+        </button>
+        <button type="button" data-export-format="json" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full m3-surface-container text-xs font-semibold m3-text">
+          <i data-lucide="braces" class="w-3.5 h-3.5 m3-primary-text"></i> JSON
+        </button>
+      </div>
     </div>
   </header>
 
@@ -522,9 +548,17 @@
               <a href="#gallery" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-surface-container text-sm font-medium m3-text">
                 Control Suite
               </a>
-              <button type="button" data-print-resume class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full m3-surface-container text-sm font-medium m3-text hover:opacity-90">
+              <button type="button" data-print-resume class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full m3-surface-container text-xs sm:text-sm font-medium m3-text hover:opacity-90">
                 <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
-                Print / Save PDF
+                PDF
+              </button>
+              <button type="button" data-export-format="docx" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full m3-surface-container text-xs sm:text-sm font-medium m3-text hover:opacity-90">
+                <i data-lucide="file-text" class="w-4 h-4 m3-primary-text"></i>
+                Word
+              </button>
+              <button type="button" data-export-format="xlsx" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full m3-surface-container text-xs sm:text-sm font-medium m3-text hover:opacity-90">
+                <i data-lucide="table" class="w-4 h-4 m3-primary-text"></i>
+                Excel
               </button>
             </div>
           </div>
@@ -677,13 +711,33 @@
             <p class="m3-text-muted text-sm mt-1">Click any Syncfusion role, 3D platform layer, or 3D Skill Core node to explore your engineering stack.</p>
           </div>
           <div class="flex flex-wrap items-center gap-2 no-print">
-            <button id="btn-print-resume" type="button" data-print-resume class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
-              <i data-lucide="printer" class="w-4 h-4 m3-primary-text"></i>
-              Print / Save PDF
+            <button id="btn-print-resume" type="button" data-print-resume class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="printer" class="w-3.5 h-3.5 m3-primary-text"></i>
+              PDF
             </button>
-            <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-full m3-btn-tonal text-xs font-semibold">
-              <i data-lucide="linkedin" class="w-4 h-4"></i>
-              Verify on LinkedIn
+            <button type="button" data-export-format="docx" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="file-text" class="w-3.5 h-3.5 m3-primary-text"></i>
+              Word (.docx)
+            </button>
+            <button type="button" data-export-format="xlsx" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="table" class="w-3.5 h-3.5 m3-primary-text"></i>
+              Excel (.xlsx)
+            </button>
+            <button type="button" data-export-format="csv" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5 m3-primary-text"></i>
+              CSV
+            </button>
+            <button type="button" data-export-format="md" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="file-code" class="w-3.5 h-3.5 m3-primary-text"></i>
+              Markdown
+            </button>
+            <button type="button" data-export-format="json" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-semibold m3-text">
+              <i data-lucide="braces" class="w-3.5 h-3.5 m3-primary-text"></i>
+              JSON
+            </button>
+            <a href="https://www.linkedin.com/in/hadaya-rahman-m/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-btn-tonal text-xs font-semibold">
+              <i data-lucide="linkedin" class="w-3.5 h-3.5"></i>
+              LinkedIn
             </a>
           </div>
         </div>
@@ -956,8 +1010,8 @@
     <!-- Contact Section -->
     <section id="contact" class="py-14 border-t m3-divider">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="m3-card-elevated rounded-[28px] p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-4 flex flex-col gap-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <div class="lg:col-span-5 m3-card-elevated rounded-3xl p-5 sm:p-6 flex flex-col gap-5 justify-between">
             <div class="m3-stage rounded-3xl border m3-divider h-48 relative overflow-hidden">
               <canvas id="contact-canvas" class="w-full h-full block"></canvas>
             </div>
@@ -992,28 +1046,36 @@
               </div>
             </div>
 
-              <!-- Live Runtime QR Code Card -->
-              <div class="mt-3 p-3 rounded-2xl m3-surface-low flex items-center gap-3.5">
-                <div id="qr-code-box" class="w-20 h-20 rounded-xl bg-white p-1.5 shrink-0 flex items-center justify-center overflow-hidden shadow-sm"></div>
-                <div class="min-w-0 flex-1 space-y-1">
-                  <div class="text-xs font-bold m3-text">Scan Live Portfolio</div>
-                  <div class="text-[11px] m3-text-muted">Auto-generated from current site URL</div>
-                  <div class="flex flex-wrap gap-1.5 pt-0.5">
-                    <button id="btn-copy-live-url" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full m3-surface-container text-[11px] font-medium m3-text hover:opacity-85">
-                      <i data-lucide="copy" class="w-3 h-3 m3-primary-text"></i>
-                      Copy URL
-                    </button>
-                    <button type="button" data-print-resume class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full m3-btn-tonal text-[11px] font-semibold hover:opacity-85">
-                      <i data-lucide="printer" class="w-3 h-3"></i>
-                      Print PDF
-                    </button>
-                  </div>
-                </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="btn-copy-live-url" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full m3-surface-container text-xs font-medium m3-text hover:opacity-85">
+                  <i data-lucide="copy" class="w-3.5 h-3.5 m3-primary-text"></i>
+                  Copy Portfolio Link
+                </button>
+                <button type="button" data-print-resume class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full m3-btn-tonal text-xs font-semibold hover:opacity-85">
+                  <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  PDF
+                </button>
+                <button type="button" data-export-format="docx" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full m3-surface-container text-xs font-medium m3-text hover:opacity-85">
+                  <i data-lucide="file-text" class="w-3.5 h-3.5 m3-primary-text"></i>
+                  Word
+                </button>
+                <button type="button" data-export-format="xlsx" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full m3-surface-container text-xs font-medium m3-text hover:opacity-85">
+                  <i data-lucide="table" class="w-3.5 h-3.5 m3-primary-text"></i>
+                  Excel
+                </button>
               </div>
             </div>
           </div>
 
-          <form id="contact-form" class="lg:col-span-8 space-y-4">
+          <div class="lg:col-span-7 m3-card-elevated rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div class="mb-4 pb-3 border-b m3-divider flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base sm:text-lg font-bold m3-text">Send a Direct Message</h3>
+                <p class="text-xs m3-text-muted">Replies go straight to my inbox</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full m3-btn-tonal text-[11px] font-semibold">Quick Reply</span>
+            </div>
+            <form id="contact-form" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label for="c-name" class="block text-xs font-medium m3-text-muted mb-1.5">Your Name</label>
@@ -1054,6 +1116,7 @@
               </button>
             </div>
           </form>
+          </div>
         </div>
       </div>
     </section>
@@ -1132,10 +1195,7 @@
           LinkedIn: linkedin.com/in/hadaya-rahman-m &bull; GitHub: github.com/Hadaya236
         </p>
       </div>
-      <div class="text-center shrink-0">
-        <div id="ats-qr-box" class="w-16 h-16 border border-gray-300 p-0.5 bg-white"></div>
-        <div class="text-[9px] text-gray-500 mt-0.5">3D Portfolio</div>
-      </div>
+
     </div>
 
     <div class="mb-4">
@@ -3044,7 +3104,7 @@
         const isDark = btn.dataset.setTheme === 'dark';
         document.documentElement.classList.toggle('dark', isDark);
         try { localStorage.setItem('m3-theme', isDark ? 'dark' : 'light'); } catch (_) {}
-        initLiveQRCode();
+        initLiveCopyButton();
       updateThemeUI();
       });
     });
@@ -3232,6 +3292,151 @@
 
     document.querySelectorAll('[data-print-resume]').forEach(b => b.addEventListener('click', () => window.print()));
 
+    // True Native Multi-Format Resume Exporter (.docx, .xlsx, .csv, .md, .json)
+    function downloadBlob(filename, mime, content) {
+      const blob = content instanceof Blob ? content : new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function escXml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function wPara(text, opts = {}) {
+      const sz = opts.size || 22;
+      const bold = opts.bold ? '<w:b/>' : '';
+      const color = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
+      const spaceAfter = opts.after !== undefined ? opts.after : 80;
+      const border = opts.rule ? '<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="395587"/></w:pBdr>' : '';
+      const prefix = opts.bullet ? '• ' : '';
+      return `<w:p><w:pPr><w:spacing w:after="${spaceAfter}"/>${border}</w:pPr><w:r><w:rPr>${bold}${color}<w:sz w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${escXml(prefix + text)}</w:t></w:r></w:p>`;
+    }
+
+    async function exportResume(fmt) {
+      if (fmt === 'docx') {
+        if (typeof window.JSZip === 'function') {
+          const zip = new window.JSZip();
+          zip.file('[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+          zip.folder('_rels').file('.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+
+          const body = [
+            wPara('HADAYA RAHMAN M', { size: 36, bold: true, color: '1A1B22', after: 40 }),
+            wPara('Software Engineer Level 2 @ Syncfusion | C# & .NET Cross-Platform UI Developer', { size: 22, bold: true, color: '395587', after: 40 }),
+            wPara('Tamil Nadu, India | +91 8220419400 | hadhayarahman@gmail.com | linkedin.com/in/hadaya-rahman-m | github.com/Hadaya236', { size: 19, color: '464652', after: 160, rule: true }),
+
+            wPara('PROFESSIONAL SUMMARY', { size: 24, bold: true, color: '395587', rule: true, after: 80 }),
+            wPara('C# Developer specializing in cross-platform and desktop UI engineering with .NET MAUI, WPF, WinUI, WinForms, and UWP (2 yrs 9 mos at Syncfusion), backed by an MCA in Computer Software Engineering. Experienced in developing UI control features, maintaining production components, resolving customer escalations, writing UI automation tests, and integrating SQLite, Firebase, and AI prompt engineering.', { after: 160 }),
+
+            wPara('WORK EXPERIENCE — SYNCFUSION (CHENNAI, TAMIL NADU, INDIA)', { size: 24, bold: true, color: '395587', rule: true, after: 80 }),
+            wPara('Software Engineer Level 2 (Remote) | Jan 2026 – Present', { bold: true, after: 40 }),
+            wPara('Develop new features, maintain controls, and resolve bugs across Calendar, Scheduler, Date Picker, and Time Picker in .NET MAUI, WPF, WinUI, WinForms, and UWP.', { bullet: true, after: 40 }),
+            wPara('Lead team workflows, mentor developers, manage high-priority support escalations, and integrate SQLite, Firebase, and AI prompt engineering.', { bullet: true, after: 120 }),
+
+            wPara('Software Engineer Level 1 (Remote) | Nov 2024 – Jan 2026', { bold: true, after: 40 }),
+            wPara('Worked on features, maintenance, and bug fixes for .NET MAUI Linear & Radial Gauge, Linear/Circular/Step Progress Bars, Toolbar, Cards, Backdrop Page, and Shimmer.', { bullet: true, after: 40 }),
+            wPara('Maintained WPF, WinUI, UWP, and WinForms pickers & gauges with root-cause debugging and customer issue resolution.', { bullet: true, after: 120 }),
+
+            wPara('Junior Developer (Remote) | Jul 2024 – Nov 2024', { bold: true, after: 40 }),
+            wPara('Developed .NET MAUI interfaces in XAML, maintained legacy Xamarin apps, and wrote UI automation regression test scripts.', { bullet: true, after: 120 }),
+
+            wPara('Trainee (On-site) | Apr 2024 – Jul 2024', { bold: true, after: 40 }),
+            wPara('Built cross-platform C#, Xamarin, and .NET MAUI foundations, XAML layouts, and reusable data-binding components.', { bullet: true, after: 160 }),
+
+            wPara('EDUCATION', { size: 24, bold: true, color: '395587', rule: true, after: 80 }),
+            wPara('Master of Computer Applications (MCA), Computer Software Engineering — Mohamed Sathak Engineering College, Kilakarai (Oct 2021 – Jul 2023)', { after: 60 }),
+            wPara('Bachelor of Computer Applications (BCA), Computer Science — Syed Hameetha Arts & Science College, Kilakarai (2018 – 2021)', { after: 160 }),
+
+            wPara('TECHNICAL SKILLS & CONTROL COVERAGE', { size: 24, bold: true, color: '395587', rule: true, after: 80 }),
+            wPara('Languages & Frameworks: C#, .NET MAUI, WPF, WinUI, WinForms, UWP, XAML, Xamarin, Core Java, Spring Boot, C++, JavaScript, CSS', { after: 60 }),
+            wPara('Data, AI & Engineering: SQLite, Firebase, AI & Prompt Engineering, UI Automation, Debugging, Team Management, Technical Support', { after: 60 }),
+            wPara('Controls Worked On: .NET MAUI (Calendar, Scheduler, Picker, DatePicker, TimePicker, DateTimePicker, Linear & Radial Gauge, Linear/Circular/Step ProgressBar, Toolbar, Cards, Backdrop, Shimmer); WPF/WinUI/UWP (Calendar, Date/Time Pickers, Gauges); WinForms (Calendar, Date/Time Pickers).', { after: 80 })
+          ].join('');
+
+          const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="12240" w:h="15840"/><w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr></w:body></w:document>`;
+          zip.folder('word').file('document.xml', docXml);
+          const blob = await zip.generateAsync({ type: 'blob', mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+          downloadBlob('Hadaya_Rahman_M_Resume.docx', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', blob);
+          showToast('Exported native Word Resume (.docx)');
+          return;
+        }
+        showToast('Word export library still loading, please retry.');
+      } else if (fmt === 'xlsx') {
+        if (window.XLSX) {
+          const wb = window.XLSX.utils.book_new();
+          const expRows = [
+            ['Role', 'Company', 'Location', 'Duration', 'Key Responsibilities'],
+            ['Software Engineer Level 2', 'Syncfusion', 'Chennai (Remote)', 'Jan 2026 - Present', 'Features, maintenance & bug fixes for Calendar, Scheduler, Date & Time Pickers across .NET MAUI, WPF, WinUI, WinForms, UWP; team workflows, SQLite, Firebase & AI prompt engineering.'],
+            ['Software Engineer Level 1', 'Syncfusion', 'Chennai (Remote)', 'Nov 2024 - Jan 2026', 'Features, maintenance & bug fixes for .NET MAUI Gauges, Progress Bars, Toolbar, Cards, Backdrop, Shimmer & desktop pickers/gauges.'],
+            ['Junior Developer', 'Syncfusion', 'Chennai (Remote)', 'Jul 2024 - Nov 2024', '.NET MAUI XAML interfaces, legacy Xamarin maintenance, UI automation regression scripts.'],
+            ['Trainee', 'Syncfusion', 'Chennai (On-site)', 'Apr 2024 - Jul 2024', 'Cross-platform C#, Xamarin, and .NET MAUI foundations.']
+          ];
+          const eduRows = [
+            ['Degree', 'Field', 'Institution', 'Duration', 'Skills'],
+            ['MCA', 'Computer Software Engineering', 'Mohamed Sathak Engineering College, Kilakarai', 'Oct 2021 - Jul 2023', 'Core Java, Spring Boot'],
+            ['BCA', 'Computer Science', 'Syed Hameetha Arts & Science College, Kilakarai', '2018 - 2021', 'C++, Project Management']
+          ];
+          const ctrlRows = [
+            ['Framework', 'Controls Worked On'],
+            ['.NET MAUI', 'Calendar, Scheduler, Picker, DatePicker, TimePicker, DateTimePicker, Linear & Radial Gauge, Linear/Circular/Step ProgressBar, Toolbar, Cards, Backdrop, Shimmer'],
+            ['WPF / WinUI / UWP', 'Calendar, DatePicker, TimePicker, Linear & Radial Gauges'],
+            ['WinForms', 'Calendar, DatePicker, TimePicker']
+          ];
+          window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(expRows), 'Experience');
+          window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(eduRows), 'Education');
+          window.XLSX.utils.book_append_sheet(wb, window.XLSX.utils.aoa_to_sheet(ctrlRows), 'Controls');
+          window.XLSX.writeFile(wb, 'Hadaya_Rahman_M_Resume.xlsx');
+          showToast('Exported native Excel Workbook (.xlsx)');
+          return;
+        }
+        showToast('Excel export library still loading, please retry.');
+      } else if (fmt === 'csv') {
+        const csv = [
+          'Section,Title,Organization,Period,Details',
+          '"Experience","Software Engineer Level 2","Syncfusion (Remote)","Jan 2026 - Present","Features, maintenance & bug fixes for Calendar, Scheduler, Pickers across .NET MAUI, WPF, WinUI, WinForms, UWP; SQLite, Firebase, AI"',
+          '"Experience","Software Engineer Level 1","Syncfusion (Remote)","Nov 2024 - Jan 2026","Features, maintenance & bug fixes for .NET MAUI Gauges, Progress Bars, Toolbar, Cards, Backdrop, Shimmer"',
+          '"Experience","Junior Developer","Syncfusion (Remote)","Jul 2024 - Nov 2024",".NET MAUI XAML UI, Xamarin maintenance, UI automation"',
+          '"Experience","Trainee","Syncfusion (On-site)","Apr 2024 - Jul 2024","C#, Xamarin, .NET MAUI foundations"',
+          '"Education","MCA - Computer Software Engineering","Mohamed Sathak Engineering College, Kilakarai","Oct 2021 - Jul 2023","Core Java, Spring Boot"',
+          '"Education","BCA - Computer Science","Syed Hameetha Arts & Science College, Kilakarai","2018 - 2021","C++, Project Management"'
+        ].join('\n');
+        downloadBlob('Hadaya_Rahman_M_Resume.csv', 'text/csv;charset=utf-8;', csv);
+        showToast('Exported CSV Resume (.csv)');
+      } else if (fmt === 'md') {
+        const md = `# Hadaya Rahman M\n**Software Engineer Level 2 @ Syncfusion** | Tamil Nadu, India\nPhone: +91 8220419400 | Email: hadhayarahman@gmail.com | LinkedIn: https://www.linkedin.com/in/hadaya-rahman-m/ | GitHub: https://github.com/Hadaya236\n\n## Work Experience (Syncfusion — 2 yrs 9 mos)\n- **Software Engineer Level 2** (Jan 2026 – Present): Features, maintenance & bug fixes for Calendar, Scheduler, Date & Time Pickers across .NET MAUI, WPF, WinUI, WinForms, UWP; team workflows, mentoring, SQLite, Firebase, AI prompt engineering.\n- **Software Engineer Level 1** (Nov 2024 – Jan 2026): Features, maintenance & bug fixes for .NET MAUI Gauges, Progress Bars, Toolbar, Cards, Backdrop, Shimmer & desktop pickers/gauges.\n- **Junior Developer** (Jul 2024 – Nov 2024): .NET MAUI XAML UI, Xamarin maintenance, UI automation.\n- **Trainee** (Apr 2024 – Jul 2024): C#, Xamarin, .NET MAUI foundations.\n\n## Education\n- **MCA, Computer Software Engineering** — Mohamed Sathak Engineering College, Kilakarai (Oct 2021 – Jul 2023)\n- **BCA, Computer Science** — Syed Hameetha Arts & Science College, Kilakarai (2018 – 2021)\n`;
+        downloadBlob('Hadaya_Rahman_M_Resume.md', 'text/markdown', md);
+        showToast('Exported Markdown Resume (.md)');
+      } else if (fmt === 'json') {
+        const data = {
+          basics: { name: 'Hadaya Rahman M', label: 'Software Engineer Level 2 @ Syncfusion', email: 'hadhayarahman@gmail.com', phone: '+918220419400', location: 'Tamil Nadu, India', linkedin: 'https://www.linkedin.com/in/hadaya-rahman-m/', github: 'https://github.com/Hadaya236' },
+          work: [
+            { company: 'Syncfusion', position: 'Software Engineer Level 2', startDate: '2026-01', endDate: 'Present' },
+            { company: 'Syncfusion', position: 'Software Engineer Level 1', startDate: '2024-11', endDate: '2026-01' },
+            { company: 'Syncfusion', position: 'Junior Developer', startDate: '2024-07', endDate: '2024-11' },
+            { company: 'Syncfusion', position: 'Trainee', startDate: '2024-04', endDate: '2024-07' }
+          ],
+          education: [
+            { institution: 'Mohamed Sathak Engineering College, Kilakarai', area: 'Computer Software Engineering', studyType: 'MCA', startDate: '2021-10', endDate: '2023-07' },
+            { institution: 'Syed Hameetha Arts & Science College, Kilakarai', area: 'Computer Science', studyType: 'BCA', startDate: '2018', endDate: '2021' }
+          ],
+          controls: MODELS.map(m => ({ name: m.title, category: m.category, frameworks: m.tools }))
+        };
+        downloadBlob('Hadaya_Rahman_M_Resume.json', 'application/json', JSON.stringify(data, null, 2));
+        showToast('Exported JSON Resume (.json)');
+      }
+    }
+
+    document.querySelectorAll('[data-export-format]').forEach(btn => {
+      btn.addEventListener('click', () => exportResume(btn.dataset.exportFormat));
+    });
+
+
     document.querySelectorAll('.shade-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         state.shadingMode = btn.dataset.shade;
@@ -3355,75 +3560,29 @@
       }
     });
 
-    function getPortfolioLiveUrl() {
-      try {
-        const loc = window.location;
-        if ((loc.protocol === 'https:' || loc.protocol === 'http:') &&
-            loc.hostname &&
-            !loc.hostname.includes('unused') &&
-            !loc.hostname.includes('localhost') &&
-            !loc.hostname.startsWith('127.')) {
-          return loc.origin + loc.pathname;
-        }
-      } catch (_) {}
-      return 'https://hadayarahman.netlify.app';
-    }
-
-    function renderQrSvg(container, url, sizePx) {
-      if (!container) return false;
-      if (typeof window.qrcode === 'function') {
-        try {
-          const qr = window.qrcode(0, 'M');
-          qr.addData(url);
-          qr.make();
-          const n = qr.getModuleCount();
-          const pad = 2;
-          const total = n + pad * 2;
-          const scale = 4;
-          const c = document.createElement('canvas');
-          c.width = total * scale;
-          c.height = total * scale;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = '#ffffff';
-          ctx.fillRect(0, 0, c.width, c.height);
-          ctx.fillStyle = '#111111';
-          for (let r = 0; r < n; r++) {
-            for (let col = 0; col < n; col++) {
-              if (qr.isDark(r, col)) {
-                ctx.fillRect((col + pad) * scale, (r + pad) * scale, scale, scale);
-              }
-            }
-          }
-          const dataUrl = c.toDataURL('image/png');
-          container.innerHTML = `<img src="${dataUrl}" alt="Portfolio QR Code" width="${sizePx}" height="${sizePx}" style="display:block;width:${sizePx}px;height:${sizePx}px;image-rendering:pixelated;" />`;
-          return true;
-        } catch (_) {}
-      }
-      return false;
-    }
-
-    function initLiveQRCode(attempt = 0) {
-      const liveUrl = getPortfolioLiveUrl();
-      const ok1 = renderQrSvg(document.getElementById('qr-code-box'), liveUrl, 68);
-      const ok2 = renderQrSvg(document.getElementById('ats-qr-box'), liveUrl, 58);
-      if ((!ok1 || !ok2) && attempt < 25) {
-        setTimeout(() => initLiveQRCode(attempt + 1), 120);
-      }
-
+    function initLiveCopyButton() {
       const copyBtn = document.getElementById('btn-copy-live-url');
-      if (copyBtn) {
-        copyBtn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(liveUrl).then(() => showToast('Portfolio link copied!')).catch(() => {});
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = liveUrl; document.body.appendChild(ta); ta.select();
-            try { document.execCommand('copy'); } catch (_) {}
-            document.body.removeChild(ta);
-            showToast('Portfolio link copied!');
+      if (!copyBtn) return;
+      copyBtn.addEventListener('click', () => {
+        let liveUrl = 'https://hadayarahman.netlify.app';
+        try {
+          const loc = window.location;
+          if ((loc.protocol === 'https:' || loc.protocol === 'http:') &&
+              loc.hostname && !loc.hostname.includes('unused') &&
+              !loc.hostname.includes('localhost') && !loc.hostname.startsWith('127.')) {
+            liveUrl = loc.origin + loc.pathname;
           }
-        });
-      }
+        } catch (_) {}
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(liveUrl).then(() => showToast('Portfolio link copied!')).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = liveUrl; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); } catch (_) {}
+          document.body.removeChild(ta);
+          showToast('Portfolio link copied!');
+        }
+      });
     }
 
     window.addEventListener('load', () => {
